@@ -1,5 +1,4 @@
 import { translateContentText } from "../../i18n/render-content";
-import type { CSSProperties } from "react";
 import { ProjectRelationships } from "../project-relationships";
 import { localizeServerContent } from "../../i18n/server-content";
 import Link from "next/link";
@@ -240,8 +239,7 @@ function formatMilestoneDate(date: string, precision: Parameters<typeof formatDa
 }
 
 function ProjectTitle({ name }: { name: string }) {
-  const titleSize = { "--project-title-length": name.length } as CSSProperties;
-  return localizeServerContent(<h1 id="project-heading" style={titleSize}>{name}</h1>);
+  return localizeServerContent(<h1 id="project-heading">{name}</h1>);
 }
 
 function ProjectSourceCards({ sources }: { sources: ProjectWithRelations["sources"] }) {

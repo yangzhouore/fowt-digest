@@ -6,13 +6,14 @@
   --accent: #2563EB;
   --muted: #64748B;
   --border: #E2E8F0;
+  --control-border: #64748B;
   --selected: #DBEAFE;
   --page: var(--canvas);
   --paper: var(--surface);
   --strong-border: var(--ink);
-  --shell-space: 8px;
-  --shell-radius: 12px;
-  --shell-border: 1px;
+  --shell-space: var(--space-2);
+  --shell-radius: var(--radius-panel);
+  --shell-border: var(--border-width);
   --shell-transition: 160ms;
   --shell-width: 1328px;
 }
@@ -25,6 +26,7 @@
   --accent: #93C5FD;
   --muted: #A8B6CA;
   --border: #34445B;
+  --control-border: #8192AB;
   --selected: #233F66;
 }
 
@@ -56,7 +58,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--shell-space);
-  min-block-size: 44px;
+  min-block-size: var(--control-height);
   min-inline-size: 0;
   color: var(--ink);
   font-size: 1.125rem;
@@ -68,12 +70,12 @@
   flex: none;
   inline-size: 32px;
   block-size: 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--selected);
   color: var(--accent);
 }
 
-.site-header { column-gap: 12px; }
+.site-header { column-gap: var(--space-3); }
 
 .site-search-entry {
   display: flex;
@@ -81,22 +83,27 @@
   flex: 1 1 120px;
   max-width: 440px;
   min-width: 0;
-  height: 40px;
-  padding-inline-end: 8px;
+  min-block-size: var(--control-height);
+  padding-inline-end: var(--space-2);
   background: color-mix(in srgb, var(--ink) 4%, var(--surface));
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: var(--border-width) solid var(--control-border);
+  border-radius: var(--radius-control);
   color: var(--muted);
   container-type: inline-size;
 }
 
 .site-search-entry:focus-within { border-color: var(--accent); }
 
+.site-search-entry:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .site-search-entry button {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 100%;
+  inline-size: var(--control-height);
+  align-self: stretch;
   flex: none;
   border: 0;
   background: transparent;
@@ -113,17 +120,22 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: .875rem;
-  outline: none;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  align-self: stretch;
   text-overflow: ellipsis;
+}
+
+.site-header .site-search-entry input:focus-visible {
+  outline: none;
 }
 
 .site-search-entry kbd {
   flex: none;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius-label);
   padding: 2px 5px;
-  font-size: .75rem;
+  font-size: var(--text-caption);
 }
 
 @container (max-width: 250px) {
@@ -140,27 +152,29 @@
 }
 
 .site-header .language-toggle button {
-  min-block-size: 44px;
+  min-block-size: var(--control-height);
   align-content: center;
 }
 
 .theme-toggle,
 .shell-menu-button {
   appearance: none;
-  min-block-size: 44px;
+  min-block-size: var(--control-height);
   padding-inline: calc(2 * var(--shell-space));
-  border: var(--shell-border) solid var(--strong-border);
-  border-radius: var(--shell-radius);
+  border: var(--shell-border) solid var(--control-border);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
   cursor: pointer;
 }
 
 .theme-toggle {
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
+  inline-size: var(--control-height);
   padding: 0;
 }
 
@@ -191,7 +205,7 @@
 
 .shell-navigation nav {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   font-family: inherit;
 }
 
@@ -199,11 +213,12 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  min-block-size: 44px;
+  min-block-size: var(--control-height);
   padding: var(--shell-space) calc(2 * var(--shell-space));
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
   text-decoration: none;
   transition: background-color var(--shell-transition) ease;
 }
@@ -230,8 +245,8 @@
   }
 }
 
-.app-shell :is(a, button, summary, #route-content):focus-visible {
-  outline: 2px solid var(--accent);
+.app-shell :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
   outline-offset: 2px;
 }
 

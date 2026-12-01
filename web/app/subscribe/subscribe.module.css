@@ -27,10 +27,12 @@
   display: block;
   width: min(100%, 28rem);
   margin-top: 0.4rem;
-  border: 1px solid var(--strong-border);
+  min-block-size: var(--control-height);
+  border: var(--border-width) solid var(--control-border);
+  border-radius: var(--radius-control);
   background: var(--paper);
   color: var(--ink);
-  padding: 0.6rem;
+  padding: var(--space-2) var(--space-3);
   font: inherit;
 }
 
@@ -68,11 +70,14 @@
 .action,
 .options button,
 .selected button {
-  border: 1px solid var(--strong-border);
+  border: var(--border-width) solid var(--control-border);
+  border-radius: var(--radius-control);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  padding: 0.4rem 0.65rem;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  padding: var(--space-2) var(--space-3);
   cursor: pointer;
 }
 
@@ -82,6 +87,7 @@
 }
 
 .action {
+  min-block-size: var(--control-height);
   justify-self: start;
   background: var(--ink);
   color: var(--paper);

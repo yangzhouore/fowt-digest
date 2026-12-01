@@ -1,0 +1,841 @@
+{
+  "schemaVersion": "engineering-briefing.v1",
+  "weekStart": "2026-11-16",
+  "weekEnd": "2026-11-22",
+  "generatedAt": "2026-12-01T08:54:29.040Z",
+  "checkedResultCount": 2,
+  "sourceRecords": [
+    {
+      "sourceRecordId": "eng-src-2026-11-22-ar8-budget",
+      "candidateStatus": "candidate",
+      "sourceType": "government_announcement",
+      "publisher": "Department for Energy Security and Net Zero",
+      "title": "CfD Allocation Round 8 (AR8): Contract Budget Notice",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6afedc86d367b3459e423f77/CfD-allocation-round-8-contract-budget-notice.pdf",
+      "publishedDate": "2026-11-19",
+      "retrievedAt": "2026-12-01T08:54:29.040Z",
+      "collectionMethod": "manual",
+      "sourceText": "The UK government set a nominal initial budget for Contract for Difference Allocation Round 8 Pot 4, covering floating offshore wind and other deepwater offshore wind. Anonymised bids will inform the final budget decision.",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    },
+    {
+      "sourceRecordId": "eng-src-2026-11-22-ar8-trade",
+      "candidateStatus": "duplicate_event",
+      "sourceType": "industry_news",
+      "publisher": "offshoreWIND.biz",
+      "title": "UK Gov't Sets Nominal GBP 1 Budget for Offshore Wind in AR8, Leaving Final Funding to Bid Review",
+      "sourceUrl": "https://www.offshorewind.biz/2026/11/20/uk-sets-nominal-gbp-1-budget-for-offshore-wind-in-ar8-leaving-final-funding-to-bid-review",
+      "publishedDate": "2026-11-20",
+      "retrievedAt": "2026-12-01T08:54:29.040Z",
+      "collectionMethod": "manual",
+      "sourceText": "Trade coverage of the same 19 November contract budget notice, with a link to the government document.",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    },
+    {
+      "sourceRecordId": "eng-src-2026-11-22-kincardine-monitoring",
+      "candidateStatus": "candidate",
+      "sourceType": "industry_news",
+      "publisher": "offshoreWIND.biz",
+      "title": "Environmental Monitoring Equipment to Be Deployed at Kincardine Floating Wind Farm",
+      "sourceUrl": "https://www.offshorewind.biz/2026/11/17/environmental-monitoring-equipment-to-be-deployed-at-kincardine-floating-wind-farm",
+      "publishedDate": "2026-11-17",
+      "retrievedAt": "2026-12-01T08:54:29.040Z",
+      "collectionMethod": "manual",
+      "sourceText": "The Scottish Association for Marine Science plans to deploy environmental monitoring equipment roughly one kilometre from the Kincardine floating offshore wind farm for the EQUIFy project.",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    },
+    {
+      "sourceRecordId": "eng-src-2026-11-22-oeec-preview",
+      "candidateStatus": "excluded_low_relevance",
+      "sourceType": "industry_news",
+      "publisher": "offshoreWIND.biz",
+      "title": "Counting Down to OEEC 2026: Amsterdam Gets Ready to Welcome the Offshore Energy Community",
+      "sourceUrl": "https://www.offshorewind.biz/2026/11/18/counting-down-to-oeec-2026-amsterdam-gets-ready-to-welcome-the-offshore-energy-community",
+      "publishedDate": "2026-11-18",
+      "retrievedAt": "2026-12-01T08:54:29.040Z",
+      "collectionMethod": "manual",
+      "sourceText": "Event programme preview includes a floating offshore wind session, with no discrete new engineering development.",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    }
+  ],
+  "briefingItems": [
+    {
+      "briefingItemId": "eng-item-2026-11-22-ar8-budget",
+      "title": "UK sets initial budget for floating wind in CfD Round 8",
+      "oneLineSummary": "Anonymised bids will inform the final budget decision for the floating and deepwater offshore wind pot.",
+      "category": "policy",
+      "region": "Europe",
+      "sourceRecordIds": [
+        "eng-src-2026-11-22-ar8-budget",
+        "eng-src-2026-11-22-ar8-trade"
+      ],
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6afedc86d367b3459e423f77/CfD-allocation-round-8-contract-budget-notice.pdf",
+      "explanation": "Pot 4 received a nominal initial budget. Final budget decisions will be made with HM Treasury.",
+      "whyItMatters": "The notice sets the auction process and initial budget. It does not award support to an individual project.",
+      "engineeringTopics": [
+        "Contracts for Difference",
+        "Floating offshore wind",
+        "Auction design"
+      ]
+    },
+    {
+      "briefingItemId": "eng-item-2026-11-22-kincardine-monitoring",
+      "title": "EQUIFy plans environmental monitoring near Kincardine",
+      "oneLineSummary": "The Scottish Association for Marine Science plans to deploy monitoring equipment roughly one kilometre from the floating wind farm.",
+      "category": "technology",
+      "region": "Europe",
+      "sourceRecordIds": [
+        "eng-src-2026-11-22-kincardine-monitoring"
+      ],
+      "sourceUrl": "https://www.offshorewind.biz/2026/11/17/environmental-monitoring-equipment-to-be-deployed-at-kincardine-floating-wind-farm",
+      "explanation": "The work forms part of EQUIFy, a programme studying ecosystem change associated with floating offshore wind.",
+      "whyItMatters": "The report describes a planned deployment. It does not present monitoring results.",
+      "engineeringTopics": [
+        "Environmental monitoring",
+        "Floating offshore wind",
+        "Field deployment"
+      ]
+    }
+  ],
+  "engineeringSelection": {
+    "candidatePoolType": "approved_source_candidate_pool",
+    "collectionAudit": {
+      "weekStart": "2026-11-16",
+      "weekEnd": "2026-11-22",
+      "sourcePolicy": "docs/ENGINEERING_SOURCE_POLICY.md",
+      "sourceRegistry": "web/data/engineering-source-registry.json",
+      "sourceUniverse": "All 42 registry domains included in grouped search discovery with focused follow-ups. The retained inventory is bounded by indexed and accessible evidence.",
+      "sourcesAttempted": 42,
+      "sourcesSuccessfullyCollected": 1,
+      "sourcesFailed": 41,
+      "rawItemsCollected": 4,
+      "itemsAfterDateFiltering": 4,
+      "itemsAfterFowtRelevanceFiltering": 3,
+      "duplicateEventOverlapsRemoved": 1,
+      "candidatePoolSize": 2,
+      "attemptedSources": [
+        {
+          "sourceId": "boem-renewable-energy",
+          "publisher": "Bureau of Ocean Energy Management",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:scio.gov.cn) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "crown-estate-scotland-news",
+          "publisher": "Crown Estate Scotland",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:scio.gov.cn) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "japan-mlit-press",
+          "publisher": "Japan Ministry of Land, Infrastructure, Transport and Tourism",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:scio.gov.cn) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "gwerthwchigymru-procurement",
+          "publisher": "GwerthwchiGymru / Associated British Ports",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:scio.gov.cn) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "cierco-energy-news",
+          "publisher": "Cierco Energy",
+          "sourceClass": "developers_project_owners",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:scio.gov.cn) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "sumitomo-corporation-news",
+          "publisher": "Sumitomo Corporation",
+          "sourceClass": "developers_project_owners",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:sumitomocorp.com OR site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "cnooc-news",
+          "publisher": "CNOOC",
+          "sourceClass": "developers_project_owners",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:sumitomocorp.com OR site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "ge-vernova-news",
+          "publisher": "GE Vernova",
+          "sourceClass": "turbine_oems",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:sumitomocorp.com OR site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "vestas-news",
+          "publisher": "Vestas",
+          "sourceClass": "turbine_oems",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:sumitomocorp.com OR site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "mingyang-news",
+          "publisher": "Mingyang Smart Energy",
+          "sourceClass": "turbine_oems",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:sumitomocorp.com OR site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "principle-power-news",
+          "publisher": "Principle Power",
+          "sourceClass": "floating_platform_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:sumitomocorp.com OR site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "bw-ideol-news",
+          "publisher": "BW Ideol",
+          "sourceClass": "floating_platform_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:bw-ideol.com OR site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "aikido-technologies-news",
+          "publisher": "Aikido Technologies",
+          "sourceClass": "floating_platform_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:bw-ideol.com OR site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "encomara-news",
+          "publisher": "Encomara",
+          "sourceClass": "mooring_anchor_suppliers",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:bw-ideol.com OR site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "mooreast-news",
+          "publisher": "Mooreast",
+          "sourceClass": "mooring_anchor_suppliers",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:bw-ideol.com OR site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "prysmian-news",
+          "publisher": "Prysmian",
+          "sourceClass": "cable_electrical_grid_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:bw-ideol.com OR site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "nexans-news",
+          "publisher": "Nexans",
+          "sourceClass": "cable_electrical_grid_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:bw-ideol.com OR site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "hitachi-energy-news",
+          "publisher": "Hitachi Energy",
+          "sourceClass": "cable_electrical_grid_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:hitachienergy.com OR site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "brestport-news",
+          "publisher": "BrestPort",
+          "sourceClass": "ports_fabrication",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:hitachienergy.com OR site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "haventus-news",
+          "publisher": "Haventus",
+          "sourceClass": "ports_fabrication",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:hitachienergy.com OR site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "heerema-news",
+          "publisher": "Heerema Marine Contractors",
+          "sourceClass": "installation_vessel_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:hitachienergy.com OR site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "boskalis-news",
+          "publisher": "Boskalis",
+          "sourceClass": "installation_vessel_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:hitachienergy.com OR site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "dnv-news",
+          "publisher": "DNV",
+          "sourceClass": "certification_standards",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:hitachienergy.com OR site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "abs-news",
+          "publisher": "ABS",
+          "sourceClass": "certification_standards",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:ww2.eagle.org OR site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "asme-omae",
+          "publisher": "ASME OMAE",
+          "sourceClass": "certification_standards",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:ww2.eagle.org OR site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "cognite-news",
+          "publisher": "Cognite",
+          "sourceClass": "engineering_software_digital",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:ww2.eagle.org OR site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "rewind-news",
+          "publisher": "ReWind",
+          "sourceClass": "engineering_software_digital",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:ww2.eagle.org OR site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "carbon-trust-news",
+          "publisher": "Carbon Trust",
+          "sourceClass": "industry_associations",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:ww2.eagle.org OR site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "bretagne-ocean-power-news",
+          "publisher": "Bretagne Ocean Power",
+          "sourceClass": "industry_associations",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:ww2.eagle.org OR site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "aivp-news",
+          "publisher": "AIVP",
+          "sourceClass": "industry_associations",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aivp.org OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "scio-xinhua",
+          "publisher": "SCIO / Xinhua",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:scio.gov.cn) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "offshorewind-biz",
+          "publisher": "offshoreWIND.biz",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "succeeded",
+          "rawItemsDiscovered": 4,
+          "dateWindowItems": 4,
+          "fowtRelevantItems": 3,
+          "result": "verified_review_inventory_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [
+            "eng-src-2026-11-22-ar8-budget",
+            "eng-src-2026-11-22-ar8-trade",
+            "eng-src-2026-11-22-kincardine-monitoring",
+            "eng-src-2026-11-22-oeec-preview"
+          ],
+          "searchQuery": "(site:aivp.org OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "deepwind",
+          "publisher": "DeepWind",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aivp.org OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "energy-global-wind",
+          "publisher": "Energy Global",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aivp.org OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "ocean-news-technology",
+          "publisher": "Ocean News & Technology",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aivp.org OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "offshore-magazine",
+          "publisher": "Offshore Magazine",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aivp.org OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "wind-systems-magazine",
+          "publisher": "Wind Systems Magazine",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "stanford-events",
+          "publisher": "Stanford University",
+          "sourceClass": "conferences_universities",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "baird-maritime",
+          "publisher": "Baird Maritime",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "eco-magazine",
+          "publisher": "ECO Magazine",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "offshore-source",
+          "publisher": "Offshore Source",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        },
+        {
+          "sourceId": "korea-offshore-wind-intelligence",
+          "publisher": "Korea Offshore Wind Intelligence",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry discovery with focused follow-ups. Counts cover reviewed dated records, including primary follow-ups attributed to the discovery source. Zero does not establish publisher absence or outage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-11-15 before:2026-11-23"
+        }
+      ]
+    },
+    "selectionModel": {
+      "id": "engineering_selection_score_v1",
+      "label": "Engineering Selection Score",
+      "description": "Deterministic 100-point score computed from source-backed Engineering source records before diversity-aware selection.",
+      "components": [
+        {
+          "componentId": "engineering_relevance",
+          "label": "Engineering relevance",
+          "maxScore": 30
+        },
+        {
+          "componentId": "project_company",
+          "label": "Project / company",
+          "maxScore": 25
+        },
+        {
+          "componentId": "technology",
+          "label": "Technology",
+          "maxScore": 20
+        },
+        {
+          "componentId": "policy_market",
+          "label": "Policy / market",
+          "maxScore": 15
+        },
+        {
+          "componentId": "source_quality",
+          "label": "Source quality",
+          "maxScore": 10
+        }
+      ],
+      "diversityRules": [
+        "Rank candidates by Engineering Selection Score.",
+        "Prefer not to select two primary highlights from the same detected project group when enough alternatives exist.",
+        "Use source record ID as the final deterministic tie-breaker."
+      ]
+    },
+    "candidates": [
+      {
+        "candidateId": "eng-src-2026-11-22-ar8-budget",
+        "sourceRecordId": "eng-src-2026-11-22-ar8-budget",
+        "selected": true,
+        "selectedBriefingItemId": "eng-item-2026-11-22-ar8-budget",
+        "rawRank": 1,
+        "finalRank": 1,
+        "selectionReason": "selected_after_diversity",
+        "diversityReason": "Selected by score while adding source/project coverage.",
+        "engineeringSelectionScore": {
+          "modelId": "engineering_selection_score_v1",
+          "total": 38,
+          "maxScore": 100,
+          "components": [
+            {
+              "componentId": "engineering_relevance",
+              "label": "Engineering relevance",
+              "score": 21,
+              "maxScore": 30,
+              "evidence": [
+                "floating wind signal",
+                "offshore wind signal"
+              ]
+            },
+            {
+              "componentId": "project_company",
+              "label": "Project / company",
+              "score": 0,
+              "maxScore": 25,
+              "evidence": []
+            },
+            {
+              "componentId": "technology",
+              "label": "Technology",
+              "score": 0,
+              "maxScore": 20,
+              "evidence": []
+            },
+            {
+              "componentId": "policy_market",
+              "label": "Policy / market",
+              "score": 7,
+              "maxScore": 15,
+              "evidence": [
+                "policy/market signals: government",
+                "government source type"
+              ]
+            },
+            {
+              "componentId": "source_quality",
+              "label": "Source quality",
+              "score": 10,
+              "maxScore": 10,
+              "evidence": [
+                "government announcement source type"
+              ]
+            }
+          ]
+        },
+        "diversitySignals": {
+          "publisher": "Department for Energy Security and Net Zero",
+          "projectGroup": null,
+          "topicGroup": "policy",
+          "regionHint": "Europe"
+        }
+      },
+      {
+        "candidateId": "eng-src-2026-11-22-kincardine-monitoring",
+        "sourceRecordId": "eng-src-2026-11-22-kincardine-monitoring",
+        "selected": true,
+        "selectedBriefingItemId": "eng-item-2026-11-22-kincardine-monitoring",
+        "rawRank": 2,
+        "finalRank": 2,
+        "selectionReason": "selected_after_diversity",
+        "diversityReason": "Selected by score while adding source/project coverage.",
+        "engineeringSelectionScore": {
+          "modelId": "engineering_selection_score_v1",
+          "total": 30,
+          "maxScore": 100,
+          "components": [
+            {
+              "componentId": "engineering_relevance",
+              "label": "Engineering relevance",
+              "score": 21,
+              "maxScore": 30,
+              "evidence": [
+                "floating wind signal",
+                "offshore wind signal"
+              ]
+            },
+            {
+              "componentId": "project_company",
+              "label": "Project / company",
+              "score": 3,
+              "maxScore": 25,
+              "evidence": [
+                "project/company event signals: project"
+              ]
+            },
+            {
+              "componentId": "technology",
+              "label": "Technology",
+              "score": 0,
+              "maxScore": 20,
+              "evidence": []
+            },
+            {
+              "componentId": "policy_market",
+              "label": "Policy / market",
+              "score": 0,
+              "maxScore": 15,
+              "evidence": []
+            },
+            {
+              "componentId": "source_quality",
+              "label": "Source quality",
+              "score": 6,
+              "maxScore": 10,
+              "evidence": [
+                "industry news source type"
+              ]
+            }
+          ]
+        },
+        "diversitySignals": {
+          "publisher": "offshoreWIND.biz",
+          "projectGroup": null,
+          "topicGroup": "engineering",
+          "regionHint": "Unspecified"
+        }
+      }
+    ]
+  }
+}

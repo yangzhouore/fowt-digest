@@ -18,6 +18,16 @@ const paperKeywords: Partial<Record<string, readonly string[]>> = {
   paper_openalex_28dd392021cd8142: ["Dynamic reconfiguration", "Vertical axis wind turbine", "Mooring stiffness degradation"],
   paper_doi_0e278c4206ea65f8: ["GRU sensor reconstruction", "Floating offshore wind turbine", "False-data injection"],
   paper_doi_912c60bbd0e5194b: ["Economic viability", "Market conditions", "Financial support mechanisms"],
+  paper_doi_ce3379191748029e: ["Active roll control", "Wave information", "Barge"],
+  paper_doi_d73c34b602ed0f05: ["Fully coupled simulation", "Wave groups", "Floating offshore wind"],
+  paper_doi_f6efaab263c277a2: ["Active structural control", "Platform stabilisation", "IEA 15 MW"],
+  paper_doi_1081183f9d1dfad5: ["Lattice Boltzmann", "Cross-solver comparison", "Heave and pitch"],
+  paper_doi_868db4e949687210: ["Wind profiles", "Stable boundary layer", "Turbine response"],
+  paper_doi_94e313242e072a8a: ["KC-dependent", "Heave modelling", "Thick heave plates"],
+  paper_doi_a47560314a4b2502: ["Decay analyses", "Floating wind turbines"],
+  paper_doi_af59796d7bd51580: ["Wind farm control", "Control systems", "Review"],
+  paper_doi_2d8129594aa297ae: ["Tension leg platform", "Anchorage flexibility", "Tendon load"],
+  paper_doi_27e99e3acdffba2e: ["Hull structural response", "Graph-convolutional", "Physics-guided"],
 };
 
 type BriefingStoryProps = {

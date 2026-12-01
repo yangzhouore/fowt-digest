@@ -39,7 +39,7 @@
 .contextNote { padding: 14px 18px; border-left: 2px solid var(--border); color: var(--muted); font-size: var(--text-ui); line-height: var(--leading-ui); }
 .supply { margin-top: 0; }
 .action { border-left: 2px solid var(--accent); padding: 4px 18px; margin: 20px 0; }
-.moreLink { display: inline-block; margin-top: 10px; font-size: 0.8rem; }
+.moreLink { display: inline-block; margin-top: var(--space-2); font-size: var(--text-ui); line-height: var(--leading-ui); }
 .glossary, .registry { border-top: 1px solid var(--border); margin-top: 22px; padding: 16px 0; }
 .guide summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: var(--text-ui); line-height: var(--leading-ui); }
 .glossary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin-top: 22px; }

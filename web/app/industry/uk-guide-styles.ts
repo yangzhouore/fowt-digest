@@ -89,7 +89,7 @@ html[lang="zh-CN"] .uk-guide span.uk-zh { display:inline; }
 .uk-guide figcaption { margin-top:16px; color:var(--muted); font-size:var(--text-caption); line-height:var(--leading-caption); }
 .uk-guide .uk-decision-map { border:1px solid var(--border); padding:24px; margin:24px 0; background:var(--paper); }
 .uk-guide .uk-decision-map > div { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
-.uk-guide .uk-decision-map span { padding:12px; border:1px solid var(--border); font-size:.88rem; }
+.uk-guide .uk-decision-map span { padding:var(--space-3); border:var(--border-width) solid var(--border); font-size:var(--text-ui); line-height:var(--leading-ui); }
 .uk-guide .uk-decision-map > p:first-child { margin:0; color:var(--accent); font-size:var(--text-caption); line-height:var(--leading-caption); }
 .uk-guide .uk-power-lanes { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border); margin-bottom:30px; }
 .uk-guide .uk-power-lanes > div { padding:24px; }

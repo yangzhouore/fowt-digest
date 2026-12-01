@@ -10,14 +10,21 @@ test.beforeEach(async ({ page }) => {
 
 test("Project filters keep values and open details while the language changes", async ({ page }) => {
   await page.goto("/projects");
-  const country = page.locator(".project-filter-controls label").filter({ hasText: /^\s*国家/ }).locator("select");
+  await page.getByText("其他筛选条件", { exact: true }).click();
+  const country = page.getByRole("combobox", { name: "国家", exact: true });
   await country.selectOption("United Kingdom");
   const count = await page.locator(".project-index-list > li").count();
-  await page.locator(".project-index-list details").first().evaluate((node) => { (node as HTMLDetailsElement).open = true; });
+  const firstProject = page.locator(".project-index-list > li").first();
+  await firstProject.getByText("评估、门槛与里程碑", { exact: true }).click();
   await page.getByRole("button", { name: "EN", exact: true }).click();
-  await expect(page.locator(".project-filter-controls label").filter({ hasText: /^\s*Country/ }).locator("select")).toHaveValue("United Kingdom");
+  const countryInEnglish = page.getByRole("combobox", { name: "Country", exact: true });
+  await expect(countryInEnglish).toBeVisible();
+  await expect(countryInEnglish).toHaveValue("United Kingdom");
   await expect(page.locator(".project-index-list > li")).toHaveCount(count);
-  await expect(page.locator(".project-index-list details").first()).toHaveAttribute("open", "");
+  const projectDetails = firstProject.locator("details").filter({
+    has: page.getByText("Assessment, gates & milestones", { exact: true }),
+  });
+  await expect(projectDetails).toHaveAttribute("open", "");
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await expect(country).toHaveValue("United Kingdom");
   await expect(country.locator("option:checked")).toHaveText("英国");

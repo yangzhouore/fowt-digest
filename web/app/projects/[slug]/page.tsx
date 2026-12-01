@@ -1,3 +1,5 @@
+import { translateContentText } from "../../i18n/render-content";
+import type { CSSProperties } from "react";
 import { ProjectRelationships } from "../project-relationships";
 import { localizeServerContent } from "../../i18n/server-content";
 import Link from "next/link";
@@ -72,7 +74,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           ? null
           : `${project.turbineRatingMw} MW`,
     },
-    { label: "Water depth", value: project.waterDepthM },
+    { label: "Water depth", value: project.waterDepthM === null ? null : `${project.waterDepthM} m` },
     { label: "Distance offshore", value: project.distanceOffshore },
     { label: "Expected COD", value: project.expectedCod },
     { label: "Actual COD", value: project.actualCod },
@@ -103,8 +105,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     <main className="project-profile-page">
       <article>
         <section className="project-detail-hero" aria-labelledby="project-heading">
-          <p className="eyebrow"><LocalizedCopy en="Project profile" zh="项目档案" /></p>
-          <h1 id="project-heading">{project.name}</h1>
+          <ProjectTitle name={project.name} />
           <p>
             {project.locationDescription ?? project.seaArea ?? project.country}
           </p>
@@ -142,36 +143,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <ProjectRelationships groups={groupedRelationships} />
         <ProjectReviewStrip project={project} />
 
-        <section className="project-technical" aria-labelledby="technical-heading">
-          <h2 id="technical-heading"><LocalizedCopy en="Technical configuration" zh="技术配置" /></h2>
-          {technicalFacts.length > 0 ? (
-            <dl className="project-fact-grid">
-              {technicalFacts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p className="project-muted-note">
-              No additional technical configuration facts are verified in the
-              current dataset.
-            </p>
-          )}
-        </section>
+        <ProjectTechnical facts={technicalFacts} />
 
         <section className="project-timeline-section" aria-labelledby="timeline-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow"><LocalizedCopy en="Timeline" zh="时间线" /></p>
-            <h2 id="timeline-heading"><LocalizedCopy en="Source-backed milestones" zh="有来源依据的里程碑" /></h2>
-          </div>
+          <h2 id="timeline-heading"><LocalizedCopy en="Source-backed milestones" zh="有来源依据的里程碑" /></h2>
           {project.timelineEvents.length > 0 ? (
             <ol className="project-timeline">
               {project.timelineEvents.map((event) => (
                 <li key={event.id}>
                   <time dateTime={event.date}>
-                    {formatDate(event.date, event.datePrecision)}
+                    {formatMilestoneDate(event.date, event.datePrecision)}
                   </time>
                   <div>
                     <p className="project-timeline-type">
@@ -200,38 +181,84 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <ProjectReviewHistory project={project} />
 
         <section className="project-sources" aria-labelledby="sources-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow"><LocalizedCopy en="Provenance" zh="溯源" /></p>
-            <h2 id="sources-heading"><LocalizedCopy en="Sources supporting this profile" zh="支持本档案的来源" /></h2>
-          </div>
-          <ol className="project-source-list">
-            {project.sources.map((source) => (
-              <li key={source.sourceId}>
-                <article>
-                  <p className="project-source-tier">Tier {source.sourceTier}</p>
-                  <h3>
-                    <a href={source.url}>{source.title}</a>
-                  </h3>
-                  <p>
-                    {source.publisher} / accessed {source.accessedDate}
-                  </p>
-                  <p>{source.licenseNote}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
+          <h2 id="sources-heading"><LocalizedCopy en="Sources" zh="来源" /></h2>
+          <ProjectSourceCards sources={project.sources} />
         </section>
 
-        <section aria-labelledby="project-navigation-heading">
-          <h2 id="project-navigation-heading"><LocalizedCopy en="Project index" zh="项目索引" /></h2>
-          <p className="text-link-row">
-            <Link href="/projects"><LocalizedCopy en="Back to all projects" zh="返回全部项目" /></Link>
-          </p>
-        </section>
+        <p className="text-link-row project-back-link">
+          <Link href="/projects"><LocalizedCopy en="Back to all projects" zh="返回全部项目" /></Link>
+        </p>
       </article>
 
     </main>
   ));
+}
+
+function ProjectStatusIntro({ assessment }: { assessment: string }) {
+  // The stored assessment opens with a stage label. Select its first substantive sentence.
+  const brief = (text: string, language: string, minLength: number) => {
+    const sentences = Array.from(new Intl.Segmenter(language, { granularity: "sentence" }).segment(text),
+      ({ segment }) => segment.trim());
+    return sentences.slice(1).find((sentence) => sentence.length >= minLength) ?? sentences[0] ?? text;
+  };
+  const english = brief(assessment, "en", 50);
+  const chinese = translateContentText(assessment, "zh");
+
+  return (
+    <div className="project-status-intro">
+      <h2 id="stands-heading"><LocalizedCopy en="Project status" zh="项目现状" /></h2>
+      <p><LocalizedCopy en={english} zh={chinese === assessment ? english : brief(chinese, "zh", 20)} /></p>
+    </div>
+  );
+}
+
+function ProjectTechnical({ facts }: { facts: { label: string; value: string | null }[] }) {
+  return localizeServerContent(
+    <section className="project-technical project-intel-section" aria-labelledby="technical-heading">
+      <h2 id="technical-heading"><LocalizedCopy en="Technical configuration" zh="技术配置" /></h2>
+      {facts.length > 0 ? (
+        <dl className="project-fact-grid">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="project-muted-note">
+          <LocalizedCopy en="No additional technical configuration facts are verified in the current dataset."
+            zh="当前数据集中没有已核实的其他技术配置事实。" />
+        </p>
+      )}
+    </section>,
+  );
+}
+
+function formatMilestoneDate(date: string, precision: Parameters<typeof formatDate>[1]) {
+  return precision === "day" ? date.split("-").reverse().join("/") : formatDate(date, precision);
+}
+
+function ProjectTitle({ name }: { name: string }) {
+  const titleSize = { "--project-title-length": name.length } as CSSProperties;
+  return localizeServerContent(<h1 id="project-heading" style={titleSize}>{name}</h1>);
+}
+
+function ProjectSourceCards({ sources }: { sources: ProjectWithRelations["sources"] }) {
+  return localizeServerContent(
+    <ol className="project-source-list project-source-cards">
+      {sources.map((source) => (
+        <li key={source.sourceId}>
+          <article>
+            <p className="project-source-tier">Tier {source.sourceTier}</p>
+            <h3><a href={source.url}>{source.title}</a></h3>
+            <p>{source.publisher} / accessed {source.accessedDate}</p>
+            <p>{source.licenseNote}</p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 function groupRelationships(
@@ -278,10 +305,9 @@ function ProjectIntelligenceDetailPage({
     <main className="project-profile-page">
       <article className="project-intel-detail">
         <section className="project-intel-hero" aria-labelledby="project-heading">
-          <p className="eyebrow"><LocalizedCopy en="Project intelligence" zh="项目情报" /></p>
           <div className="project-intel-hero-grid">
             <div>
-              <h1 id="project-heading">{project.name}</h1>
+              <ProjectTitle name={project.name} />
               <p className="project-intel-status-line">
                 {formatStatus(project.normalizedStatus)} · {shortFidStatus(intelligence.fidStatus)}
               </p>
@@ -291,7 +317,9 @@ function ProjectIntelligenceDetailPage({
               {headlineFacts.map((fact) => (
                 <div key={fact.label}>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd>{fact.value.toLowerCase() === "not verified"
+                    ? <span className="project-short-fact"><LocalizedCopy en="Unverified" zh="未核实" /></span>
+                    : fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -302,21 +330,18 @@ function ProjectIntelligenceDetailPage({
         <ProjectReviewStrip project={project} />
 
         <section className="project-intel-section project-intel-stands" aria-labelledby="stands-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Where the project stands</p>
-            <h2 id="stands-heading">{whereStandsHeading(project, intelligence)}</h2>
-          </div>
+          <ProjectStatusIntro assessment={intelligence.currentAssessment} />
           <div className="project-intel-two-column">
-            <article>
-              <h3>Confirmed</h3>
+            <article className="project-confirmed">
+              <h3><LocalizedCopy en="Confirmed facts" zh="已核实事实" /></h3>
               <ul>
-                {intelligence.confirmedFacts.slice(0, 4).map((fact) => (
+                {intelligence.confirmedFacts.map((fact) => (
                   <li key={fact.text}>{fact.text}</li>
                 ))}
               </ul>
             </article>
             <article>
-              <h3>Assessment</h3>
+              <h3><LocalizedCopy en="Editorial interpretation" zh="编辑解读" /></h3>
               <p>{intelligence.editorialInferences[0]?.text ?? intelligence.currentAssessment}</p>
               <p className="project-intel-fid-note">{intelligence.fidStatus}</p>
             </article>
@@ -339,10 +364,7 @@ function ProjectIntelligenceDetailPage({
         </section>
 
         <section className="project-intel-section" aria-labelledby="watch-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">What to watch next</p>
-            <h2 id="watch-heading">Signals that would change the assessment</h2>
-          </div>
+          <h2 id="watch-heading"><LocalizedCopy en="What to watch next" zh="下一步关注" /></h2>
           <ol className="project-intel-watchpoints">
             {watchpoints.map((item) => (
               <li key={item.title}>
@@ -354,15 +376,12 @@ function ProjectIntelligenceDetailPage({
         </section>
 
         <section className="project-timeline-section project-intel-section project-intel-secondary" aria-labelledby="timeline-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Material timeline</p>
-            <h2 id="timeline-heading">Source-backed milestones</h2>
-          </div>
+          <h2 id="timeline-heading"><LocalizedCopy en="Source-backed milestones" zh="有来源依据的里程碑" /></h2>
           <ol className="project-timeline">
             {project.timelineEvents.map((event) => (
               <li key={event.id}>
                 <time dateTime={event.date}>
-                  {formatDate(event.date, event.datePrecision)}
+                  {formatMilestoneDate(event.date, event.datePrecision)}
                 </time>
                 <div>
                   <p className="project-timeline-type">
@@ -381,30 +400,10 @@ function ProjectIntelligenceDetailPage({
           </ol>
         </section>
 
-        <section className="project-technical project-intel-section project-intel-secondary" aria-labelledby="technical-heading">
-          <h2 id="technical-heading">Technical configuration</h2>
-          {technicalFacts.length > 0 ? (
-            <dl className="project-fact-grid">
-              {technicalFacts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p className="project-muted-note">
-              No additional technical configuration facts are verified in the
-              current dataset.
-            </p>
-          )}
-        </section>
+        <ProjectTechnical facts={technicalFacts} />
 
         <section className="project-intel-section" aria-labelledby="story-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Why the story changed</p>
-            <h2 id="story-heading">From original thesis to current gate</h2>
-          </div>
+          <h2 id="story-heading"><LocalizedCopy en="How the project evolved" zh="项目演变" /></h2>
           <ol className="project-intel-story-chain">
             {storySteps.map((step) => (
               <li key={step.label}>
@@ -419,36 +418,15 @@ function ProjectIntelligenceDetailPage({
         <ProjectEngineeringCoverage projectId={project.id} />
 
         <section className="project-sources project-intel-section project-intel-secondary" aria-labelledby="sources-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Sources</p>
-            <h2 id="sources-heading">Provenance</h2>
-          </div>
-          <ol className="project-source-list">
-            {project.sources.map((source) => (
-              <li key={source.sourceId}>
-                <article>
-                  <p className="project-source-tier">Tier {source.sourceTier}</p>
-                  <h3>
-                    <a href={source.url}>{source.title}</a>
-                  </h3>
-                  <p>
-                    {source.publisher} / accessed {source.accessedDate}
-                  </p>
-                  <p>{source.licenseNote}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
+          <h2 id="sources-heading"><LocalizedCopy en="Sources" zh="来源" /></h2>
+          <ProjectSourceCards sources={project.sources} />
         </section>
 
         <ProjectReviewHistory project={project} />
 
-        <section className="project-intel-section project-intel-secondary" aria-labelledby="project-navigation-heading">
-          <h2 id="project-navigation-heading">Project index</h2>
-          <p className="text-link-row">
-            <Link href="/projects">Back to all projects</Link>
-          </p>
-        </section>
+        <p className="text-link-row project-back-link">
+          <Link href="/projects">Back to all projects</Link>
+        </p>
       </article>
 
     </main>
@@ -559,10 +537,9 @@ function GreenVoltProjectDetailPage({
     <main className="project-profile-page">
       <article className="green-volt-detail">
         <section className="green-volt-hero" aria-labelledby="project-heading">
-          <p className="eyebrow"><LocalizedCopy en="Project intelligence" zh="项目情报" /></p>
           <div className="green-volt-hero-grid">
             <div>
-              <h1 id="project-heading">Green Volt</h1>
+              <ProjectTitle name={project.name} />
               <p className="green-volt-status-line">Active · Pre-FID</p>
               <p className="green-volt-standfirst">
                 A consented 560 MW floating wind project with government-backed
@@ -574,7 +551,9 @@ function GreenVoltProjectDetailPage({
               {headlineFacts.map((fact) => (
                 <div key={fact.label}>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd>{fact.value.toLowerCase() === "not verified"
+                    ? <span className="project-short-fact"><LocalizedCopy en="Unverified" zh="未核实" /></span>
+                    : fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -585,13 +564,10 @@ function GreenVoltProjectDetailPage({
         <ProjectReviewStrip project={project} />
 
         <section className="green-volt-section green-volt-stands" aria-labelledby="stands-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Where the project stands</p>
-            <h2 id="stands-heading">De-risked, but not committed to construction</h2>
-          </div>
+          <ProjectStatusIntro assessment={intelligence.currentAssessment} />
           <div className="green-volt-two-column">
-            <article>
-              <h3>Confirmed</h3>
+            <article className="project-confirmed">
+              <h3><LocalizedCopy en="Confirmed facts" zh="已核实事实" /></h3>
               <ul>
                 <li>Onshore and offshore consent is secured.</li>
                 <li>Green Volt holds a Crown Estate Scotland option agreement.</li>
@@ -600,8 +576,8 @@ function GreenVoltProjectDetailPage({
               </ul>
             </article>
             <article>
-              <h3>Assessment</h3>
-              <p>{intelligence.currentAssessment}</p>
+              <h3><LocalizedCopy en="Editorial interpretation" zh="编辑解读" /></h3>
+              <p>{intelligence.editorialInferences[0]?.text ?? intelligence.currentAssessment}</p>
               <p className="green-volt-fid-note">{intelligence.fidStatus}</p>
             </article>
           </div>
@@ -623,10 +599,7 @@ function GreenVoltProjectDetailPage({
         </section>
 
         <section className="green-volt-section" aria-labelledby="watch-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">What to watch next</p>
-            <h2 id="watch-heading">Signals that would change the assessment</h2>
-          </div>
+          <h2 id="watch-heading"><LocalizedCopy en="What to watch next" zh="下一步关注" /></h2>
           <ol className="green-volt-watchpoints">
             {watchpoints.map((item) => (
               <li key={item.title}>
@@ -638,15 +611,12 @@ function GreenVoltProjectDetailPage({
         </section>
 
         <section className="project-timeline-section green-volt-section green-volt-secondary" aria-labelledby="timeline-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Material timeline</p>
-            <h2 id="timeline-heading">Source-backed milestones</h2>
-          </div>
+          <h2 id="timeline-heading"><LocalizedCopy en="Source-backed milestones" zh="有来源依据的里程碑" /></h2>
           <ol className="project-timeline">
             {project.timelineEvents.map((event) => (
               <li key={event.id}>
                 <time dateTime={event.date}>
-                  {formatDate(event.date, event.datePrecision)}
+                  {formatMilestoneDate(event.date, event.datePrecision)}
                 </time>
                 <div>
                   <p className="project-timeline-type">
@@ -666,10 +636,7 @@ function GreenVoltProjectDetailPage({
         </section>
 
         <section className="green-volt-section" aria-labelledby="story-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Why the story changed</p>
-            <h2 id="story-heading">From route to market to gating decisions</h2>
-          </div>
+          <h2 id="story-heading"><LocalizedCopy en="How the project evolved" zh="项目演变" /></h2>
           <ol className="green-volt-story-chain">
             {storySteps.map((step) => (
               <li key={step.label}>
@@ -684,36 +651,15 @@ function GreenVoltProjectDetailPage({
         <ProjectEngineeringCoverage projectId={project.id} />
 
         <section className="project-sources green-volt-section green-volt-secondary" aria-labelledby="sources-heading">
-          <div className="project-section-copy">
-            <p className="eyebrow">Sources</p>
-            <h2 id="sources-heading">Provenance</h2>
-          </div>
-          <ol className="project-source-list">
-            {project.sources.map((source) => (
-              <li key={source.sourceId}>
-                <article>
-                  <p className="project-source-tier">Tier {source.sourceTier}</p>
-                  <h3>
-                    <a href={source.url}>{source.title}</a>
-                  </h3>
-                  <p>
-                    {source.publisher} / accessed {source.accessedDate}
-                  </p>
-                  <p>{source.licenseNote}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
+          <h2 id="sources-heading"><LocalizedCopy en="Sources" zh="来源" /></h2>
+          <ProjectSourceCards sources={project.sources} />
         </section>
 
         <ProjectReviewHistory project={project} />
 
-        <section className="green-volt-section green-volt-secondary" aria-labelledby="project-navigation-heading">
-          <h2 id="project-navigation-heading">Project index</h2>
-          <p className="text-link-row">
-            <Link href="/projects">Back to all projects</Link>
-          </p>
-        </section>
+        <p className="text-link-row project-back-link">
+          <Link href="/projects">Back to all projects</Link>
+        </p>
       </article>
 
     </main>
@@ -855,22 +801,6 @@ function shortFidStatus(value: string): string {
     return "FID not reached";
   }
   return "FID UNKNOWN";
-}
-
-function whereStandsHeading(
-  project: ProjectWithRelations,
-  intelligence: NonNullable<ProjectWithRelations["intelligence"]>,
-) {
-  if (project.normalizedStatus === "operational") {
-    return "Operating asset; remaining questions are evidence gaps";
-  }
-  if (intelligence.fidStatus.startsWith("FID not verified")) {
-    return "De-risked, but not committed to construction";
-  }
-  if (intelligence.fidStatus.startsWith("FID not reached")) {
-    return "Early stage; execution is not yet committed";
-  }
-  return "Current evidence defines the next gate";
 }
 
 function executionState(project: ProjectWithRelations): string {

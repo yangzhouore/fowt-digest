@@ -25,7 +25,6 @@ export function ProjectPublicEvidence({ project }: { project: ProjectWithRelatio
   const evidence = getProjectPublicEvidence(project);
   const readiness = getProjectReadiness(project);
   return localizeServerContent(<section className="project-intel-section project-public-evidence" aria-labelledby="readiness-heading">
-    <p className="eyebrow"><Copy en="Public evidence" zh="公开证据" /></p>
     <h2 id="readiness-heading"><Copy en="Public evidence by readiness area" zh="各准备度领域的公开证据" /></h2>
     <p className="project-muted-note"><Copy en="Readiness states are editorial assessments. Linked records show their evidence context; counts do not measure completeness or technical quality. Missing evidence does not prove inactivity." zh="准备度状态属于编辑评估。关联记录展示证据背景；数量不代表完整程度或技术质量。证据缺失不等于项目停滞。" /></p>
     <div className="project-evidence-table" role="table" aria-label={`${project.name} readiness matrix`}>
@@ -73,13 +72,13 @@ export function ProjectReviewHistory({ project }: { project: ProjectWithRelation
   const changeLabels = { fact: { en: "Factual record change", zh: "事实记录变化" }, assessment: { en: "Editorial assessment change", zh: "编辑评估变化" }, mapping: { en: "Evidence-mapping maintenance", zh: "证据关联维护" } };
   return localizeServerContent(<section id="review-history" className="project-intel-section project-review-history" aria-labelledby="review-history-heading">
     <h2 id="review-history-heading"><Copy en="Review history & changes" zh="复核历史与变化" /></h2>
-    <p className="project-muted-note"><Copy en="A review describes the named public evidence and its limits. Partial reviews do not advance the completed assessment date. Mapping maintenance is not a change in real-world project status." zh="复核仅针对列明的公开证据及其边界。部分复核不会更新已完成评估日期。证据关联维护不代表项目现实状态发生变化。" /></p>
+    <p className="project-muted-note"><Copy en="Each review covers specific public evidence. Only a completed review updates the assessment date." zh="每次复核仅涵盖特定公开证据。只有完成复核才会更新评估日期。" /></p>
     {evidence.reviews.length ? <ol className="project-review-list">{evidence.reviews.map((review) => <li key={review.id}>
       <h3><time dateTime={review.date}>{review.date}</time> · {review.outcome === "completed" ? <Copy en="Completed public-source review" zh="已完成公开来源复核" /> : <Copy en="Partial public-source review" zh="部分公开来源复核" />}</h3>
       <p>{review.summary}</p>
-      <p><strong><Copy en="Limitations" zh="局限" />: </strong>{review.limitations}</p>
-      <details><summary><Copy en="Review scope & source inspections" zh="复核范围与来源查阅记录" /></summary>
+      <details><summary><Copy en="Scope, limitations & sources" zh="范围、局限与来源" /></summary>
         <div className="project-evidence-content">
+          <p><strong><Copy en="Limitations" zh="局限" />: </strong>{review.limitations}</p>
           <h4><Copy en="Area findings" zh="各领域复核结果" /></h4>
           <dl className="project-review-findings">{review.findings.map((finding) => <div key={finding.area}><dt><Copy en={finding.area} zh={areaZh[finding.area]} /></dt><dd>{finding.note} {finding.sourceIds.map((id, index) => <a key={id} href={evidence.sourceById[id]?.url}>[{index + 1}]</a>)}</dd></div>)}</dl>
           <h4><Copy en="Material actually reviewed" zh="实际查阅材料" /></h4>
@@ -93,6 +92,7 @@ export function ProjectReviewHistory({ project }: { project: ProjectWithRelation
       {!evidence.changes.some((change) => change.reviewId === review.id && change.kind !== "mapping") && review.outcome === "completed" && <p><Copy en="No material change identified within the reviewed scope." zh="在本次复核范围内未发现实质变化。" /></p>}
     </li>)}</ol> : <p><Copy en="No assessment review history recorded" zh="未记录评估复核历史" /></p>}
     {evidence.changes.length > 0 && <details className="project-change-history"><summary><Copy en="Recorded changes" zh="已记录变化" /> ({evidence.changes.length})</summary>
+      {evidence.changes.some((change) => change.kind === "mapping") && <p className="project-muted-note"><Copy en="Evidence mapping changes update which records are linked to the project." zh="证据关联变更更新与项目关联的记录。" /></p>}
       <ol className="project-review-list">{evidence.changes.map((change) => <li key={change.id}>
         <h3><Copy {...changeLabels[change.kind]} /> · <time dateTime={change.date}>{change.date}</time></h3>
         <p><Copy en={change.area} zh={areaZh[change.area] ?? "项目"} /></p>

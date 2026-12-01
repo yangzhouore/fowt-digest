@@ -569,7 +569,7 @@ test("a project overview link opens Hywind Tampen intelligence and returns to th
   await expect(page.getByRole("heading", { name: "Hywind Tampen", level: 1, exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lifecycle gates", exact: true })).toBeVisible();
   await expect(page.getByRole("table", { name: "Hywind Tampen readiness matrix" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Signals that would change the assessment", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What to watch next", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Back to all projects", exact: true }).click();
   await expect(page).toHaveURL("/projects");
   await expect(page.getByRole("heading", { name: "Project landscape", exact: true })).toBeVisible();

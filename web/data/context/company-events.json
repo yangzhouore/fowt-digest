@@ -16818,6 +16818,27 @@
           "name": "Isleburn"
         }
       ]
+    },
+    {
+      "id": "technipfmc-66kv-dynamic-inter-array-cable-qualification",
+      "publishedDate": "2026-10-05",
+      "title": "TechnipFMC qualifies 66 kV dynamic cable for floating wind",
+      "summary": "TechnipFMC announced that its 66 kV dynamic inter-array cable for floating wind qualified to CIGRE TB 862. Bureau Veritas independently verified the full-scale electrical and wet-ageing tests, which included 1.5 million flex-fatigue cycles under simulated North Sea conditions. The qualified design covers water depths of up to 350 m and a 25-year service life.",
+      "category": "technology_engineering",
+      "companyIds": [
+        "technipfmc",
+        "bureau-veritas"
+      ],
+      "projectIds": [],
+      "reviewedOn": "2026-12-01",
+      "sources": [
+        {
+          "kind": "external",
+          "publisher": "TechnipFMC",
+          "url": "https://www.technipfmc.com/en/media/news/2026/09/technipfmc-qualifies-66kv-dynamic-inter-array-cable-for-floating-wind/",
+          "tier": "primary"
+        }
+      ]
     }
   ]
 }

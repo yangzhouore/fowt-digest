@@ -40,9 +40,10 @@ technical flows and machine-readable material.
 | Small UI | 14 px | 1.45 | Regular or semibold as needed |
 | Body | 16 px | 1.6 | Regular |
 | Lead | 18 px | 1.6 | Regular or medium |
-| Card title | 18–20 px | 1.3 | Generally 600–700 |
-| Section title | 24 px | 1.2 | 600 |
-| Page title | 36–44 px on desktop | 1.13 | Medium or semibold |
+| Compact title | 18 px | 1.3 | 600 |
+| Card title | 20 px | 1.3 | 600 |
+| Section title | 24 px | 1.2 | 600, sentence case |
+| Page title | 36 px, about 30 px on mobile | 1.13 | 500–600 |
 | Approved editorial or guide display | 48–64 px for new uses | 1.08–1.15 | As appropriate to the guide |
 
 Use the visual role that fits the content while keeping the semantic heading
@@ -50,8 +51,7 @@ order. Use approximately 1.65–1.7 line height for long reading. Project
 profile titles wrap at a 30 px minimum and rise to 44 px. Existing Industry
 display sizing, the guide composition, paper-reader rhythm, dense tables,
 Project lifecycle visualizations and homepage editorial layout remain valid
-exceptions. The homepage retains its existing story size and uses the primary
-sans stack.
+exceptions. Homepage story titles scale between the compact and card roles.
 
 ## Controls and focus
 
@@ -60,15 +60,17 @@ minimum target where practical. Keep existing native control semantics,
 including label and disclosure behavior. Use a visible **2 px Accent outline**
 with a 2–3 px offset for keyboard focus on links, buttons, fields, selects and
 disclosures. A compound field may outline its entire container. Use an inset
-outline where an external outline would be clipped.
+outline where an external outline would be clipped. Neutral pressed filters
+use Selected, Ink, and Accent on the edge. Engineering category filters keep
+their category tints and use an inset selection indicator.
 
 ## Interactive surface rule
 
 Rainbow border communicates linked/navigation-capable surfaces. Keep a
 standard Border at rest and show rainbow when the primary destination link is
-hovered, active or keyboard focused. Rainbow does not replace keyboard focus
-indication. Keep a visible **2 px Accent outline** on keyboard focus. Secondary
-controls on a card keep their own focus indication.
+hovered, active or keyboard focused. Keep a visible **2 px Accent outline**
+on the focused link or its surface. Secondary controls on a card keep their
+own focus indication.
 
 Static information panels must not use rainbow interaction. Confirmed facts,
 editorial interpretation, technical configuration, lifecycle and readiness
@@ -78,12 +80,11 @@ themes. Verify normal-text WCAG AA contrast on Canvas and Surface.
 
 ## Shell and navigation
 
-- Keep the wordmark, small floating-wind mark, language controls, and
-  Preferences in the top bar. The desktop Search entry links to `/search`.
-  Search remains in both the sidebar and mobile menu. Theme changes apply to
-  the complete shell and content.
-- Keep Briefing, Explore, Search, and Subscribe in the primary navigation.
-  Projects, Companies, Industry, and Digital & AI form the Explore group.
+- Keep the wordmark, floating-wind mark, site-wide Search field, language
+  controls and theme toggle in the top bar. Search submits to `/search`.
+  Theme changes apply to the complete shell and content.
+- Keep Briefing, Projects, Companies, Industry, Digital & AI, and Subscribe
+  in the primary navigation. Explore remains available at `/explore`.
 - At wide widths use the sidebar. Below 960px use one non-modal navigation
   disclosure. Reassess this breakpoint if the reading column or utility controls
   no longer fit. Check 320px, 390px, both sides of the breakpoint, and desktop.
@@ -92,21 +93,31 @@ themes. Verify normal-text WCAG AA contrast on Canvas and Surface.
 - Keep one main landmark per route, real links, visible keyboard focus, and a
   single document scroll. The mobile menu closes after link activation and
   returns focus to its trigger when dismissed with Escape.
-- The footer provides Engineering and Research archives, Methodology, and
-  About. Keep specialist content within its existing reading widths.
+- The footer provides Methodology and About. The homepage tracks link to
+  their Engineering and Research archives.
 
 ## Content surfaces
 
 Prefer readable lists, headings, and quiet dividers. Use a Surface with a
 border for a lead or grouped content when it clarifies hierarchy. Preserve
 original headlines, metadata, and citations when localizing surrounding UI.
-Avoid decorative gradients, glassmorphism, excessive shadows, decorative
-animation, generic SaaS dashboard widgets, fake actions, and arbitrary colors.
+
+| Area | Application |
+| --- | --- |
+| Homepage | The horizontal week picker uses the control roles. Engineering and Research retain distinct editorial tracks with shared story and metadata styles. |
+| Engineering and Research | Edition links use linked card treatment. Edition stories, candidate lists and paper-reader sections use quiet separators, shared titles and reading text. Evidence tables retain their density. |
+| Projects | The directory and profile layouts use shared titles, card edges and spacing. Readiness and lifecycle states retain their semantic colors. Fact panels use quiet surfaces. |
+| Companies | Directory and timeline cards share the same title, metadata, field and panel roles. Dense rows keep their existing grouping. |
+| Industry | Long-form guides retain their display mastheads, technical diagrams and scrollable tables. Linked country cards respond to the guide link. Comparison and evidence panels use quiet boundaries. |
+| Digital & AI | The guide, workflow controls and Signal reader use shared type, field and panel roles. Technical layouts and comparison tables retain their internal structure. |
+| Search and Subscribe | Search filters, search fields, the email field and subscription controls share the UI roles. Search keeps its result list and Subscribe keeps its form layout. |
+| Explore, Briefings, Methodology and About | Navigation lists and reference sections use shared page titles, section titles, reading text and metadata within their established widths. |
 
 ## Editorial images
 
-The homepage masthead presents the briefing title, date range, and edition
-counts. Verified editorial imagery belongs within the Engineering Lead Story.
+The homepage shows the week picker above the Engineering and Research tracks
+and retains a screen-reader heading. Verified editorial imagery belongs within
+the Engineering Lead Story.
 
 Images require reviewed provenance. Attach an approved image to an exact
 canonical item or entity. Record what it depicts, the original source, credit,

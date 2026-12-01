@@ -470,6 +470,9 @@ test("Engineering search matches edition dates and combines with region filters"
   await page.goto("/engineering");
   const editions = page.locator(".engineering-briefing-editions > li");
   const initialCount = await editions.count();
+  const novemberEdition = editions.filter({ has: page.locator('a[href="/engineering/2026-11-15"]') });
+  await expect(novemberEdition.locator(".engineering-news-copy > span").first())
+    .toHaveText("UK and Japan sign offshore wind cooperation framework");
   const firstDate = await editions.first().locator(".engineering-briefing-card-meta > p").first().innerText();
   const year = firstDate.match(/\b\d{4}\b/)![0];
   const expectedCount = await editions.filter({ has: page.locator(".engineering-briefing-card-meta > p:first-child", { hasText: year }) }).count();

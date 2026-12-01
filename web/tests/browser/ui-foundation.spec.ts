@@ -101,6 +101,23 @@ async function expectFocusRing(surface: Locator) {
   await expect(surface).toHaveCSS("outline-width", "2px");
 }
 
+test("Industry uses shared title roles and reserves rainbow for country links", async ({ page }) => {
+  await page.goto("/industry");
+  await expect(page.locator("#comparison-heading")).toHaveCSS("font-size", "24px");
+  const country = page.locator(".country-card").first();
+  await expect(country.getByRole("heading")).toHaveCSS("font-size", "20px");
+  await expect(country).toHaveCSS("background-image", "none");
+
+  const guideLink = country.getByRole("link");
+  await focusWithKeyboard(page, guideLink);
+  await expectFocusRing(guideLink);
+  await expect(country).toHaveCSS("background-image", /linear-gradient/);
+
+  const staticPanel = page.locator(".country-schematic > div").first();
+  await staticPanel.hover();
+  await expect(staticPanel).toHaveCSS("background-image", "none");
+});
+
 test("navigation, search, buttons and linked surfaces expose visible keyboard focus", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

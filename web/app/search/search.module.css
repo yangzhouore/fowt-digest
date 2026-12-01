@@ -4,9 +4,14 @@
   padding-bottom: 2rem;
 }
 
-.form label,
 .meta,
 .status {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+.form label {
   color: var(--muted);
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
@@ -14,8 +19,8 @@
 
 .inputRow {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 .inputRow input,
@@ -46,13 +51,14 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 1.25rem;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .filters button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--selected);
+  color: var(--ink);
 }
 
 .results {
@@ -63,14 +69,16 @@
 
 .results li {
   border-top: 1px solid var(--border);
-  padding: 0.8rem 0;
+  padding: var(--space-4) 0;
 }
 
 .results h2 {
-  font-size: 1.18rem;
-  margin: 0.2rem 0;
+  font-size: var(--text-card-title);
+  margin: var(--space-1) 0;
+  line-height: var(--leading-card);
+  font-weight: 600;
 }
 
 .results p {
-  margin: 0.3rem 0;
+  margin: var(--space-1) 0;
 }

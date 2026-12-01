@@ -94,6 +94,8 @@ const expectedResearchCounts = new Map([
   ["2026-11-01", 86],
   ["2026-11-08", 165],
   ["2026-11-15", 135],
+  ["2026-11-22", 219],
+  ["2026-11-29", 215],
 ]);
 
 const retainedWeeks = new Set([
@@ -114,6 +116,8 @@ const retainedWeeks = new Set([
   "2026-11-01",
   "2026-11-08",
   "2026-11-15",
+  "2026-11-22",
+  "2026-11-29",
 ]);
 
 const failedReconstructionWeeks = new Set(["2026-08-16"]);

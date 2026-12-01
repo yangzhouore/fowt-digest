@@ -195,7 +195,7 @@ export function EngineeringSearch({
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <div className="engineering-news-copy">
-                          <span>{item.oneLineSummary}</span>
+                          <span>{item.title}</span>
                           {hasActiveFilter ? (
                             <p>{contextLine(item)}</p>
                           ) : null}

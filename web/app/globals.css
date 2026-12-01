@@ -4026,3 +4026,222 @@ dd {
   font-size: 0.72rem;
   font-weight: 700;
 }
+
+/* Project detail cards and responsive title. */
+.project-profile-page :is(.project-detail-hero, .project-intel-hero, .green-volt-hero) {
+  container-type: inline-size;
+}
+
+.project-profile-page section #project-heading {
+  max-width: none;
+  font-size: min(clamp(1rem, 5.5cqi, 3.15rem), calc(165cqi / var(--project-title-length)));
+  white-space: nowrap;
+}
+
+.project-profile-page :is(.project-intel-hero-facts, .green-volt-hero-facts) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 94px), 1fr));
+  gap: 8px;
+}
+
+.project-profile-page :is(.project-intel-hero-facts, .green-volt-hero-facts) > div {
+  display: grid;
+  align-content: center;
+  padding: 12px 6px;
+  text-align: center;
+  background: color-mix(in srgb, var(--fact-tint) 18%, var(--surface));
+}
+
+.project-profile-page :is(.project-intel-hero-facts, .green-volt-hero-facts) dd {
+  font-size: 0.9rem;
+}
+
+:is(.project-intel-hero-facts, .green-volt-hero-facts) dt {
+  color: var(--ink);
+}
+
+:is(.project-intel-hero-facts, .green-volt-hero-facts) .project-short-fact {
+  white-space: nowrap;
+}
+
+:is(.project-intel-hero-facts, .green-volt-hero-facts) > :nth-child(1) { --fact-tint: #5da980; }
+:is(.project-intel-hero-facts, .green-volt-hero-facts) > :nth-child(2) { --fact-tint: #58a7bd; }
+:is(.project-intel-hero-facts, .green-volt-hero-facts) > :nth-child(3) { --fact-tint: #9a7ce2; }
+:is(.project-intel-hero-facts, .green-volt-hero-facts) > :nth-child(4) { --fact-tint: #dd9c4b; }
+:is(.project-intel-hero-facts, .green-volt-hero-facts) > :nth-child(5) { --fact-tint: #dc789c; }
+
+.project-profile-page .project-confirmed.project-confirmed {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.project-confirmed ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.project-profile-page .project-confirmed li,
+.project-profile-page :is(.project-intel-watchpoints, .green-volt-watchpoints, .project-intel-story-chain, .green-volt-story-chain) li,
+.project-profile-page .project-source-cards > li,
+.project-profile-page .project-timeline > li,
+.project-profile-page .project-technical > :is(.project-fact-grid, .project-muted-note),
+.project-profile-page .project-review-list > li {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--shell-radius);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.project-profile-page :is(.project-intel-watchpoints, .green-volt-watchpoints, .project-intel-story-chain, .green-volt-story-chain) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.project-profile-page :is(.project-intel-story-chain, .green-volt-story-chain) li::after {
+  content: none;
+}
+
+.project-profile-page .project-timeline time {
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-profile-page h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif, inherit);
+  font-size: 2.1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-transform: none;
+}
+
+@media (max-width: 760px) {
+  .project-profile-page h2 {
+    font-size: 1.55rem;
+  }
+}
+
+.project-profile-page .project-review-strip h2 {
+  margin-bottom: 8px;
+}
+
+.project-status-intro p {
+  margin: 8px 0 0;
+}
+
+.project-profile-page .project-timeline {
+  gap: 12px;
+  margin-top: 0;
+}
+
+.project-profile-page .project-timeline-section:not(.project-intel-section, .green-volt-section) > h2 {
+  margin-bottom: 12px;
+}
+
+.project-profile-page .project-technical {
+  gap: 12px;
+  border-bottom: 0;
+}
+
+.project-technical > :is(.project-fact-grid, .project-muted-note) {
+  margin: 0;
+}
+
+.project-technical .project-fact-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 146px), 1fr));
+  gap: 14px 20px;
+}
+
+.project-technical .project-fact-grid > div {
+  padding: 0;
+  border: 0;
+}
+
+.project-technical .project-fact-grid dd {
+  margin-top: 4px;
+}
+
+.project-profile-page .project-review-history {
+  gap: 10px;
+}
+
+.project-review-history > p,
+.project-review-history .project-review-list {
+  margin: 0;
+}
+
+.project-review-history .project-review-list {
+  display: grid;
+  gap: 10px;
+}
+
+.project-review-history .project-review-list h3 {
+  margin-bottom: 6px;
+}
+
+.project-review-history .project-review-list p {
+  margin: 6px 0;
+}
+
+.project-review-history .project-evidence-content {
+  padding-top: 0;
+}
+
+.project-review-history .project-change-history[open] > summary {
+  margin-bottom: 6px;
+}
+
+.project-profile-page .project-public-evidence {
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.project-public-evidence > :is(h2, .project-muted-note) {
+  margin: 0;
+}
+
+.project-profile-page .project-source-cards {
+  gap: 10px;
+  margin-top: 0;
+}
+
+.project-source-cards > li {
+  position: relative;
+}
+
+.project-profile-page .project-source-cards article {
+  display: block;
+}
+
+.project-source-cards :is(h3, p:not(:first-child)) {
+  margin-top: 6px;
+}
+
+.project-source-cards a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--shell-radius);
+  content: "";
+}
+
+.project-profile-page .project-source-cards > li:is(:hover, :focus-within, :active) {
+  border-color: transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--briefing-rainbow) border-box;
+}
+
+.project-source-cards > li:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project-back-link {
+  margin-top: 16px;
+}

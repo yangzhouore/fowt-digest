@@ -17,16 +17,64 @@ to read and verify.
 | Border | `#E2E8F0` | `#34445B` |
 | Selected | `#DBEAFE` | `#233F66` |
 
-Use an **8px spacing base**, **12px radius**, **1px borders**, and **150–200ms**
-transitions for interaction states. Honor reduced-motion preferences. Use Ink
-for normal text on Selected. Border is for quiet separators. Use a stronger
-boundary wherever a control depends on it for identification. Text and
-meaningful controls must meet applicable WCAG AA contrast.
+Use **4, 8, 12, 16, 24, 32, 48 and 64 px** for new shared spacing. Keep
+existing optical adjustments where changing them would alter a product layout.
+Use **12 px** corners on major cards and panels, **8 px** on compact cards
+and controls, and **4 px** on small labels and keycaps. Square boundaries
+are suitable for dense data. Use a **1 px** Border for quiet separators.
+Where a control depends on its edge for identification, use the functional
+Control Border (`#64748B` in light, `#8192AB` in dark). Use Ink on Selected
+and reserve Accent for focus, interaction and meaningful emphasis. Honor
+reduced motion and use **150–200 ms** transitions where appropriate.
 
-Use local Geist or Inter when available and a system sans-serif fallback.
-Support Simplified Chinese with local CJK fallbacks including PingFang SC and
-Microsoft YaHei. No external font request is required. Allow both languages to
-wrap without clipping or truncating meaningful labels and headlines.
+## Typography
+
+The primary stack is Geist, Inter, ui-sans-serif, system-ui, -apple-system,
+Segoe UI, PingFang SC, Microsoft YaHei, sans-serif. Use locally available fonts.
+Let meaningful labels and both languages wrap. Reserve monospace for code,
+technical flows and machine-readable material.
+
+| Visual role | Size | Line height | Weight |
+| --- | --- | --- | --- |
+| Caption or metadata | 12 px | 1.4 | 500–650 |
+| Small UI | 14 px | 1.45 | Regular or semibold as needed |
+| Body | 16 px | 1.6 | Regular |
+| Lead | 18 px | 1.6 | Regular or medium |
+| Card title | 18–20 px | 1.3 | Generally 600–700 |
+| Section title | 24 px | 1.2 | 600 |
+| Page title | 36–44 px on desktop | 1.13 | Medium or semibold |
+| Approved editorial or guide display | 48–64 px for new uses | 1.08–1.15 | As appropriate to the guide |
+
+Use the visual role that fits the content while keeping the semantic heading
+order. Use approximately 1.65–1.7 line height for long reading. Project
+profile titles wrap at a 30 px minimum and rise to 44 px. Existing Industry
+display sizing, the guide composition, paper-reader rhythm, dense tables,
+Project lifecycle visualizations and homepage editorial layout remain valid
+exceptions. The homepage retains its existing story size and uses the primary
+sans stack.
+
+## Controls and focus
+
+Use 14 px UI text, compact corners, a 1 px boundary where needed and a 44 px
+minimum target where practical. Keep existing native control semantics,
+including label and disclosure behavior. Use a visible **2 px Accent outline**
+with a 2–3 px offset for keyboard focus on links, buttons, fields, selects and
+disclosures. A compound field may outline its entire container. Use an inset
+outline where an external outline would be clipped.
+
+## Interactive surface rule
+
+Rainbow border communicates linked/navigation-capable surfaces. Keep a
+standard Border at rest and show rainbow when the primary destination link is
+hovered, active or keyboard focused. Rainbow does not replace keyboard focus
+indication. Keep a visible **2 px Accent outline** on keyboard focus. Secondary
+controls on a card keep their own focus indication.
+
+Static information panels must not use rainbow interaction. Confirmed facts,
+editorial interpretation, technical configuration, lifecycle and readiness
+information use typography, spacing, quiet edges and semantic status colors.
+Project state labels pair the original text with distinct colors in both
+themes. Verify normal-text WCAG AA contrast on Canvas and Surface.
 
 ## Shell and navigation
 

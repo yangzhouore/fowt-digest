@@ -103,9 +103,13 @@ test("company directory search leads to the Vestas timeline, source and project"
   await search.fill("no-matching-company");
   await expect(directory.getByRole("status")).toHaveText("No companies match this search.");
   await search.fill(" vEsT ");
+  const vestas = directory.getByRole("link", { name: "Vestas", exact: true });
+  await expect(vestas).toHaveAttribute("href", "/companies/vestas");
+  await expect(directory.getByRole("link", { name: "CPP Investments", exact: true })).toHaveAttribute("href", "/companies/cpp-investments");
+  await search.fill(" vEsTaS ");
   await expect(directory.getByRole("link")).toHaveCount(1);
   await expect(directory.getByText(/\d+ retained updates · Latest 2026-/)).toBeVisible();
-  await directory.getByRole("link", { name: "Vestas", exact: true }).click();
+  await vestas.click();
   await expect(page).toHaveURL("/companies/vestas");
   await expect(page.getByRole("heading", { name: "Vestas", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Company website" })).toHaveAttribute("href", "https://www.vestas.com/");
@@ -215,7 +219,10 @@ test("project coverage opens the exact Engineering item and returns to its proje
   await page.goto("/projects/hywind-scotland");
   await expect(page.getByText("No project-specific Engineering coverage linked", { exact: true })).toBeVisible();
   await page.goto("/projects/green-volt");
-  await expect(page.getByRole("link", { name: /^Industry entry/ })).toHaveCount(0);
+  const relationships = page.getByRole("region", { name: "Project relationships", exact: true });
+  await expect(relationships.getByRole("link", { name: "Industry entry — Flotation Energy", exact: true })).toHaveAttribute("href", "/industry#company-flotation-energy");
+  await expect(relationships.getByRole("link", { name: "Industry entry — Vårgrønn", exact: true })).toHaveAttribute("href", "/industry#company-vargronn");
+  await expect(relationships.getByRole("link", { name: "Industry entry — Worley", exact: true })).toHaveAttribute("href", "/industry#company-worley");
 });
 
 test("recorded participants connect Projects to canonical Industry entries and other projects", async ({ page }) => {
@@ -546,7 +553,9 @@ test("Projects lifecycle filter changes results and expanded roles expose missin
   const initialCount = await rows.count();
   expect(initialCount).toBeGreaterThan(1);
 
-  await page.getByRole("combobox", { name: "Lifecycle", exact: true }).selectOption({ label: "Cancelled" });
+  const cancelled = page.getByRole("group", { name: "Lifecycle", exact: true }).getByRole("button", { name: /^Cancelled\s+\d+$/ });
+  await cancelled.click();
+  await expect(cancelled).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => rows.count()).toBeLessThan(initialCount);
   await expect(rows.first()).toBeVisible();
   await expect(landscape.getByRole("link", { name: "Hywind Tampen", exact: true })).toHaveCount(0);
@@ -558,6 +567,7 @@ test("Projects lifecycle filter changes results and expanded roles expose missin
   await expect(row.getByText("N/A — not verified", { exact: true }).first()).toBeVisible();
 
   await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+  await expect(cancelled).toHaveAttribute("aria-pressed", "false");
   await expect(rows).toHaveCount(initialCount);
   await expect(landscape.getByRole("link", { name: "Hywind Tampen", exact: true })).toBeVisible();
 });
@@ -579,8 +589,8 @@ test("language switches to Chinese, persists on navigation, and switches back", 
   await page.goto("/");
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await expect(page.getByRole("heading", { name: "最新简报", exact: true })).toBeVisible();
-  await page.getByRole("navigation", { name: "主导航" }).getByRole("link", { name: "探索", exact: true }).click();
-  await page.getByRole("region", { name: "探索浮式风电" }).getByRole("link", { name: "项目", exact: true }).click();
+  await page.getByRole("navigation", { name: "主导航" }).getByRole("link", { name: "项目", exact: true }).click();
+  await expect(page).toHaveURL("/projects");
   await expect(page.getByRole("heading", { name: "项目全景", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "项目全景", exact: true })).toBeVisible();

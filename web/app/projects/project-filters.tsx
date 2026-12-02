@@ -1,5 +1,5 @@
 "use client";
-import { localizeContent } from "../i18n/render-content";
+import { localizeContent, translateContentText } from "../i18n/render-content";
 
 
 import Image from "next/image";
@@ -9,6 +9,7 @@ import projectMapLocations from "../../data/projects/map-locations.json";
 import type { ProjectStatus, ReadinessState } from "../../data/project-adapter";
 import type { ConnectedProjectIndexItem } from "../../data/connected-context-adapter";
 import { useLanguage } from "../i18n/language-context";
+import { MobileFilterSelect, ResponsiveFilters } from "../responsive-filters";
 import type { getProjectReviewSummary } from "../../data/project-public-evidence-adapter";
 
 type ProjectFiltersProps = {
@@ -134,13 +135,15 @@ export function ProjectFilters({ projects, regions, countries, statuses, readine
     project.readiness.some((gate) => (area === "All" || gate.area === area) && (state === "All" || gate.state === state))
   ), [projects, region, country, status, fid, capacity, turbineCapacity, area, state]);
   const hasFilters = [region, country, status, fid, capacity, turbineCapacity, area, state].some((value) => value !== "All");
-  const groups = [
+  const primaryFilters = [
     { label: copy("Lifecycle", "生命周期"), value: status, set: setStatus,
       options: statuses.map(({ value, label }) => [value, zh ? projectStatusZh(value) : label]),
       category: (project: ConnectedProjectIndexItem) => project.normalizedStatus },
     { label: copy("Region", "地区"), value: region, set: setRegion,
       options: regions.map((name) => [name, name]),
       category: (project: ConnectedProjectIndexItem) => project.region },
+  ];
+  const capacityFilters = [
     { label: copy("Total capacity", "总容量"), value: capacity, set: setCapacity,
       options: capacityOptions(100, 500, copy("Unknown", "未知")),
       category: (project: ConnectedProjectIndexItem) => capacityBand(project.capacityMw, 100, 500) },
@@ -154,6 +157,31 @@ export function ProjectFilters({ projects, regions, countries, statuses, readine
     { label: copy("Readiness area", "准备度领域"), value: area, set: setArea, options: readinessAreas.map((v) => [v, zh ? areaZh[v] : v]) },
     { label: copy("Readiness state", "准备度状态"), value: state, set: setState, options: readinessStates.map((v) => [v, zh ? `${stateZh[v]} / ${v}` : v]) },
   ];
+  const activeSecondaryFilters = [...capacityFilters, ...controls].flatMap(({ label, value, options }) => {
+    const option = options.find(([key]) => key === value);
+    return option ? [`${label}${copy(": ", "：")}${translateContentText(option[1], language)}`] : [];
+  });
+  const renderFilterGroup = (group: (typeof primaryFilters)[number] | (typeof capacityFilters)[number], wide = false) => (
+    <fieldset key={group.label} className={wide ? "project-filter-group wide-filter-control" : "project-filter-group"}>
+      <legend>{group.label}</legend>
+      <div className="project-overview-lifecycle">
+        {group.options.map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={group.value === value}
+            onClick={() => group.set(group.value === value ? "All" : value)}>
+            {label} <strong>{projects.filter((project) => group.category(project) === value).length}</strong>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+  const additionalFilters = <div className="project-filter-controls project-overview-filters">
+    {controls.map((control) => <label key={control.label}><span>{control.label}</span>
+      <select value={control.value} onChange={(event) => control.set(event.target.value)}>
+        <option value="All">{copy("All", "全部")}</option>
+        {control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select>
+    </label>)}
+  </div>;
   const gateState = (value: ReadinessState) => <strong className={`project-intel-state-pill project-intel-state-${value.toLowerCase().replaceAll(" ", "-")}`}>{zh ? `${stateZh[value]} / ${value}` : value}</strong>;
   return localizeContent(<>
     <section className="project-filter-band" aria-labelledby="project-filter-heading">
@@ -161,27 +189,25 @@ export function ProjectFilters({ projects, regions, countries, statuses, readine
         <h2 id="project-filter-heading">{copy("Compare project intelligence", "比较项目情报")}</h2>
         <p aria-live="polite">{filteredProjects.length} / {projects.length} {copy("projects", "个项目")}</p>
       </div>
-      {groups.map((group) => <fieldset key={group.label} className="project-filter-group">
-        <legend>{group.label}</legend>
-        <div className="project-overview-lifecycle">
+      <div className="mobile-filter-selects">
+        {primaryFilters.map((group) => <MobileFilterSelect key={group.label}
+          label={group.label} value={group.value} onChange={group.set}>
+          <option value="All">{copy("All", "全部")}</option>
           {group.options.map(([value, label]) => (
-            <button key={value} type="button" aria-pressed={group.value === value}
-              onClick={() => group.set(group.value === value ? "All" : value)}>
-              {label} <strong>{projects.filter((project) => group.category(project) === value).length}</strong>
-            </button>
+            <option key={value} value={value}>
+              {label} ({projects.filter((project) => group.category(project) === value).length})
+            </option>
           ))}
-        </div>
-      </fieldset>)}
-      <details className="project-extra-filters">
+        </MobileFilterSelect>)}
+      </div>
+      {primaryFilters.map((group) => renderFilterGroup(group, true))}
+      <ResponsiveFilters active={activeSecondaryFilters}>
+        {capacityFilters.map((group) => renderFilterGroup(group))}
+        <div className="mobile-filter-control">{additionalFilters}</div>
+      </ResponsiveFilters>
+      <details className="project-extra-filters wide-filter-control">
         <summary>{copy("Additional filters", "其他筛选条件")}</summary>
-        <div className="project-filter-controls project-overview-filters">
-          {controls.map((control) => <label key={control.label}><span>{control.label}</span>
-            <select value={control.value} onChange={(event) => control.set(event.target.value)}>
-              <option value="All">{copy("All", "全部")}</option>
-              {control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>)}
-        </div>
+        {additionalFilters}
       </details>
       {hasFilters && <button className="text-button project-clear-filters" type="button" onClick={() => { setRegion("All"); setCountry("All"); setStatus("All"); setFid("All"); setCapacity("All"); setTurbineCapacity("All"); setArea("All"); setState("All"); }}>{copy("Clear filters", "清除筛选")}</button>}
     </section>

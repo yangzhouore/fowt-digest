@@ -32,6 +32,7 @@
   --radius-panel: 12px;
   --border-width: 1px;
   --control-height: 44px;
+  --page-header-inset: var(--space-6);
   --focus-ring: 2px solid var(--accent);
 
   font-family: var(--font-primary);
@@ -52,6 +53,11 @@ body {
   overflow-x: hidden;
   background: var(--page);
   color: var(--ink);
+}
+
+::placeholder {
+  color: color-mix(in srgb, var(--muted) 86%, var(--ink));
+  opacity: 1;
 }
 
 main {
@@ -261,7 +267,115 @@ p {
 }
 
 .intro {
-  padding-block: var(--space-6);
+  padding-block: var(--page-header-inset) var(--space-6);
+}
+
+.mobile-filter-summary,
+.shell-content .mobile-filter-select,
+.mobile-filter-selects,
+.mobile-filter-control {
+  display: none;
+}
+
+.responsive-filter-panel {
+  display: contents;
+}
+
+@media (max-width: 640px) {
+  .shell-content .wide-filter-control {
+    display: none;
+  }
+
+  .mobile-filter-control {
+    display: grid;
+  }
+
+  .mobile-filter-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .shell-content .mobile-filter-select {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-ui);
+    line-height: var(--leading-ui);
+  }
+
+  .mobile-filter-summary {
+    display: grid;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+
+  .mobile-filter-summary button,
+  .mobile-filter-select select,
+  .project-filter-band .project-clear-filters {
+    min-width: 0;
+    width: 100%;
+    min-block-size: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--control-border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-ui);
+    line-height: var(--leading-ui);
+  }
+
+  .mobile-filter-summary button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .project-filter-band .project-clear-filters {
+    width: auto;
+    cursor: pointer;
+  }
+
+  .mobile-filter-summary ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-filter-summary li {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-label);
+    background: var(--selected);
+    color: var(--ink);
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
+    overflow-wrap: anywhere;
+  }
+
+  .responsive-filter-panel {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .responsive-filter-panel[data-expanded="false"] {
+    display: none;
+  }
+
+  .project-filter-band > .mobile-filter-summary {
+    margin: 0;
+  }
+
+  .engineering-archive-page .mobile-filter-select {
+    margin-block-start: var(--space-3);
+  }
 }
 
 .eyebrow,
@@ -3492,6 +3606,10 @@ dd {
   padding: var(--space-6) 0;
 }
 
+:is(.projects-page .project-hero, .digital-ai-page .digital-ai-hero) {
+  padding-block-start: var(--page-header-inset);
+}
+
 .industry-page .industry-hero h1,
 .projects-page .project-hero h1,
 .digital-ai-page .digital-ai-hero h1,
@@ -3500,6 +3618,10 @@ dd {
   margin: var(--space-2) 0 var(--space-4);
   font-size: var(--text-page-title);
   line-height: var(--leading-title);
+}
+
+.projects-page .project-hero h1 {
+  margin-block-start: 0;
 }
 
 .industry-page p,

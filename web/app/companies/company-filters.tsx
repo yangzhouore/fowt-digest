@@ -10,6 +10,7 @@ import { companyEventAnchor } from "../../data/context-navigation";
 import { useLanguage } from "../i18n/language-context";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { translateContentText } from "../i18n/render-content";
+import { MobileFilterSelect, ResponsiveFilters } from "../responsive-filters";
 import styles from "./companies.module.css";
 
 const countryFlags = {
@@ -88,9 +89,25 @@ export function CompanyDirectory({ companies, categories }: {
     (!categoryId || categoryIds.includes(categoryId)) &&
     (!countryCode || countries.includes(countryCode))
   ).map(({ company }) => company);
+  const zh = language === "zh";
+  const activeCountry = countryOptions.find(({ code }) => code === countryCode);
+  const countryLabel = (name: string, code: string) =>
+    code === "unknown" && zh ? "未记录国家" : translateContentText(name, language);
+  const searchField = (className: string) => <label className={className}>
+    <span><Copy en="Search by company name" zh="按企业名称搜索" /></span>
+    <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+  </label>;
+
   return (
     <section aria-label={language === "zh" ? "企业目录" : "Company directory"}>
-      <fieldset className={styles.directoryFilters}>
+      <div className="mobile-filter-control">{searchField(styles.filter)}</div>
+      <MobileFilterSelect label={zh ? "企业类别" : "Company categories"} value={categoryId} onChange={setCategoryId}>
+        <option value="">{zh ? "全部类别" : "All categories"} ({companies.length})</option>
+        {categories.map(({ id, title }) => <option key={id} value={id}>
+          {zh ? categoryNamesZh[id] ?? title : title} ({categoryCounts.get(id) ?? 0})
+        </option>)}
+      </MobileFilterSelect>
+      <fieldset className={`${styles.directoryFilters} wide-filter-control`}>
         <legend><Copy en="Company categories" zh="企业类别" /></legend>
         <div className="engineering-category-options">
           <button type="button" aria-pressed={!categoryId} onClick={() => setCategoryId("")}>
@@ -105,26 +122,25 @@ export function CompanyDirectory({ companies, categories }: {
           ))}
         </div>
       </fieldset>
-      <fieldset className={styles.directoryFilters}>
-        <legend><Copy en="Countries" zh="国家" /></legend>
-        <div className={`engineering-category-options ${styles.countryCards}`}>
-          <button type="button" aria-pressed={!countryCode} onClick={() => setCountryCode("")}>
-            <Copy en="All countries" zh="全部国家" />
-          </button>
-          {countryOptions.map(({ name, code, count }) => (
-            <button key={code} type="button" aria-pressed={countryCode === code}
-              onClick={() => setCountryCode(countryCode === code ? "" : code)}>
-              {code !== "unknown" && <Image src={`/flags/${code}.svg`} alt="" width={20} height={15} />}
-              {code === "unknown" ? <Copy en={name} zh="未记录国家" /> : translateContentText(name, language)}
-              <strong>{count}</strong>
+      <ResponsiveFilters active={activeCountry ? [countryLabel(activeCountry.name, activeCountry.code)] : []}>
+        <fieldset className={styles.directoryFilters}>
+          <legend><Copy en="Countries" zh="国家" /></legend>
+          <div className={`engineering-category-options ${styles.countryCards}`}>
+            <button type="button" aria-pressed={!countryCode} onClick={() => setCountryCode("")}>
+              <Copy en="All countries" zh="全部国家" />
             </button>
-          ))}
-        </div>
-      </fieldset>
-      <label className={styles.filter}>
-        <span><Copy en="Search by company name" zh="按企业名称搜索" /></span>
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
-      </label>
+            {countryOptions.map(({ name, code, count }) => (
+              <button key={code} type="button" aria-pressed={countryCode === code}
+                onClick={() => setCountryCode(countryCode === code ? "" : code)}>
+                {code !== "unknown" && <Image src={`/flags/${code}.svg`} alt="" width={20} height={15} />}
+                {countryLabel(name, code)}
+                <strong>{count}</strong>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </ResponsiveFilters>
+      {searchField(`${styles.filter} wide-filter-control`)}
       <p className={styles.meta} aria-live="polite"><Copy en={`${matching.length} of ${companies.length} companies`} zh={`${matching.length} / ${companies.length} 家企业`} /></p>
       {matching.length ? (
         <ul className={styles.rows}>

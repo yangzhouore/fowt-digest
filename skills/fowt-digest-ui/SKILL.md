@@ -145,6 +145,18 @@ boundaries alongside the text contrast.
   glyphs, focus order, and result visibility at **320 px** and **390 px**.
   Keep table and diagram scrolling inside their own region.
 
+### Annotation-driven UI changes
+
+Apply UI annotations and visual feedback to the underlying component across
+desktop, tablet, and mobile by default. A desktop preview annotation carries
+the same cross-viewport scope as feedback created at any other width.
+
+- Modify the shared component or styling wherever possible.
+- Inspect responsive overrides and adapt them when necessary.
+- Preserve the same design intent across screen sizes.
+- Verify the affected section on desktop and mobile after implementation.
+- Make viewport-specific changes only when explicitly requested.
+
 ## Specialist exceptions
 
 | Area | Preserve |

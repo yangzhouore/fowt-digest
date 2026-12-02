@@ -16,6 +16,8 @@ historical notes.
 
 For UI or visual work, read [Design System v1.7](docs/DESIGN_SYSTEM_V1_7.md)
 before changing presentation.
+For FOWT Digest frontend design, implementation, or visual review, also read
+the [FOWT Digest UI skill](skills/fowt-digest-ui/SKILL.md).
 
 ## Project Boundary
 

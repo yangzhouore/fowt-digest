@@ -51,7 +51,9 @@ test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chines
 
 test("technology chapters have diagram sources, explanations and canonical examples", async ({ page }) => {
   await page.goto("/industry/learn/technology");
-  await expect(page.getByRole("img", { name: /Turbine, floater, mooring and cable interfaces/ })).toBeVisible();
+  const overviewFigure = page.getByRole("figure", { name: "Floating turbine and its main components" });
+  await expect(overviewFigure.getByRole("link", { name: "Open the original RWE figure" })).toHaveAttribute("href", /rwe\.com\/.*TIC01-what-is-floating-wind-infographic\.jpg/);
+  await expect(overviewFigure.getByRole("link", { name: "RWE Floating Wind Virtual Classroom" })).toHaveAttribute("href", /rwe\.com\/.*floating-wind-education\//);
   await expect(page.locator("main section figure figcaption")).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "How it works", exact: true })).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "Key engineering considerations", exact: true })).toHaveCount(6);
@@ -69,10 +71,7 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await selectDarkTheme(page);
   await expect(platform.getByRole("heading", { name: "浮式平台", exact: true })).toBeVisible();
-  const diagramViewport = page.locator(".uk-machine-scroll");
-  await diagramViewport.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect.poll(() => diagramViewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+  await expect(page.getByRole("link", { name: "查看 RWE 原始示意图" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

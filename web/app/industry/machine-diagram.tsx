@@ -1,8 +1,7 @@
-import type { ReactNode } from "react";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { localizeServerContent } from "../i18n/server-content";
 
-export function MachineDiagram({ credit }: { credit?: ReactNode }) {
+export function MachineDiagram() {
   return localizeServerContent(<figure className="uk-machine"><div className="uk-machine-scroll" tabIndex={0} role="region" aria-label="Floating system schematic"><svg viewBox="0 0 820 440" role="img" aria-labelledby="uk-machine-title uk-machine-desc">
     <title id="uk-machine-title">Turbine, floater, mooring and cable interfaces / 风机、浮体、系泊和海缆接口</title>
     <desc id="uk-machine-desc"><Copy en="Schematic, not to scale. The turbine transfers load to the floater; separate mooring lines lead to anchors and a lazy-wave power cable reaches the seabed network." zh="不按比例的示意图。风机把载荷传到浮体；独立系泊线连接锚，懒波形电缆连接海床网络。" /></desc>
@@ -20,5 +19,5 @@ export function MachineDiagram({ credit }: { credit?: ReactNode }) {
     <text x="540" y="294"><Copy en="Buoyancy modules" zh="浮力模块" /></text><path className="uk-callout" d="M535 290 L495 286" />
     <text x="580" y="355"><Copy en="Touchdown zone" zh="触地区域" /></text><path className="uk-callout" d="M584 360 L570 387" />
     <text x="25" y="427"><Copy en="Seabed / soil" zh="海床／土体" /></text><text x="580" y="427"><Copy en="Cable → array network" zh="海缆 → 阵列网络" /></text>
-  </svg></div><figcaption><span className="uk-diagram-hint"><Copy en="Scroll the schematic horizontally; keyboard users can focus it and use arrow keys." zh="示意图可横向滚动；键盘用户可聚焦图示后使用方向键。" /></span><Copy en="An interface schematic, not a project design. Moorings carry station-keeping loads; the cable carries electricity and must tolerate motion." zh="这是接口示意，不是项目设计。系泊承担定位载荷；海缆输送电力并承受运动。" />{credit}</figcaption></figure>);
+  </svg></div><figcaption><span className="uk-diagram-hint"><Copy en="Scroll the schematic horizontally; keyboard users can focus it and use arrow keys." zh="示意图可横向滚动；键盘用户可聚焦图示后使用方向键。" /></span><Copy en="An interface schematic, not a project design. Moorings carry station-keeping loads; the cable carries electricity and must tolerate motion." zh="这是接口示意，不是项目设计。系泊承担定位载荷；海缆输送电力并承受运动。" /></figcaption></figure>);
 }

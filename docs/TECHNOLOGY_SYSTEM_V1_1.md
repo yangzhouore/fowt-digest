@@ -1,8 +1,10 @@
 # Technology & System V1.1 visual sources
 
-The overview reuses the already published [FOWT Digest UK guide schematic](/industry/uk#uk-machine)
-without changing its geometry or labels. Its accessible description, mobile
-scroll container and source credit remain with the figure.
+The overview links to RWE’s original floating turbine component illustration
+and credits its Virtual Classroom. [RWE’s terms](https://www.rwe.com/en/disclaimer/)
+require prior permission for reproducing images unless a redistribution grant
+applies. No grant was verified for this figure. The original
+[FOWT Digest schematic](/industry/uk#uk-machine) remains in the UK guide.
 
 The six chapter references use text frames with visible publisher credits.
 The links open the original figure at its native size where the direct asset

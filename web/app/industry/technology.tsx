@@ -4,8 +4,6 @@ import { resolveProjectCompanyId } from "../../data/industry/industry-map";
 import { technologyChapters } from "../../data/industry/technology-chapters";
 import { formatRole, getProjectBySlug, relationshipContextLabel } from "../../data/project-adapter";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import { MachineDiagram } from "./machine-diagram";
-import { guideStyles } from "./uk-guide-styles";
 import styles from "./technology.module.css";
 
 type Chapter = (typeof technologyChapters)[number];
@@ -67,14 +65,22 @@ function Examples({ chapter }: { chapter: Chapter }) {
 }
 
 export function Technology() {
+  const turbineVisual = technologyChapters[0].visual;
+
   return <>
     <nav className={styles.jumpLinks} aria-label="Technology sections / 技术章节">
       {technologyChapters.map(chapter => <a href={`#${chapter.id}`} key={chapter.id}><Copy {...chapter.title} /></a>)}
     </nav>
-    <div className={`uk-guide ${styles.overview}`}>
-      <style>{guideStyles}</style>
-      <MachineDiagram credit={<span className={styles.diagramCredit}><Copy en="Source" zh="来源" /> · <Link href="/industry/uk#uk-machine"><Copy en="FOWT Digest UK floating wind guide" zh="FOWT Digest 英国浮式风电指南" /></Link></span>} />
-    </div>
+    <figure className={styles.reference} aria-labelledby="turbine-overview-heading">
+      <div className={`${styles.referenceFrame} ${styles.overview}`}>
+        <h2 id="turbine-overview-heading"><Copy {...turbineVisual.label} /></h2>
+        <p><Copy en="Turbine, floating foundation, mooring system and subsea cables." zh="风机、浮式基础、系泊系统和海底电缆。" /></p>
+        <a href={turbineVisual.view}><Copy en="Open the original RWE figure" zh="查看 RWE 原始示意图" /></a>
+      </div>
+      <figcaption className={styles.caption}>
+        <Copy en="Source" zh="来源" /> · <a href={turbineVisual.source}><Copy en="RWE Floating Wind Virtual Classroom" zh="RWE 浮式风电虚拟课堂" /></a>
+      </figcaption>
+    </figure>
     {technologyChapters.map(chapter => <section id={chapter.id} className={styles.chapter} aria-labelledby={`${chapter.id}-heading`} key={chapter.id}>
       <header>
         <h2 id={`${chapter.id}-heading`}><Copy {...chapter.title} /></h2>

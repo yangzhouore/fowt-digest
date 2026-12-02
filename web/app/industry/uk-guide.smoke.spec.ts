@@ -55,9 +55,9 @@ test("lifecycle and organisations preserve decision fields and existing project 
   await page.goto("/industry#company-equinor");
   await page.locator("#company-equinor details > summary").first().click();
   const company = page.locator("#company-equinor");
-  const more = company.locator("summary").filter({ hasText: "Show all project records" });
-  if (await more.count()) await more.click();
-  await company.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
+  await company.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  const projects = page.getByRole("region", { name: "Related Projects" });
+  await projects.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
   await expect(page).toHaveURL("/projects/hywind-scotland");
 });
 

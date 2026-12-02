@@ -1,6 +1,6 @@
 import { localizeServerContent } from "./i18n/server-content";
 import Link from "next/link";
-import { getProjectEngineeringCoverage, getEngineeringProjectContext, getIndustryEntryHref, getCompanyProjectRecords } from "../data/connected-context-adapter";
+import { getProjectEngineeringCoverage, getEngineeringProjectContext, getIndustryEntryHref, type getCompanyProjectRecords } from "../data/connected-context-adapter";
 import { LocalizedCopy as Copy } from "./i18n/localized-copy";
 
 type Coverage = ReturnType<typeof getProjectEngineeringCoverage>;
@@ -61,9 +61,9 @@ const roleZh: Record<string, string> = {
   "Research / Public Body": "研究／公共机构", "Port Infrastructure": "港口基础设施", "Other Verified Role": "其他已核实角色",
 };
 
-function CompanyProjectList({ projects }: { projects: ReturnType<typeof getCompanyProjectRecords> }) {
+export function CompanyProjectCards({ projects }: { projects: ReturnType<typeof getCompanyProjectRecords> }) {
   return localizeServerContent(<ul className="context-company-projects">{projects.map((project) => <li key={project.id}>
-    <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+    <h3><Link href={`/projects/${project.slug}`} translate="no">{project.name}</Link></h3>
     {project.roles.map((role) => <div className="context-company-role" key={role.id} data-context-relationship={role.id}>
       <p><strong><Copy en={role.roleLabel} zh={roleZh[role.roleLabel] ?? role.roleLabel} /></strong> · <Copy {...role.contextLabel} /></p>
       {role.scope && <p>{role.scope}</p>}
@@ -73,17 +73,4 @@ function CompanyProjectList({ projects }: { projects: ReturnType<typeof getCompa
       </details>
     </div>)}
   </li>)}</ul>);
-}
-
-export function CompanyProjectContext({ companyId, instanceId }: { companyId: string; instanceId: string }) {
-  const projects = getCompanyProjectRecords(companyId);
-  const headingId = `project-context-${instanceId}`;
-  return localizeServerContent(<section className="company-project-context" aria-labelledby={headingId}>
-    <h4 id={headingId}><Copy en="Project records" zh="项目记录" /> ({projects.length})</h4>
-    <p className="context-meta"><Copy en="Recorded roles retain their evidence scope and history. A link does not establish a current supply contract or the same role on another project." zh="记录的角色保留其证据范围与历史。关联不代表当前供货合同，也不代表在其他项目中承担相同角色。" /></p>
-    {projects.length ? <>
-      <CompanyProjectList projects={projects.slice(0, 3)} />
-      {projects.length > 3 && <details className="context-more"><summary><Copy en={`Show all project records (${projects.length})`} zh={`查看全部项目记录（${projects.length}）`} /></summary><CompanyProjectList projects={projects.slice(3)} /></details>}
-    </> : <p><Copy en="No linked project records" zh="未关联项目记录" /></p>}
-  </section>);
 }

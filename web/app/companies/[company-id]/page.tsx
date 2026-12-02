@@ -5,6 +5,7 @@ import { getCompanyIndex, getCompanyIntelligence } from "../../../data/company-i
 import { getIndustryEntryHref } from "../../../data/connected-context-adapter";
 import { LocalizedCopy as Copy } from "../../i18n/localized-copy";
 import { localizeServerContent } from "../../i18n/server-content";
+import { CompanyProjectCards } from "../../connected-project-context";
 import { CompanyTimeline } from "../company-filters";
 import styles from "../companies.module.css";
 
@@ -51,16 +52,8 @@ export default async function CompanyPage({ params }: Props) {
         {projects.length > 0 && (
           <section className={styles.section} aria-labelledby="company-projects-heading">
             <h2 id="company-projects-heading"><Copy en="Related Projects" zh="相关项目" /></h2>
-            <ul className={styles.rows}>
-              {projects.map((project) => (
-                <li key={project.id}>
-                  <h3><Link href={`/projects/${project.slug}`} translate="no">{project.name}</Link></h3>
-                  {project.roles.map((role) => (
-                    <p className={styles.meta} key={role.id}>{role.roleLabel} · <Copy {...role.contextLabel} />{role.scope && <> · {role.scope}</>}</p>
-                  ))}
-                </li>
-              ))}
-            </ul>
+            <p className="context-meta"><Copy en="Recorded roles retain their evidence scope and history. A link does not establish a current supply contract or the same role on another project." zh="记录的角色保留其证据范围与历史。关联不代表当前供货合同，也不代表在其他项目中承担相同角色。" /></p>
+            <CompanyProjectCards projects={projects} />
           </section>
         )}
       </div>

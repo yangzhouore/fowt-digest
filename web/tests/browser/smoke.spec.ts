@@ -161,7 +161,8 @@ test("every company listed in the directory renders a static profile", async ({ 
 
 test("Industry links to Company Intelligence and sparse timelines retain reviewed evidence", async ({ page, request }) => {
   await page.goto("/industry#industry-catalogue");
-  await expect(page.getByRole("link", { name: "Browse Company Intelligence" })).toHaveAttribute("href", "/companies");
+  await expect(page.locator("section#industry-catalogue.industry-map")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explore the delivery ecosystem" })).toHaveCount(0);
   const entry = page.locator("#company-equinor");
   await entry.locator("details > summary").first().click();
   await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
@@ -236,19 +237,37 @@ test("recorded participants connect Projects to canonical Industry entries and o
   const summary = company.locator("details > summary").first();
   await summary.focus();
   await page.keyboard.press("Enter");
-  await expect(company.getByRole("heading", { name: /^Project records/ })).toBeVisible();
-  await expect(company.getByText(/A link does not establish a current supply contract/)).toBeVisible();
-  const more = company.locator("summary").filter({ hasText: "Show all project records" });
-  if (await more.count()) await more.click();
-  await company.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
+  await expect(page.locator(".context-company-projects")).toHaveCount(0);
+  await company.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  const records = page.getByRole("region", { name: "Related Projects" });
+  await expect(records.getByText(/A link does not establish a current supply contract/)).toBeVisible();
+  const projectHeading = page.getByRole("heading", { name: "Hywind Scotland", exact: true });
+  const card = records.locator(".context-company-projects > li").filter({
+    has: projectHeading,
+  });
+  const destination = card.getByRole("heading").getByRole("link");
+  await expect(card).toHaveCSS("background-image", "none");
+  await destination.hover();
+  await expect(card).toHaveCSS("background-image", /linear-gradient/);
+  await page.mouse.move(1, 1);
+  await destination.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(destination).toBeFocused();
+  await expect(destination).toHaveCSS("outline-style", "solid");
+  await expect(card).toHaveCSS("background-image", /linear-gradient/);
+  await card.getByText("Role evidence", { exact: true }).first().click();
+  await expect(card).toHaveCSS("background-image", "none");
+  await destination.click();
   await expect(page).toHaveURL("/projects/hywind-scotland");
   await expect(page.getByRole("link", { name: "Industry entry — Equinor", exact: true }).first()).toBeVisible();
   await page.goto("/industry");
   const ids = await page.locator("[id]").evaluateAll((elements) => elements.map((element) => element.id));
   expect(new Set(ids).size).toBe(ids.length);
   await expect(page.locator('[id^="company-"]')).toHaveCount(143);
-  const cables = page.locator("#company-jdr-cables");
-  await cables.locator("details > summary").first().press("Enter");
+  const entry = page.locator("#company-jdr-cables");
+  await entry.locator("details > summary").first().press("Enter");
+  await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  const cables = page.getByRole("region", { name: "Related Projects" });
   const cableRoles = cables.locator('[data-context-relationship^="rel-supply-efgl-jdr-"]');
   await expect(cableRoles).toHaveCount(2);
   for (const role of await cableRoles.all()) {
@@ -258,7 +277,7 @@ test("recorded participants connect Projects to canonical Industry entries and o
   await cableRoles.first().locator("summary").click();
   await expect(cableRoles.first().getByRole("link").first()).toHaveAttribute("href", /^https:\/\//);
   await cables.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: "test-results/connected-industry-desktop.png" });
+  await page.screenshot({ path: "test-results/company-project-cards-desktop.png" });
 });
 
 test("connected context works in mobile Chinese and dark theme without translating source records", async ({ page }) => {
@@ -280,11 +299,12 @@ test("connected context works in mobile Chinese and dark theme without translati
   await selectDarkTheme(page);
   const company = page.locator("#company-equinor");
   await company.locator("details > summary").first().press("Enter");
-  await expect(company.getByRole("heading", { name: /^项目记录/ })).toBeVisible();
-  await expect(company.locator(".context-company-role summary").first()).toHaveCSS("display", "list-item");
+  await company.getByRole("link", { name: "企业动态", exact: true }).click();
+  const records = page.getByRole("region", { name: "相关项目", exact: true });
+  await expect(records.locator(".context-company-role summary").first()).toHaveCSS("display", "list-item");
   await expect(page.locator(".theme-toggle")).toHaveAttribute("aria-pressed", "true");
-  await company.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: "test-results/connected-industry-mobile-zh-dark.png" });
+  await records.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "test-results/company-project-cards-mobile-zh-dark.png" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 

@@ -9,7 +9,7 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
   await use(); expect(errors).toEqual([]);
 }, { auto: true }] });
 
-test("overview connects four guides, comparison evidence and the unchanged company directory", async ({ page }) => {
+test("overview connects four guides, comparison evidence and company project cards", async ({ page }) => {
   await page.goto("/industry");
   await expect(page.getByRole("heading", { level: 1, name: "One floating system. Four industry pathways." })).toBeVisible();
   await expect(page.locator(".country-card")).toHaveCount(4);
@@ -22,10 +22,11 @@ test("overview connects four guides, comparison evidence and the unchanged compa
   await evidence.locator(":scope > summary").click();
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
   await page.goto("/industry#company-equinor");
-  await page.locator("#company-equinor details > summary").first().click();
-  const more = page.locator("#company-equinor summary").filter({ hasText: "Show all project records" });
-  if (await more.count()) await more.click();
-  await page.locator("#company-equinor").getByRole("link", { name: "Hywind Scotland", exact: true }).click();
+  const entry = page.locator("#company-equinor");
+  await entry.locator("details > summary").first().click();
+  await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  const projects = page.getByRole("region", { name: "Related Projects" });
+  await projects.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
   await expect(page).toHaveURL("/projects/hywind-scotland");
 });
 

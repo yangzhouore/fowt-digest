@@ -3598,12 +3598,25 @@ dd {
 }
 
 /* Shared index-page typography and content measure */
-.industry-page .industry-hero,
 .projects-page .project-hero,
 .digital-ai-page .digital-ai-hero {
   min-height: 0;
   max-width: none;
   padding: var(--space-6) 0;
+}
+
+.industry-page .industry-hero {
+  padding: var(--page-header-inset) var(--space-5) 0;
+}
+
+.industry-page .industry-hero > p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .industry-page .industry-hero {
+    padding-inline: 18px;
+  }
 }
 
 :is(.projects-page .project-hero, .digital-ai-page .digital-ai-hero) {
@@ -3620,6 +3633,7 @@ dd {
   line-height: var(--leading-title);
 }
 
+.industry-page .industry-hero h1,
 .projects-page .project-hero h1 {
   margin-block-start: 0;
 }

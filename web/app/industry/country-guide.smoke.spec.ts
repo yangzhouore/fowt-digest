@@ -11,7 +11,8 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
 
 test("overview connects four guides, comparison evidence and company project cards", async ({ page }) => {
   await page.goto("/industry");
-  await expect(page.getByRole("heading", { level: 1, name: "One floating system. Four industry pathways." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Industry Map");
+  await expect(page.getByRole("heading", { level: 2, name: "One floating system. Four industry pathways." })).toBeVisible();
   await expect(page.locator(".country-card")).toHaveCount(4);
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
   await page.getByRole("link", { name: /Read the Germany guide/ }).click();
@@ -77,7 +78,8 @@ for (const country of ["germany", "norway", "china"]) {
     await lifecycle.scrollIntoViewIfNeeded(); await page.screenshot({ path: `test-results/${country}-mobile-zh-dark.png` });
     await page.getByRole("link", { name: "国家比较", exact: true }).click();
     await expect(page).toHaveURL("/industry");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("一套浮式系统，四国产业路径。");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("产业图谱");
+    await expect(page.getByRole("heading", { level: 2, name: "一套浮式系统，四国产业路径。" })).toBeVisible();
     await page.screenshot({ path: "test-results/international-overview-mobile-zh-dark.png" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });

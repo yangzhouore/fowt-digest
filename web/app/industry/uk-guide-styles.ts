@@ -11,7 +11,7 @@ html[lang="zh-CN"] .uk-guide .uk-zh { display:block; }
 html[lang="zh-CN"] .uk-guide span.uk-zh { display:inline; }
 .uk-guide .uk-hero { padding:66px 24px 30px; border-bottom:1px solid var(--ink); }
 .uk-guide .uk-eyebrow { margin:0 0 18px; color:var(--accent); letter-spacing:.12em; text-transform:uppercase; font-size:var(--text-caption); line-height:var(--leading-caption); font-weight:700; }
-.uk-guide h1 { max-width:940px; margin:0 0 26px; font-size:clamp(2.7rem,5.5vw,5.2rem); font-weight:500; line-height:1.02; letter-spacing:-.045em; }
+.uk-guide :is(h1,.uk-hero-heading) { max-width:940px; margin:0 0 26px; color:var(--accent); font-size:clamp(2.7rem,5.5vw,5.2rem); font-weight:500; line-height:1.02; letter-spacing:-.045em; }
 .uk-guide .uk-lead { max-width:760px; font-size:var(--text-lead); line-height:var(--leading-reading); }
 .uk-guide .uk-hero-bottom { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-top:32px; font-size:var(--text-caption); line-height:var(--leading-caption); }
 .uk-guide .uk-hero-bottom p { margin:0; color:var(--muted); }

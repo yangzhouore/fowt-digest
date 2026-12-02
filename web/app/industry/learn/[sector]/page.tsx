@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { industryModules } from "../../../../data/industry/learning-modules";
 import { LocalizedCopy as Copy } from "../../../i18n/localized-copy";
 import { CountryOverview } from "../../country-overview";
-import { Lifecycle, Power, SupplyChain, Technology } from "../../learning-sections";
+import { Lifecycle, Power, SupplyChain } from "../../learning-sections";
+import { Technology } from "../../technology";
 import styles from "../../industry-learning.module.css";
 
 type Props = { params: Promise<{ sector: string }> };

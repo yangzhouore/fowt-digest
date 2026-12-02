@@ -1,0 +1,22 @@
+# Technology & System V1.1 visual sources
+
+The overview reuses the already published [FOWT Digest UK guide schematic](/industry/uk#uk-machine)
+without changing its geometry or labels. Its accessible description, mobile
+scroll container and source credit remain with the figure.
+
+The six chapter references use text frames with visible publisher credits.
+The links open the original figure at its native size where the direct asset
+was reachable. No third-party image is copied, embedded or cached by the page.
+
+| Chapter | Figure or publication | Verification and reuse status |
+| --- | --- | --- |
+| Wind Turbine | [RWE virtual classroom](https://www.rwe.com/en/our-energy/discover-renewables/floating-offshore-wind/floating-wind-education/) | The labelled component illustration listed on the page returned an image. Reuse permission was not established. |
+| Floating Platform | [Sumitomo Corporation comparison](https://www.sumitomocorp.com/jp/-/media/Images/hq/Enriching/0096/Float_EN.jpg?h=826&iar=0&w=1090) | The supplied JPEG was reachable. [Site terms](https://www.sumitomocorp.com/en/jp/terms) reserve content rights. |
+| Mooring & Anchoring | [DNV mooring components](https://www.dnv.com/siteassets/images/lab-article--out-of-plane-bending-opb---schematic-mooring-system-components-description---w1288xh511pxl.jpg) | The supplied JPEG was reachable. No reuse grant was identified in the [DNV terms](https://www.dnv.com/terms/). |
+| Power Cables | [TEPCO Renewable Power technology development project](https://www.tepco.co.jp/en/rp/ourbusiness/wind/effective_cost_pj/index-e.html) | The supplied PNG returned HTTP 403 to both direct checks. The publisher page describes the project's high-voltage dynamic cable development and contains project figures. Reuse permission was not established. |
+| Electrical Systems | [DNV power system illustration](https://www.dnv.com/contentassets/8101be9b008448ecab8b4f435bd2b762/third-party-assurance-service-page-ill-w-770pxl.png) | The supplied PNG was reachable. No reuse grant was identified in the DNV terms. |
+| System Integration | [Virginia Tech report, figure 7](https://nationaloffshorewind.org/wp-content/uploads/123-154631_M5.1-Final-Report_9-25-25.pdf#page=15) | The PDF was reachable. The figure cites a third-party publication. Reuse permission was not established. |
+
+Company and project links come from the same existing project records and
+canonical company resolution as V1. Role labels and status qualifiers reflect
+the recorded relationships and do not establish additional project contracts.

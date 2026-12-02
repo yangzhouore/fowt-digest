@@ -1,0 +1,145 @@
+.jumpLinks,
+.concepts,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.overview {
+  width: 100%;
+  min-inline-size: 0;
+}
+
+.overview :global(.uk-machine) {
+  margin: 0;
+  border-radius: var(--radius-panel);
+}
+
+.diagramCredit {
+  display: block;
+  margin-block-start: var(--space-1);
+}
+
+.chapter {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--space-5);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-width) solid var(--border);
+  scroll-margin-block-start: var(--space-5);
+}
+
+.chapter h2,
+.chapter h3 {
+  margin: 0 0 var(--space-2);
+}
+
+.chapter h3 {
+  font-size: var(--text-compact-title);
+  line-height: var(--leading-card);
+}
+
+.chapter p {
+  margin: 0;
+}
+
+.chapter > header p,
+.principle {
+  max-inline-size: 70ch;
+}
+
+.reference {
+  margin: 0;
+}
+
+.referenceFrame {
+  display: grid;
+  align-content: center;
+  gap: var(--space-1);
+  min-block-size: clamp(5rem, 11vw, 8rem);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.referenceFrame a {
+  justify-self: start;
+  font-weight: 600;
+}
+
+.referenceFrame p,
+.caption {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+.caption {
+  margin-block-start: var(--space-2);
+}
+
+.chapterDetails {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-5) var(--space-6);
+}
+
+.components {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.components dt {
+  font-weight: 650;
+}
+
+.components dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.concepts li,
+.chips li {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.chips + .chips {
+  margin-block-start: var(--space-2);
+}
+
+.chips small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+.terms {
+  margin-block-start: var(--space-3);
+}
+
+.terms summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: var(--text-ui);
+}
+
+.terms dl {
+  margin-block-start: var(--space-2);
+}
+
+@media (max-width: 760px) {
+  .chapterDetails {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

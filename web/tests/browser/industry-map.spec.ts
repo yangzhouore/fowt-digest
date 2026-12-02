@@ -49,12 +49,34 @@ test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chines
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("technology examples link to canonical records and each country has seven guide themes", async ({ page }) => {
+test("technology chapters have diagram sources, explanations and canonical examples", async ({ page }) => {
   await page.goto("/industry/learn/technology");
-  const platform = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Floating Platform", exact: true }) });
-  await platform.locator("summary").click();
+  await expect(page.getByRole("img", { name: /Turbine, floater, mooring and cable interfaces/ })).toBeVisible();
+  await expect(page.locator("main section figure figcaption")).toHaveCount(6);
+  await expect(page.getByRole("heading", { name: "How it works", exact: true })).toHaveCount(6);
+  await expect(page.getByRole("heading", { name: "Key engineering considerations", exact: true })).toHaveCount(6);
+  await page.getByRole("navigation", { name: /Technology sections/ }).getByRole("link", { name: "Floating Platform" }).click();
+  await expect(page).toHaveURL(/#floating-platform$/);
+  const platform = page.locator("#floating-platform");
+  await expect(platform.getByRole("link", { name: /Four floating foundation concepts/ })).toHaveAttribute("href", /sumitomocorp\.com/);
+  await expect(platform.getByText("Tension-leg platform (TLP)", { exact: true })).toBeVisible();
+  await platform.getByText("Key terms", { exact: true }).click();
+  await expect(platform.getByText("The depth of the hull below the waterline.")).toBeVisible();
   await expect(platform.getByRole("link", { name: "Equinor" })).toHaveAttribute("href", "/companies/equinor");
   await expect(platform.getByRole("link", { name: "WindFloat Atlantic" })).toHaveAttribute("href", "/projects/windfloat-atlantic");
+  await expect(platform.getByRole("link", { name: "UK guide evidence" })).toHaveAttribute("href", "/industry/uk#uk-topic-05");
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.getByRole("button", { name: "中文", exact: true }).click();
+  await selectDarkTheme(page);
+  await expect(platform.getByRole("heading", { name: "浮式平台", exact: true })).toBeVisible();
+  const diagramViewport = page.locator(".uk-machine-scroll");
+  await diagramViewport.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => diagramViewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("each country has seven guide themes", async ({ page }) => {
   for (const country of ["uk", "germany", "norway", "china"]) {
     await page.goto(`/industry/${country}`);
     const themes = page.getByRole("navigation", { name: /Country guide themes/ }).getByRole("link");

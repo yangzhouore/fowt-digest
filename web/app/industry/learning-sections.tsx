@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { getIndustryMap, industryCompanyCount, industryRoleLabels, resolveProjectCompanyId } from "../../data/industry/industry-map";
-import { getCompanyProfileHref } from "../../data/connected-context-adapter";
-import { getProjectBySlug } from "../../data/project-adapter";
-import { categoryLabelsZh, crossCutting, lifecycleStages, supplyTiers, systemTopics } from "../../data/industry/learning-content";
+import { getIndustryMap, industryCompanyCount, industryRoleLabels } from "../../data/industry/industry-map";
+import { categoryLabelsZh, crossCutting, lifecycleStages, supplyTiers } from "../../data/industry/learning-content";
 import { countryEcosystemsPath } from "../../data/industry/learning-modules";
 import { powerFlows, powerGlossary, powerTopics } from "../../data/industry/learning-power";
 import { assertUKGuide } from "../../data/industry/uk-guide-validator";
@@ -12,35 +10,6 @@ import styles from "./industry-learning.module.css";
 
 function UKTopic({ number }: { number: number }) {
   return <Link href={`/industry/uk#uk-topic-${String(number).padStart(2, "0")}`}><Copy en="UK guide evidence" zh="英国指南依据" /></Link>;
-}
-
-export function Technology() {
-  return <div className={styles.cards}>{systemTopics.map((topic) => {
-    const projects = topic.projects.flatMap(slug => getProjectBySlug(slug) ?? []);
-    const companies = new Map<string, string>();
-    for (const project of projects) {
-      for (const relation of project.relationships) {
-        if (!topic.roles.includes(relation.role) || !relation.sourceIds.length) continue;
-        const href = getCompanyProfileHref(resolveProjectCompanyId(relation.id, relation.industryCompanyId));
-        if (href && !companies.has(href)) companies.set(href, relation.companyName);
-      }
-    }
-    return <section className={styles.panel} key={topic.title.en}>
-      <h2><Copy {...topic.title} /></h2>
-      <dl className={styles.facts}>
-        <dt><Copy en="What it is" zh="是什么" /></dt><dd><Copy {...topic.what} /></dd>
-        <dt><Copy en="What it does" zh="有什么作用" /></dt><dd><Copy {...topic.purpose} /></dd>
-        <dt><Copy en="Types and approaches" zh="类型与方法" /></dt><dd><Copy {...topic.types} /></dd>
-      </dl>
-      <details>
-        <summary><Copy en="Related companies and projects" zh="相关企业与项目" /></summary>
-        {companies.size > 0 && <ul>{[...companies].map(([href, name]) => <li key={href}><Link href={href} translate="no">{name}</Link></li>)}</ul>}
-        {!companies.size && <p><Copy en="See the project record for its documented participants." zh="项目记录中列有已记录的参与方。" /></p>}
-        <ul>{projects.map(project => <li key={project.id}><Link href={`/projects/${project.slug}`} translate="no">{project.name}</Link></li>)}</ul>
-        <p><UKTopic number={topic.topic} /></p>
-      </details>
-    </section>;
-  })}</div>;
 }
 
 const categories = getIndustryMap().flatMap(stage => stage.categories);

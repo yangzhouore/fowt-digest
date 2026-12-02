@@ -5,6 +5,7 @@ import type { CountryGuide, CountryTable, CountryTopic, EvidenceKind } from "../
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { guideStyles } from "./uk-guide-styles";
 import { internationalStyles } from "./international-styles";
+import { CountryReadingIndex } from "./country-reading-index";
 
 const labels: Record<EvidenceKind, { en: string; zh: string }> = {
   confirmed: { en: "Confirmed rule / role", zh: "已确认规则／职责" }, typical: { en: "Typical practice", zh: "通常做法" },
@@ -65,7 +66,7 @@ export function CountrySystemGuide({ guide: g }: { guide: CountryGuide }) {
     <header className="uk-hero"><p className="uk-eyebrow"><Copy {...g.name} /> / <Copy en="Floating wind system guide" zh="浮式风电系统指南" /></p><h1><Copy {...g.title} /></h1><p className="uk-lead"><Copy {...g.summary} /></p>
       <p className="uk-note"><Copy {...g.distinction} /></p><div className="uk-hero-bottom"><p><Copy en="Evidence reviewed" zh="证据复核" /> <time dateTime={g.reviewedOn}>{g.reviewedOn}</time><br /><Copy en="Representative public-source coverage · 22 topics" zh="代表性公开来源覆盖 · 22 个主题" /></p><a href={`#${g.slug}-chain`}><Copy en="Start with the complete chain" zh="从完整产业链开始" /> ↓</a></div>
     </header>
-    <nav className="uk-chapter-nav" aria-label={`${g.name.en} guide chapters`}><a href={`#${g.slug}-chain`}><Copy en="The complete chain" zh="完整产业链" /></a>{chapters.map((ch, i) => <a key={ch.id} href={`#${g.slug}-${ch.id}`}><span>0{i + 1}</span> <Copy en={ch.en} zh={ch.zh} /></a>)}</nav>
+    <CountryReadingIndex country={g.slug} />
     <section className="uk-chain" id={`${g.slug}-chain`} aria-labelledby={`${g.slug}-chain-heading`}><header className="uk-section-intro"><p className="uk-eyebrow"><Copy en="Deliverables, decisions, permissions and settlement" zh="交付物、决策、许可与结算" /></p><h2 id={`${g.slug}-chain-heading`}><Copy en="Build from the bottom up." zh="从产业链底层逐级理解。" /></h2><p><Copy {...chain.summary} /></p></header>
       {chain.paragraphs.map((p, i) => <p className="uk-note" key={i}><Copy {...p} /></p>)}
       <div className="uk-chain-lanes">{[

@@ -161,7 +161,7 @@ test("every company listed in the directory renders a static profile", async ({ 
 
 test("Industry links to the Companies directory and sparse timelines retain reviewed evidence", async ({ page, request }) => {
   await page.goto("/industry");
-  await expect(page.locator(".country-card")).toHaveCount(4);
+  await expect(page.locator("main h2 a[href^='/industry/learn/']")).toHaveCount(5);
   await expect(page.getByText("Looking for the earlier UK chapter links?")).toBeVisible();
   await expect(page.locator("#industry-catalogue, .industry-stage, .industry-world-map")).toHaveCount(0);
   await page.getByRole("link", { name: "Company directory", exact: true }).click();

@@ -10,9 +10,8 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
 }, { auto: true }] });
 
 test("overview connects four guides, comparison evidence and company project cards", async ({ page }) => {
-  await page.goto("/industry");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Industry Map");
-  await expect(page.getByRole("heading", { level: 2, name: "One floating system. Four industry pathways." })).toBeVisible();
+  await page.goto("/industry/learn/country-ecosystems");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
   await expect(page.locator(".country-card")).toHaveCount(4);
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
   await page.getByRole("link", { name: /Read the Germany guide/ }).click();
@@ -22,6 +21,7 @@ test("overview connects four guides, comparison evidence and company project car
   const evidence = page.locator("#country-comparison .uk-evidence");
   await evidence.locator(":scope > summary").click();
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
+  await page.getByRole("link", { name: "Industry Map", exact: true }).last().click();
   await page.getByRole("link", { name: "Company directory", exact: true }).click();
   await expect(page).toHaveURL("/companies");
   await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
@@ -77,9 +77,8 @@ for (const country of ["germany", "norway", "china"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await lifecycle.scrollIntoViewIfNeeded(); await page.screenshot({ path: `test-results/${country}-mobile-zh-dark.png` });
     await page.getByRole("link", { name: "国家比较", exact: true }).click();
-    await expect(page).toHaveURL("/industry");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("产业图谱");
-    await expect(page.getByRole("heading", { level: 2, name: "一套浮式系统，四国产业路径。" })).toBeVisible();
+    await expect(page).toHaveURL("/industry/learn/country-ecosystems");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("国家产业生态");
     await page.screenshot({ path: "test-results/international-overview-mobile-zh-dark.png" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });

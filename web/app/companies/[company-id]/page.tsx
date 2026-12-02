@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCompanyIndex, getCompanyIntelligence } from "../../../data/company-intelligence-adapter";
-import { getIndustryEntryHref } from "../../../data/connected-context-adapter";
 import { LocalizedCopy as Copy } from "../../i18n/localized-copy";
 import { localizeServerContent } from "../../i18n/server-content";
 import { CompanyProjectCards } from "../../connected-project-context";
+import { getCompanyRegions } from "../company-countries";
 import { CompanyTimeline } from "../company-filters";
 import styles from "../companies.module.css";
 
@@ -26,20 +26,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CompanyPage({ params }: Props) {
   const record = getCompanyIntelligence((await params)["company-id"]);
   if (!record) notFound();
-  const { company, news, projects } = record;
+  const { company, news, projects, logo } = record;
   const latestDate = news[0]?.publishedDate;
-  const industryHref = getIndustryEntryHref(company.id);
+  const regions = getCompanyRegions(company.countryRegion);
 
   return localizeServerContent(
     <main>
       <div className={styles.content}>
         <header className={styles.intro}>
-          <nav className={styles.links} aria-label="Company navigation">
-            <Link href="/companies"><Copy en="Company Intelligence" zh="企业动态" /></Link>
-            {industryHref && <Link href={industryHref}><Copy en="Industry entry" zh="产业条目" /></Link>}
-          </nav>
-          <h1 translate="no">{company.name}</h1>
-          <p className={styles.meta}>{company.companyType}{company.countryRegion && <> · {company.countryRegion}</>}{company.website && <> · <a href={company.website}><Copy en="Company website" zh="企业网站" /></a></>}</p>
+          <div className={styles.profileHeading}>
+            <div>
+              <h1 translate="no">{company.website ? <a href={company.website}>{company.name}</a> : company.name}</h1>
+              <p className={styles.meta}>{company.companyType}</p>
+            </div>
+            {(logo || regions.length > 0) && (
+              <div className={styles.profileIdentity}>
+                {logo && (
+                  <Image className={styles.profileLogo} src={`/editorial/company-logos/${logo.file}`} alt=""
+                    width={logo.width} height={logo.height} unoptimized
+                    style={logo.file.endsWith(".svg") ? undefined : { maxInlineSize: `min(100%, ${logo.width / 2}px)` }} />
+                )}
+                {regions.length > 0 && (
+                  <ul className={`${styles.profileRegions} ${styles.meta}`} role="list">
+                    {regions.map(({ name, code }) => (
+                      <li key={name}>
+                        {code && <Image src={`/flags/${code}.svg`} alt="" width={20} height={15} />}
+                        <span>{name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
           <dl className={styles.stats}>
             {(!company.profilePending || news.length > 0) && <div><dt><Copy en="Retained updates" zh="收录动态" /></dt><dd>{news.length}</dd></div>}
             {latestDate && <div><dt><Copy en="Latest retained update" zh="最新收录动态" /></dt><dd><time dateTime={latestDate}>{latestDate}</time></dd></div>}

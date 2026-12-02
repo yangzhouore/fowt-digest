@@ -112,7 +112,7 @@ test("company directory search leads to the Vestas timeline, source and project"
   await vestas.click();
   await expect(page).toHaveURL("/companies/vestas");
   await expect(page.getByRole("heading", { name: "Vestas", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Company website" })).toHaveAttribute("href", "https://www.vestas.com/");
+  await expect(page.getByRole("heading", { name: "Vestas", exact: true }).getByRole("link")).toHaveAttribute("href", "https://www.vestas.com/");
   const timeline = page.getByRole("region", { name: "Company Timeline" });
   await expect(timeline.getByText(/relevant to offshore and floating wind.*only reviewed records in the Digest archive/)).toBeVisible();
   const filter = timeline.getByLabel("Filter by category");
@@ -167,6 +167,12 @@ test("Industry links to Company Intelligence and sparse timelines retain reviewe
   await entry.locator("details > summary").first().click();
   await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
   await expect(page).toHaveURL("/companies/equinor");
+  const companyHeader = page.locator("main header");
+  await expect(companyHeader.getByRole("navigation")).toHaveCount(0);
+  await expect(companyHeader.getByRole("heading", { name: "Equinor" }).getByRole("link")).toHaveAttribute("href", "https://www.equinor.com/");
+  await expect(companyHeader.locator('img[src$="/equinor-directory.svg"]')).toBeVisible();
+  await expect(companyHeader.getByRole("listitem").filter({ hasText: "Norway" }).locator('img[src$="/no.svg"]')).toBeVisible();
+  await expect(companyHeader.getByRole("listitem").filter({ hasText: "Global" }).locator("img")).toHaveCount(0);
   const timeline = page.getByRole("region", { name: "Company Timeline" });
   await timeline.getByLabel("Filter by year").selectOption("2019");
   await timeline.getByLabel("Filter by category").selectOption("projects_contracts");

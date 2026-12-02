@@ -252,5 +252,5 @@ export function getCompanyIntelligence(id: string) {
     return { id: event.id, title, summary, publishedDate, category, publisher, url, projects,
       historicalSubjects: [...new Set(event.historicalAttributions.map(({ name }) => name))] };
   });
-  return { company, news, projects: getCompanyProjectRecords(id) };
+  return { company, news, projects: getCompanyProjectRecords(id), logo: directoryLogos[id] };
 }

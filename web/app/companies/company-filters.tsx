@@ -11,15 +11,8 @@ import { useLanguage } from "../i18n/language-context";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { translateContentText } from "../i18n/render-content";
 import { MobileFilterSelect, ResponsiveFilters } from "../responsive-filters";
+import { countryFlags, getCompanyRegions } from "./company-countries";
 import styles from "./companies.module.css";
-
-const countryFlags = {
-  Australia: "au", Austria: "at", Canada: "ca", Luxembourg: "lu", Sweden: "se", "United Arab Emirates": "ae",
-  Belgium: "be", China: "cn", Denmark: "dk", France: "fr", Germany: "de",
-  Ireland: "ie", Italy: "it", Japan: "jp", Netherlands: "nl", Norway: "no",
-  Portugal: "pt", "South Korea": "kr", Spain: "es", Switzerland: "ch",
-  "United Kingdom": "gb", "United States": "us",
-};
 
 const categoryColors: Record<string, string> = {
   "developers-owners-utilities": "project",
@@ -66,10 +59,9 @@ export function CompanyDirectory({ companies, categories }: {
   const { rows, countryOptions, categoryCounts } = useMemo(() => {
     const categoryCounts = new Map<string, number>();
     const countryCounts = new Map<string, number>();
-    const flagCodes = new Map(Object.entries(countryFlags));
     const rows = companies.map((company) => {
       const categoryIds = categories.filter(({ roles }) => roles.some((role) => company.roles.includes(role))).map(({ id }) => id);
-      const recordedCountries = company.countryRegion.split("/").map((region) => flagCodes.get(region.trim())).filter((code) => code !== undefined);
+      const recordedCountries = getCompanyRegions(company.countryRegion).map(({ code }) => code).filter((code) => code !== undefined);
       const countries = recordedCountries.length ? [...new Set(recordedCountries)] : ["unknown"];
       for (const id of categoryIds) categoryCounts.set(id, (categoryCounts.get(id) ?? 0) + 1);
       for (const code of countries) countryCounts.set(code, (countryCounts.get(code) ?? 0) + 1);

@@ -139,6 +139,7 @@ export function CompanyDirectory({ companies, categories }: {
           {matching.map((company) => (
             <li key={company.id}>
               <h2 className={styles.directoryCompany}>
+                <Link href={`/companies/${company.id}`} translate="no">{company.name}</Link>
                 {company.logo
                   ? <Image className={styles.directoryLogo} src={`/editorial/company-logos/${company.logo.file}`} alt=""
                       width={company.logo.width} height={company.logo.height} unoptimized
@@ -146,7 +147,6 @@ export function CompanyDirectory({ companies, categories }: {
                         maxInlineSize: `min(7rem, 24vw, ${company.logo.width / 2}px)`,
                       }} />
                   : <span className={styles.directoryInitials} aria-hidden="true">{company.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase()}</span>}
-                <Link href={`/companies/${company.id}`} translate="no">{company.name}</Link>
               </h2>
               <p className={styles.meta}>{translateContentText(company.companyType, language)}{company.countryRegion && <> · {translateContentText(company.countryRegion, language)}</>}</p>
               {(!company.profilePending || company.updateCount > 0) && <p className={styles.meta}>

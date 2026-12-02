@@ -47,8 +47,6 @@ export default async function CompanyPage({ params }: Props) {
           </dl>
         </header>
 
-        {(!company.profilePending || news.length > 0) && <CompanyTimeline news={news} />}
-
         {projects.length > 0 && (
           <section className={styles.section} aria-labelledby="company-projects-heading">
             <h2 id="company-projects-heading"><Copy en="Related Projects" zh="相关项目" /></h2>
@@ -56,6 +54,8 @@ export default async function CompanyPage({ params }: Props) {
             <CompanyProjectCards projects={projects} />
           </section>
         )}
+
+        {(!company.profilePending || news.length > 0) && <CompanyTimeline news={news} />}
       </div>
     </main>,
   );

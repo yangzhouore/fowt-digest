@@ -175,6 +175,8 @@ test("company profiles render each linked project once with all recorded roles a
     const heading = html.indexOf('<h2 id="company-projects-heading">');
     assert.equal(heading >= 0, projects.length > 0, id);
     if (heading < 0) continue;
+    const timeline = html.indexOf('id="company-timeline-heading"');
+    if (timeline >= 0) assert.ok(heading < timeline, id);
     const section = html.slice(heading, html.indexOf("</section>", heading));
     assert.equal((section.match(/<h3><a href="\/projects\//g) ?? []).length, projects.length, id);
     for (const project of projects) {

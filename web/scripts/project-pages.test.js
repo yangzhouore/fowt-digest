@@ -241,18 +241,22 @@ function renderOverview(language) {
     exports: localizer.exports,
     require: (name) => ["./content-zh.json", "./interface-zh.json"].includes(name) ? require(`../app/i18n/${name.slice(2)}`) : require(name),
   });
-  const file = path.join(__dirname, "..", "app", "projects", "project-filters.tsx");
-  const compiled = ts.transpileModule(fs.readFileSync(file, "utf8"), {
+  const compileComponent = (file) => ts.transpileModule(fs.readFileSync(path.join(__dirname, "../app", file), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
-  });
+  }).outputText;
+  const responsive = { exports: {}, require: (name) =>
+    name === "./i18n/language-context" ? { useLanguage: () => ({ language }) } : require(name),
+  };
+  vm.runInNewContext(compileComponent("responsive-filters.tsx"), responsive);
   const context = { exports: {}, require: (name) => {
     if (name === "../i18n/language-context") return { useLanguage: () => ({ language }) };
     if (name === "../i18n/render-content") return localizer.exports;
+    if (name === "../responsive-filters") return responsive.exports;
     if (name === "../../data/projects/map-locations.json") return require("../data/projects/map-locations.json");
     if (name === "next/link") return function MockLink(props) { return React.createElement("a", props, props.children); };
     return require(name);
   } };
-  vm.runInNewContext(compiled.outputText, context);
+  vm.runInNewContext(compileComponent("projects/project-filters.tsx"), context);
   const options = overviewAdapter.getProjectOptions();
   const evidenceFile = path.join(__dirname, "..", "data", "project-public-evidence-adapter.ts");
   const evidenceModule = { exports: {}, require: () => require("../data/projects/public-evidence.json") };

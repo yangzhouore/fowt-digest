@@ -4,6 +4,7 @@ import { categories } from "../engineering-categories";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useLanguage } from "../i18n/language-context";
+import { MobileFilterSelect, ResponsiveFilters } from "../responsive-filters";
 
 export type EngineeringArchiveBriefing = {
   slug: string;
@@ -73,6 +74,8 @@ export function EngineeringSearch({
   const normalisedQuery = query.trim().toLowerCase();
   const hasRegionFilter = selectedRegion !== "All";
   const hasActiveFilter = Boolean(normalisedQuery) || hasRegionFilter || selectedCategory !== null;
+  const categoryOptions = Object.entries(categories);
+  const activeCategory = categoryOptions.find(([value]) => value === selectedCategory)?.[1][language];
 
   const enrichedBriefings = useMemo(
     () =>
@@ -142,7 +145,11 @@ export function EngineeringSearch({
           autoComplete="off"
         />
 
-        <div className="engineering-region-filter" aria-labelledby="engineering-region-heading">
+        <MobileFilterSelect label={language === "zh" ? "按地区筛选" : "Filter by region"}
+          value={selectedRegion} onChange={setSelectedRegion}>
+          {regions.map((region) => <option key={region} value={region}>{translateRegion(region, language)}</option>)}
+        </MobileFilterSelect>
+        <div className="engineering-region-filter wide-filter-control" aria-labelledby="engineering-region-heading">
           <h3 id="engineering-region-heading">{language === "zh" ? "按地区筛选" : "Filter by region"}</h3>
           <div className="engineering-region-options">
             {regions.map((region) => (
@@ -157,20 +164,22 @@ export function EngineeringSearch({
             ))}
           </div>
         </div>
-        <div className="engineering-region-filter" role="group" aria-labelledby="engineering-category-heading">
-          <h3 id="engineering-category-heading">{language === "zh" ? "按类别筛选" : "Filter by category"}</h3>
-          <div className="engineering-category-options">
-            <button type="button" aria-pressed={selectedCategory === null} onClick={() => setSelectedCategory(null)}>
-              {language === "zh" ? "全部类别" : "All categories"}
-            </button>
-            {Object.entries(categories).map(([category, label]) => (
-              <button key={category} type="button" className="briefing-category" data-category={category}
-                aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>
-                {label[language]}
+        <ResponsiveFilters active={activeCategory ? [activeCategory] : []}>
+          <div className="engineering-region-filter" role="group" aria-labelledby="engineering-category-heading">
+            <h3 id="engineering-category-heading">{language === "zh" ? "按类别筛选" : "Filter by category"}</h3>
+            <div className="engineering-category-options">
+              <button type="button" aria-pressed={selectedCategory === null} onClick={() => setSelectedCategory(null)}>
+                {language === "zh" ? "全部类别" : "All categories"}
               </button>
-            ))}
+              {categoryOptions.map(([category, label]) => (
+                <button key={category} type="button" className="briefing-category" data-category={category}
+                  aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>
+                  {label[language]}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </ResponsiveFilters>
       </section>
 
       <section aria-labelledby="engineering-archive-list-heading">

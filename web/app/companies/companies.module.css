@@ -160,7 +160,7 @@
 .categoryCard[data-category="engineering"] { --badge-pale: #f1dedf; --badge-deep: #683e42; }
 
 .directoryIntro {
-  padding: 1.2rem 0 0.9rem;
+  padding: var(--page-header-inset) 0 0.9rem;
 }
 
 .directoryIntro h1 {

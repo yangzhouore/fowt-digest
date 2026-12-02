@@ -142,6 +142,10 @@
   .site-search-entry kbd { display: none; }
 }
 
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .site-search-entry kbd { display: none; }
+}
+
 @media (max-width: 600px) {
   .site-search-entry { order: 1; flex-basis: 100%; max-width: none; }
 }

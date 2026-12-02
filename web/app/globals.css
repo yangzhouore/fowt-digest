@@ -4037,7 +4037,7 @@ dd {
 .project-supply-chain-stage, .project-supply-chain-scope, .project-supply-chain-missing { color: var(--muted); }
 .project-supply-chain-stage, .project-supply-chain-sources { font-size: var(--text-caption); line-height: var(--leading-caption); }
 .project-supply-chain-stage { display: block; }
-.project-supply-chain .context-industry-link { margin-inline-end: var(--space-2); }
+.project-supply-chain .context-company-link { margin-inline-end: var(--space-2); }
 .project-supply-chain-sources a { display: inline-block; padding: 2px 6px; margin-left: 4px; text-decoration: underline; }
 
 @media (max-width: 1000px) { .project-supply-chain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -4085,7 +4085,7 @@ dd {
 .context-link-basis { margin-top: 10px; }
 .context-link-basis summary, .context-more > summary, .context-company-role summary { cursor: pointer; color: var(--accent); font-size: var(--text-ui); padding: var(--space-2) 0; line-height: var(--leading-ui); }
 .context-stored-excerpt { padding-left: 12px; border-left: 2px solid var(--border); }
-.context-industry-link { display: inline-block; margin: 4px 0 8px; font-size: var(--text-ui); line-height: var(--leading-ui); }
+.context-company-link { display: inline-block; margin: 4px 0 8px; font-size: var(--text-ui); line-height: var(--leading-ui); }
 .engineering-project-context { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
 .engineering-project-context p { margin: 0; }
 .engineering-project-context ul { padding-left: 18px; }
@@ -4138,7 +4138,7 @@ dd {
 .context-company-role ul { padding-inline-start: var(--space-5); }
 .context-company-role details { position: relative; z-index: 1; }
 .context-company-role summary { min-block-size: var(--control-height); }
-.connected-project-context :focus-visible, .engineering-project-context :focus-visible, .context-industry-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.connected-project-context :focus-visible, .engineering-project-context :focus-visible, .context-company-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) {
   .project-evidence-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .project-evidence-row { grid-template-columns: 1fr; gap: 10px; }

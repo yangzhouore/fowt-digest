@@ -52,10 +52,9 @@ test("lifecycle and organisations preserve decision fields and existing project 
   await expect(organisations.locator(".uk-en .uk-organisation-card")).toHaveCount(23);
   await organisations.locator(".uk-en .uk-organisation-card").first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: "test-results/uk-industry-organisations-desktop.png" });
-  await page.goto("/industry#company-equinor");
-  await page.locator("#company-equinor details > summary").first().click();
-  const company = page.locator("#company-equinor");
-  await company.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  await page.getByRole("link", { name: "Company reference", exact: true }).click();
+  await expect(page).toHaveURL("/companies");
+  await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
   const projects = page.getByRole("region", { name: "Related Projects" });
   await projects.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
   await expect(page).toHaveURL("/projects/hywind-scotland");

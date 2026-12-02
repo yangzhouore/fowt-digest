@@ -21,10 +21,9 @@ test("overview connects four guides, comparison evidence and company project car
   const evidence = page.locator("#country-comparison .uk-evidence");
   await evidence.locator(":scope > summary").click();
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
-  await page.goto("/industry#company-equinor");
-  const entry = page.locator("#company-equinor");
-  await entry.locator("details > summary").first().click();
-  await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  await page.getByRole("link", { name: "Company directory", exact: true }).click();
+  await expect(page).toHaveURL("/companies");
+  await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
   const projects = page.getByRole("region", { name: "Related Projects" });
   await projects.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
   await expect(page).toHaveURL("/projects/hywind-scotland");

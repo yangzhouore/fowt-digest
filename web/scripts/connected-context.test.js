@@ -136,8 +136,8 @@ test("all 92 accepted company-ID roles resolve without changing scope or history
   }
   assert.equal(roleIds.length, 92);
   assert.deepEqual(roleIds.sort(), expected.map((role) => role.id).sort());
-  assert.equal(adapter.getIndustryEntryHref(null), null);
-  assert.equal(adapter.getIndustryEntryHref("not-in-catalogue"), null);
+  assert.equal(adapter.getCompanyProfileHref(null), null);
+  assert.equal(adapter.getCompanyProfileHref("not-in-catalogue"), null);
   assert.equal(adapter.getCompanyProjectRecords("not-in-catalogue").length, 0);
 });
 
@@ -149,19 +149,17 @@ test("source-free, null or name-similar relationships do not create company back
   assert.equal(adapter.buildCompanyProjectRecords("equinor", [forged], new Set(["equinor"])).length, 0);
 });
 
-test("industry canonical targets and repeated card disclosures have unique IDs", () => {
+test("Industry links to the Companies directory and project participants link to canonical profiles", () => {
   const html = renderToStaticMarkup(React.createElement(load("app/industry/page.tsx").default));
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(ids).size, ids.length);
   const { getIndustryCompanies } = load("data/industry/industry-map.ts");
-  assert.equal(ids.filter((id) => id.startsWith("company-")).length, getIndustryCompanies().length);
-  assert.ok(ids.includes("industry-catalogue"));
-  assert.doesNotMatch(html, /context-company-projects|Explore the delivery ecosystem/);
+  const companyPaths = new Set(getIndustryCompanies().map(({ id }) => `/companies/${id}`));
+  assert.match(html, /href="\/companies"/);
+  assert.doesNotMatch(html, /industry-catalogue|industry-stage|industry-world-map/);
   const projectAdapter = load("data/project-adapter.ts");
   for (const project of projectAdapter.getProjectIndexItems()) {
     const connected = adapter.connectProjectIndexItem(project);
     for (const category of connected.supplyChain) for (const group of category.groups) for (const entry of group.entries) {
-      if (entry.industryHref) assert.ok(ids.includes(entry.industryHref.split("#")[1]));
+      if (entry.companyHref) assert.ok(companyPaths.has(entry.companyHref));
       else assert.equal(entry.industryCompanyId, null);
     }
   }
@@ -206,8 +204,8 @@ test("standard, Green Volt and no-intelligence detail variants expose the same r
     const html = renderToStaticMarkup(await detail({ params: Promise.resolve({ slug }) }));
     assert.match(html, /id="engineering-coverage-heading"/);
     assert.match(html, /Read Engineering item/);
-    if (slug === "green-volt") assert.match(html, /href="\/industry#company-worley"/);
-    else assert.match(html, /href="\/industry#company-bw-ideol"/);
+    if (slug === "green-volt") assert.match(html, /href="\/companies\/worley"/);
+    else assert.match(html, /href="\/companies\/bw-ideol"/);
   }
 });
 

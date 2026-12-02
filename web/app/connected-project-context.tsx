@@ -1,6 +1,6 @@
 import { localizeServerContent } from "./i18n/server-content";
 import Link from "next/link";
-import { getProjectEngineeringCoverage, getEngineeringProjectContext, getIndustryEntryHref, type getCompanyProjectRecords } from "../data/connected-context-adapter";
+import { getProjectEngineeringCoverage, getEngineeringProjectContext, getCompanyProfileHref, type getCompanyProjectRecords } from "../data/connected-context-adapter";
 import { LocalizedCopy as Copy } from "./i18n/localized-copy";
 
 type Coverage = ReturnType<typeof getProjectEngineeringCoverage>;
@@ -46,9 +46,9 @@ export function EngineeringProjectContext({ editionSlug, itemId }: { editionSlug
   </div>);
 }
 
-export function IndustryEntryLink({ companyId, companyName }: { companyId: string | null; companyName: string }) {
-  const href = getIndustryEntryHref(companyId);
-  return href ? <Link className="context-industry-link" href={href}><Copy en="Industry entry" zh="产业条目" /><span className="context-sr-only"> — {companyName}</span></Link> : null;
+export function CompanyProfileLink({ companyId, companyName }: { companyId: string | null; companyName: string }) {
+  const href = getCompanyProfileHref(companyId);
+  return href ? <Link className="context-company-link" href={href}><Copy en="Company profile" zh="企业档案" /><span className="context-sr-only"> — {companyName}</span></Link> : null;
 }
 
 const roleZh: Record<string, string> = {

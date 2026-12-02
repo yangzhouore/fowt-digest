@@ -159,13 +159,14 @@ test("every company listed in the directory renders a static profile", async ({ 
   }
 });
 
-test("Industry links to Company Intelligence and sparse timelines retain reviewed evidence", async ({ page, request }) => {
-  await page.goto("/industry#industry-catalogue");
-  await expect(page.locator("section#industry-catalogue.industry-map")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Explore the delivery ecosystem" })).toHaveCount(0);
-  const entry = page.locator("#company-equinor");
-  await entry.locator("details > summary").first().click();
-  await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+test("Industry links to the Companies directory and sparse timelines retain reviewed evidence", async ({ page, request }) => {
+  await page.goto("/industry");
+  await expect(page.locator(".country-card")).toHaveCount(4);
+  await expect(page.getByText("Looking for the earlier UK chapter links?")).toBeVisible();
+  await expect(page.locator("#industry-catalogue, .industry-stage, .industry-world-map")).toHaveCount(0);
+  await page.getByRole("link", { name: "Company directory", exact: true }).click();
+  await expect(page).toHaveURL("/companies");
+  await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
   await expect(page).toHaveURL("/companies/equinor");
   const companyHeader = page.locator("main header");
   await expect(companyHeader.getByRole("navigation")).toHaveCount(0);
@@ -227,24 +228,17 @@ test("project coverage opens the exact Engineering item and returns to its proje
   await expect(page.getByText("No project-specific Engineering coverage linked", { exact: true })).toBeVisible();
   await page.goto("/projects/green-volt");
   const relationships = page.getByRole("region", { name: "Project relationships", exact: true });
-  await expect(relationships.getByRole("link", { name: "Industry entry — Flotation Energy", exact: true })).toHaveAttribute("href", "/industry#company-flotation-energy");
-  await expect(relationships.getByRole("link", { name: "Industry entry — Vårgrønn", exact: true })).toHaveAttribute("href", "/industry#company-vargronn");
-  await expect(relationships.getByRole("link", { name: "Industry entry — Worley", exact: true })).toHaveAttribute("href", "/industry#company-worley");
+  await expect(relationships.getByRole("link", { name: "Company profile — Flotation Energy", exact: true })).toHaveAttribute("href", "/companies/flotation-energy");
+  await expect(relationships.getByRole("link", { name: "Company profile — Vårgrønn", exact: true })).toHaveAttribute("href", "/companies/vargronn");
+  await expect(relationships.getByRole("link", { name: "Company profile — Worley", exact: true })).toHaveAttribute("href", "/companies/worley");
 });
 
-test("recorded participants connect Projects to canonical Industry entries and other projects", async ({ page }) => {
+test("recorded participants connect Projects to canonical company profiles and other projects", async ({ page }) => {
   await page.goto("/projects");
   const project = page.getByRole("article", { name: "Hywind Tampen", exact: true });
   await project.getByText("Assessment, gates & milestones", { exact: true }).click();
-  await project.getByRole("link", { name: "Industry entry — Equinor", exact: true }).first().click();
-  await expect(page).toHaveURL(/\/industry#company-equinor$/);
-  const company = page.locator("#company-equinor");
-  await expect(company).toBeInViewport();
-  const summary = company.locator("details > summary").first();
-  await summary.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator(".context-company-projects")).toHaveCount(0);
-  await company.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  await project.getByRole("link", { name: "Company profile — Equinor", exact: true }).first().click();
+  await expect(page).toHaveURL("/companies/equinor");
   const records = page.getByRole("region", { name: "Related Projects" });
   await expect(records.getByText(/A link does not establish a current supply contract/)).toBeVisible();
   const projectHeading = page.getByRole("heading", { name: "Hywind Scotland", exact: true });
@@ -265,14 +259,8 @@ test("recorded participants connect Projects to canonical Industry entries and o
   await expect(card).toHaveCSS("background-image", "none");
   await destination.click();
   await expect(page).toHaveURL("/projects/hywind-scotland");
-  await expect(page.getByRole("link", { name: "Industry entry — Equinor", exact: true }).first()).toBeVisible();
-  await page.goto("/industry");
-  const ids = await page.locator("[id]").evaluateAll((elements) => elements.map((element) => element.id));
-  expect(new Set(ids).size).toBe(ids.length);
-  await expect(page.locator('[id^="company-"]')).toHaveCount(143);
-  const entry = page.locator("#company-jdr-cables");
-  await entry.locator("details > summary").first().press("Enter");
-  await entry.getByRole("link", { name: "Company Intelligence", exact: true }).click();
+  await expect(page.getByRole("link", { name: "Company profile — Equinor", exact: true }).first()).toHaveAttribute("href", "/companies/equinor");
+  await page.goto("/companies/jdr-cables");
   const cables = page.getByRole("region", { name: "Related Projects" });
   const cableRoles = cables.locator('[data-context-relationship^="rel-supply-efgl-jdr-"]');
   await expect(cableRoles).toHaveCount(2);
@@ -301,11 +289,11 @@ test("connected context works in mobile Chinese and dark theme without translati
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await coverage.getByRole("link", { name: /^阅读工程条目/ }).first().click();
   await expect(page.getByText("项目背景", { exact: true }).first()).toBeVisible();
-  await page.goto("/industry#company-equinor");
+  await page.goto("/industry");
+  await expect(page.getByRole("link", { name: "企业目录", exact: true })).toBeVisible();
   await selectDarkTheme(page);
-  const company = page.locator("#company-equinor");
-  await company.locator("details > summary").first().press("Enter");
-  await company.getByRole("link", { name: "企业动态", exact: true }).click();
+  await page.getByRole("link", { name: "企业目录", exact: true }).click();
+  await page.getByRole("region", { name: "企业目录" }).getByRole("link", { name: "Equinor", exact: true }).click();
   const records = page.getByRole("region", { name: "相关项目", exact: true });
   await expect(records.locator(".context-company-role summary").first()).toHaveCSS("display", "list-item");
   await expect(page.locator(".theme-toggle")).toHaveAttribute("aria-pressed", "true");

@@ -12,18 +12,18 @@ dividers to communicate hierarchy.
 
 ## Activation and sources
 
-Invoke `$fowt-digest-ui` in Codex, or let its description match a FOWT Digest
-frontend design, implementation, or visual review task. For manual discovery,
-open this file from the repository root. Read the relevant parts of the design
-system and the owning route or component before proposing changes.
+For FOWT Digest frontend design, implementation, or visual review, follow the
+UI skill link in the repository's `AGENTS.md` or ask Codex to read this file at
+`skills/fowt-digest-ui/SKILL.md`. Read the relevant design system sections and
+the owning route or component before proposing changes.
 
 | Authority | Use |
 | --- | --- |
-| [Repository rules](../../../AGENTS.md) | Scope, evidence boundaries, Git, and validation |
-| [Design System v1.7](../../../docs/DESIGN_SYSTEM_V1_7.md) | Approved roles, interaction intent, and specialist layouts |
-| [Shared CSS](../../../web/app/globals.css) | Type, spacing, surfaces, focus, and placeholders |
-| [Shell CSS](../../../web/app/app-shell.css) | Theme values, gutters, navigation, and breakpoints |
-| [Responsive filters](../../../web/app/responsive-filters.tsx) | Shared mobile disclosure, selections, and compact controls |
+| [Repository rules](../../AGENTS.md) | Scope, evidence boundaries, Git, and validation |
+| [Design System v1.7](../../docs/DESIGN_SYSTEM_V1_7.md) | Approved roles, interaction intent, and specialist layouts |
+| [Shared CSS](../../web/app/globals.css) | Type, spacing, surfaces, focus, and placeholders |
+| [Shell CSS](../../web/app/app-shell.css) | Theme values, gutters, navigation, and breakpoints |
+| [Responsive filters](../../web/app/responsive-filters.tsx) | Shared mobile disclosure, selections, and compact controls |
 
 Use the rendered implementation to confirm current values and states. If a
 documented rule and the interface disagree, identify the discrepancy and
@@ -149,15 +149,15 @@ boundaries alongside the text contrast.
 
 | Area | Preserve |
 | --- | --- |
-| [Homepage](../../../web/app/homepage-briefing.css) | Week picker, Engineering and Research tracks, 18–20 px story titles, and original attribution |
+| [Homepage](../../web/app/homepage-briefing.css) | Week picker, Engineering and Research tracks, 18–20 px story titles, and original attribution |
 | Engineering and Research | Linked edition cards, quiet story and candidate rows, and the long-form paper reader |
 | Projects | Profile titles that scale from 30 to 44 px, separate facts and readiness evidence, and lifecycle visualizations |
 | Companies | Compact directory rows and timelines with visible citations |
-| [Industry guides](../../../web/app/industry/uk-guide-styles.ts) | Wide display mastheads, technical diagrams, and dense, independently scrollable tables |
-| [Digital & AI](../../../web/app/digital-ai/signal-reader.module.css) | Guide chapters, workflow and comparison layouts, and the Signal reader |
+| [Industry guides](../../web/app/industry/uk-guide-styles.ts) | Wide display mastheads, technical diagrams, and dense, independently scrollable tables |
+| [Digital & AI](../../web/app/digital-ai/signal-reader.module.css) | Guide chapters, workflow and comparison layouts, and the Signal reader |
 | Search and Subscribe | Results-list and form layouts suited to each task |
 
-Use the [editorial image policy](../../../docs/DESIGN_SYSTEM_V1_7.md#editorial-images)
+Use the [editorial image policy](../../docs/DESIGN_SYSTEM_V1_7.md#editorial-images)
 for lead images. Keep image credit separate from story citation.
 
 ## Visual acceptance checklist
@@ -173,5 +173,5 @@ for lead images. Keep image credit separate from story citation.
 - [ ] Confirm record order, evidence labels, dates, source links, and relevant
       interactions against the accepted baseline.
 - [ ] Capture representative before-and-after views when the task needs visual
-      evidence. Run the relevant [browser checks](../../../web/tests/browser/README.md)
-      and [repository validation](../../../AGENTS.md#validation-baseline).
+      evidence. Run the relevant [browser checks](../../web/tests/browser/README.md)
+      and [repository validation](../../AGENTS.md#validation-baseline).

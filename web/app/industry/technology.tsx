@@ -4,6 +4,7 @@ import { resolveProjectCompanyId } from "../../data/industry/industry-map";
 import { technologyChapters } from "../../data/industry/technology-chapters";
 import { formatRole, getProjectBySlug, relationshipContextLabel } from "../../data/project-adapter";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
+import { TechnologyChapterFigure } from "./technology-chapter-figure";
 import { TurbineOverviewFigure } from "./turbine-overview-figure";
 import styles from "./technology.module.css";
 
@@ -29,18 +30,6 @@ const roleZh: Record<string, string> = {
   offshore_electrical: "海上电气",
   marine_installation: "海上安装",
 };
-
-function DiagramReference({ visual }: { visual: Chapter["visual"] }) {
-  return <figure className={styles.reference}>
-    <div className={styles.referenceFrame}>
-      <a href={visual.view}><Copy {...visual.label} /></a>
-      {"note" in visual && visual.note && <p><Copy {...visual.note} /></p>}
-    </div>
-    <figcaption className={styles.caption}>
-      <Copy en="Source" zh="来源" /> · {visual.publisher}
-    </figcaption>
-  </figure>;
-}
 
 function Examples({ chapter }: { chapter: Chapter }) {
   const projects = chapter.projects.flatMap(slug => getProjectBySlug(slug) ?? []);
@@ -92,7 +81,7 @@ export function Technology() {
         <h2 id={`${chapter.id}-heading`}><Copy {...chapter.title} /></h2>
         <p><Copy {...chapter.intro} /></p>
       </header>
-      <DiagramReference visual={chapter.visual} />
+      <TechnologyChapterFigure illustration={chapter.illustration} title={chapter.title} />
       <div className={styles.principle}>
         <h3><Copy en="How it works" zh="工作原理" /></h3>
         <p><Copy {...chapter.how} /></p>
@@ -128,8 +117,10 @@ export function Technology() {
         <h3><Copy en="Technical references" zh="技术参考" /></h3>
         <ul className={styles.jumpLinks} role="list">
           <li><Link href={`/industry/uk#uk-topic-${String(chapter.topic).padStart(2, "0")}`}><Copy en="UK guide evidence" zh="英国指南依据" /></Link></li>
+          <li><a href={chapter.visual.view}><Copy {...chapter.visual.label} /></a> · {chapter.visual.publisher}</li>
           {chapter.visual.source !== chapter.visual.view && <li><a href={chapter.visual.source}><Copy en="Publisher’s technical notes" zh="发布方技术说明" /></a></li>}
         </ul>
+        {chapter.visual.note && <p className={styles.caption}><Copy {...chapter.visual.note} /></p>}
       </div>
     </section>)}
   </>;

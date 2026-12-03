@@ -6,6 +6,10 @@ const term = (title: Copy, text: Copy) => ({ title, text });
 export const technologyChapters = [
   {
     id: "wind-turbine",
+    illustration: {
+      file: "wind-turbine-components", width: 1536, height: 1024,
+      alt: b("Cutaway showing the blade, rotor hub, nacelle with drivetrain and generator, control system, and tower.", "风机剖面图，标注叶片、转子轮毂、内含传动系统与发电机的机舱、控制系统和塔架。"),
+    },
     title: b("Wind Turbine", "风机"),
     intro: b("The rotor turns in the wind and drives a generator to produce electricity.", "转子在风中旋转，驱动发电机产生电力。"),
     roles: ["wind_turbine_oem"], projects: ["hywind-scotland", "eolmed"], topic: 5,
@@ -31,6 +35,10 @@ export const technologyChapters = [
   },
   {
     id: "floating-platform",
+    illustration: {
+      file: "floating-platform-types", width: 1448, height: 1086,
+      alt: b("Four floating foundations shown side by side: semi-submersible, spar, tension-leg platform, and barge.", "并排展示四种浮式基础：半潜式平台、立柱式平台、张力腿平台和驳船式平台。"),
+    },
     title: b("Floating Platform", "浮式平台"),
     intro: b("It carries the turbine and provides stability as wind and waves move the system.", "它承载风机，并在风浪引起系统运动时保持稳定。"),
     roles: ["floating_platform_technology_provider"], projects: ["hywind-scotland", "windfloat-atlantic", "eolmed"], topic: 5,
@@ -56,6 +64,10 @@ export const technologyChapters = [
   },
   {
     id: "mooring-anchoring",
+    illustration: {
+      file: "mooring-and-anchoring-components", width: 1448, height: 1086,
+      alt: b("A mooring line runs from a floating platform through connection hardware to an anchor on the seabed.", "系泊线从浮式平台经连接件延伸至海床锚。"),
+    },
     title: b("Mooring & Anchoring", "系泊与锚固"),
     intro: b("They keep the platform near its intended position while allowing for motion.", "它们允许平台运动，同时将其限制在预定位置附近。"),
     roles: ["mooring", "anchoring"], projects: ["hywind-tampen", "windfloat-atlantic"], topic: 5,
@@ -81,6 +93,10 @@ export const technologyChapters = [
   },
   {
     id: "power-cables",
+    illustration: {
+      file: "power-cable-configurations", width: 1448, height: 1086,
+      alt: b("Three floating turbines connected by array cables, with labels for a flexible dynamic section and an export cable.", "三台浮式风机通过阵列海缆相连，图中标注可随平台运动的动态段和送出海缆。"),
+    },
     title: b("Power Cables", "电力海缆"),
     intro: b("Dynamic sections flex with a floater, while array and export circuits gather and carry the power.", "动态段随浮体运动，阵列和送出回路汇集并输送电力。"),
     roles: ["dynamic_cable", "export_cable"], projects: ["hywind-tampen", "windfloat-atlantic"], topic: 7,
@@ -102,11 +118,15 @@ export const technologyChapters = [
     visual: {
       label: b("Dynamic cables in TEPCO’s technology development project", "TEPCO 技术开发项目中的动态海缆"),
       publisher: "TEPCO Renewable Power", source: "https://www.tepco.co.jp/en/rp/ourbusiness/wind/effective_cost_pj/index-e.html", view: "https://www.tepco.co.jp/en/rp/ourbusiness/wind/effective_cost_pj/index-e.html",
-      note: b("This illustration shows one project design.", "该图展示的是一个项目的具体设计。"),
+      note: b("The TEPCO reference shows one project design.", "TEPCO 参考资料展示的是一个项目的具体设计。"),
     },
   },
   {
     id: "electrical-systems",
+    illustration: {
+      file: "offshore-wind-electrical-systems", width: 1448, height: 1086,
+      alt: b("Power flows from a floating turbine to an offshore substation with switchgear and a transformer, then to an onshore substation and the grid.", "电力从浮式风机送至配有开关设备和变压器的海上升压站，再送至陆上变电站并接入电网。"),
+    },
     title: b("Electrical Systems", "电气系统"),
     intro: b("They collect, protect and condition the power for export and grid connection.", "它们汇集电力、提供保护并调整电能，以便送出和并网。"),
     roles: ["grid_connection", "offshore_electrical"], projects: ["eolmed"], topic: 9,
@@ -132,6 +152,10 @@ export const technologyChapters = [
   },
   {
     id: "system-integration",
+    illustration: {
+      file: "floating-wind-system-integration", width: 1448, height: 1086,
+      alt: b("A floating turbine, platform, mooring lines, and dynamic cable shown together, with arrows for wind, waves, and current.", "图中展示浮式风机、平台、系泊线和动态海缆，箭头标示风、海浪和海流。"),
+    },
     title: b("System Integration", "系统集成"),
     intro: b("It makes the turbine, floater, moorings and cables work together through installation and operation.", "它使风机、浮体、系泊和海缆在安装与运行期间协同工作。"),
     roles: ["marine_installation"], projects: ["hywind-tampen", "hywind-scotland"], topic: 20,

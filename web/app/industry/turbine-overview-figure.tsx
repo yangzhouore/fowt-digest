@@ -22,7 +22,7 @@ export function TurbineOverviewFigure() {
 
   return <figure className={`${styles.reference} ${styles.overview}`} aria-labelledby="turbine-overview-heading">
     <h2 id="turbine-overview-heading"><Copy en="Floating turbine and its main components" zh="浮式风机及其主要部件" /></h2>
-    <a className={styles.overviewImage} href={figurePath} aria-label={language === "zh" ? "查看全尺寸示意图" : "Open full-size illustration"}>
+    <a className={styles.diagramLink} href={figurePath} aria-label={language === "zh" ? "查看全尺寸示意图" : "Open full-size illustration"}>
       <TurbineSystemImage sizes="(max-width: 959px) calc(100vw - 64px), (max-width: 1328px) calc(100vw - 300px), 1040px" />
     </a>
     <figcaption className={styles.caption}>

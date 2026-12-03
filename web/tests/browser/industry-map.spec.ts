@@ -87,7 +87,18 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(overviewFigure.locator("figcaption")).toContainText("AI-generated illustration");
   expect((await request.get(imagePath)).headers()["content-type"]).toContain("image/png");
-  await expect(page.locator("main section figure figcaption")).toHaveCount(6);
+  const chapterFigures = page.locator("main section figure");
+  await expect(chapterFigures.locator("figcaption")).toHaveCount(6);
+  const assetPaths = new Set<string>();
+  for (const figure of await chapterFigures.all()) {
+    const diagram = figure.getByRole("img");
+    const asset = await figure.getByRole("link", { name: /Open full-size illustration:/ }).getAttribute("href");
+    expect(asset).toMatch(/^\/editorial\/industry\/.+\.png$/);
+    assetPaths.add(asset!);
+    await diagram.scrollIntoViewIfNeeded();
+    await expect.poll(() => diagram.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(assetPaths.size).toBe(6);
   await expect(page.getByRole("heading", { name: "How it works", exact: true })).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "Key engineering considerations", exact: true })).toHaveCount(6);
   const chapterNav = page.getByRole("navigation", { name: /Technology sections/ });
@@ -116,7 +127,9 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await selectDarkTheme(page);
   await expect(platform.getByRole("heading", { name: "浮式平台", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "查看全尺寸示意图" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "查看全尺寸示意图", exact: true })).toBeVisible();
+  await expect(platform.getByRole("link", { name: "查看全尺寸示意图：浮式平台" })).toBeVisible();
+  await expect(platform.getByRole("img", { name: /并排展示四种浮式基础/ })).toBeVisible();
   await expect(page.getByRole("figure", { name: "浮式风机及其主要部件" }).getByRole("img", { name: /浮式风机示意图/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

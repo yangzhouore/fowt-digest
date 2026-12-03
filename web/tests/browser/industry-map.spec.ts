@@ -26,8 +26,15 @@ test("the overview shortcuts jump to five module cards with working destinations
   await expect(sectorLinks).toHaveCount(6);
   const sectorShortcuts = await sectorLinks.evaluateAll(links => links.map(link => ({
     href: link.getAttribute("href"),
-    color: getComputedStyle(link).backgroundColor,
+    fill: getComputedStyle(link).backgroundColor,
   })));
+  expect(new Set(sectorShortcuts.map(({ fill }) => fill)).size).toBe(1);
+  const firstSector = sectorLinks.first();
+  await firstSector.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(firstSector).toBeFocused();
+  await expect(firstSector).toHaveCSS("outline-style", "solid");
+  await expect(firstSector).toHaveCSS("background-image", /linear-gradient/);
   const image = card.getByRole("img", { name: /floating wind turbine with labelled blades/i });
   const illustrations = cards.getByRole("img");
   await expect(illustrations).toHaveCount(5);
@@ -61,7 +68,7 @@ test("the overview shortcuts jump to five module cards with working destinations
   const chapterLinks = page.getByRole("navigation", { name: /Technology sections/ }).getByRole("link");
   const chapterShortcuts = await chapterLinks.evaluateAll(links => links.map(link => ({
     href: `/industry/learn/technology${link.getAttribute("href")}`,
-    color: getComputedStyle(link).backgroundColor,
+    fill: getComputedStyle(link).backgroundColor,
   })));
   expect(sectorShortcuts).toEqual(chapterShortcuts);
   await page.goto("/industry");
@@ -170,7 +177,7 @@ test("technology chapters have diagram sources, explanations and working shortcu
   const cards = chapterNav.getByRole("link");
   await expect(cards).toHaveCount(6);
   const colors = await cards.evaluateAll(links => links.map(link => getComputedStyle(link).backgroundColor));
-  expect(new Set(colors).size).toBe(6);
+  expect(new Set(colors).size).toBe(1);
   const platformCard = chapterNav.getByRole("link", { name: "Floating Platform", exact: true });
   await platformCard.press("Shift+Tab");
   await page.keyboard.press("Tab");

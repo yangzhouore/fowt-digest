@@ -30,10 +30,23 @@
   text-decoration: none;
 }
 
-.chapterCard:is(:hover, :focus-visible, :active) {
-  --chapter-tint: light-dark(var(--badge-pale), var(--badge-deep));
+.chapterCard {
+  --chapter-fill: color-mix(in srgb, var(--ink) 6%, var(--surface));
+}
+
+.chapterGrid .chapterCard:not([data-category]) {
+  border-radius: 999px;
+  background-color: var(--chapter-fill);
+  color: var(--ink);
+}
+
+.chapterCard[data-category] {
+  --chapter-fill: light-dark(var(--badge-pale), var(--badge-deep));
+}
+
+.chapterGrid .chapterCard:is(:hover, :focus-visible, :active) {
   border-color: transparent;
-  background: linear-gradient(var(--chapter-tint), var(--chapter-tint)) padding-box,
+  background: linear-gradient(var(--chapter-fill), var(--chapter-fill)) padding-box,
     var(--interactive-surface-border) border-box;
 }
 

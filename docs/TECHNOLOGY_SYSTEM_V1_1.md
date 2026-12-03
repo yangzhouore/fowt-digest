@@ -1,10 +1,11 @@
 # Technology & System V1.1 visual sources
 
-The overview links to RWE’s original floating turbine component illustration
-and credits its Virtual Classroom. [RWE’s terms](https://www.rwe.com/en/disclaimer/)
-require prior permission for reproducing images unless a redistribution grant
-applies. No grant was verified for this figure. The original
-[FOWT Digest schematic](/industry/uk#uk-machine) remains in the UK guide.
+The overview uses the AI-generated illustration supplied by the user. The
+original 1448 × 1086 PNG is stored in
+`web/public/editorial/industry/floating-offshore-wind-turbine-system-components.png`.
+The caption identifies it as conceptual and provides a full-size view via the
+image link. The [FOWT Digest schematic](/industry/uk#uk-machine) remains in the
+UK guide.
 
 The six chapter references use text frames with visible publisher credits.
 The links open the original figure at its native size where the direct asset
@@ -12,7 +13,7 @@ was reachable. No third-party image is copied, embedded or cached by the page.
 
 | Chapter | Figure or publication | Verification and reuse status |
 | --- | --- | --- |
-| Wind Turbine | [RWE virtual classroom](https://www.rwe.com/en/our-energy/discover-renewables/floating-offshore-wind/floating-wind-education/) | The labelled component illustration listed on the page returned an image. Reuse permission was not established. |
+| Wind Turbine | Technology overview illustration and [RWE virtual classroom](https://www.rwe.com/en/our-energy/discover-renewables/floating-offshore-wind/floating-wind-education/) | The chapter links to the supplied illustration. RWE remains a technical reading link. |
 | Floating Platform | [Sumitomo Corporation comparison](https://www.sumitomocorp.com/jp/-/media/Images/hq/Enriching/0096/Float_EN.jpg?h=826&iar=0&w=1090) | The supplied JPEG was reachable. [Site terms](https://www.sumitomocorp.com/en/jp/terms) reserve content rights. |
 | Mooring & Anchoring | [DNV mooring components](https://www.dnv.com/siteassets/images/lab-article--out-of-plane-bending-opb---schematic-mooring-system-components-description---w1288xh511pxl.jpg) | The supplied JPEG was reachable. No reuse grant was identified in the [DNV terms](https://www.dnv.com/terms/). |
 | Power Cables | [TEPCO Renewable Power technology development project](https://www.tepco.co.jp/en/rp/ourbusiness/wind/effective_cost_pj/index-e.html) | The supplied PNG returned HTTP 403 to both direct checks. The publisher page describes the project's high-voltage dynamic cable development and contains project figures. Reuse permission was not established. |

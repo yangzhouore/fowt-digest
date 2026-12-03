@@ -25,8 +25,8 @@ export const technologyChapters = [
       term(b("Tower dynamics", "塔架动力响应"), b("How the tower bends and vibrates as wind, machinery and platform motion act on it.", "塔架在风、机械运转及平台运动共同作用下的弯曲与振动。")),
     ],
     visual: {
-      label: b("Floating turbine and its main components", "浮式风机及其主要部件"),
-      publisher: "RWE", source: "https://www.rwe.com/en/our-energy/discover-renewables/floating-offshore-wind/floating-wind-education/", view: "https://www.rwe.com/-/media/RWE/images/11-forschung-und-entwicklung/windkraft/floating-offshore/education/TIC01-what-is-floating-wind-infographic.jpg?db=web&hash=53412F7A82AA665669A949C9DBB831D4&mw=1280&w=1280",
+      label: b("See the floating turbine illustration", "查看浮式风机示意图"),
+      publisher: "FOWT Digest", source: "https://www.rwe.com/en/our-energy/discover-renewables/floating-offshore-wind/floating-wind-education/", view: "#turbine-overview-heading",
     },
   },
   {

@@ -49,11 +49,16 @@ test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chines
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("technology chapters have diagram sources, explanations and canonical examples", async ({ page }) => {
+test("technology chapters have diagram sources, explanations and canonical examples", async ({ page, request }) => {
   await page.goto("/industry/learn/technology");
   const overviewFigure = page.getByRole("figure", { name: "Floating turbine and its main components" });
-  await expect(overviewFigure.getByRole("link", { name: "Open the original RWE figure" })).toHaveAttribute("href", /rwe\.com\/.*TIC01-what-is-floating-wind-infographic\.jpg/);
-  await expect(overviewFigure.getByRole("link", { name: "RWE Floating Wind Virtual Classroom" })).toHaveAttribute("href", /rwe\.com\/.*floating-wind-education\//);
+  const imagePath = "/editorial/industry/floating-offshore-wind-turbine-system-components.png";
+  await expect(overviewFigure.getByRole("link", { name: "Open full-size illustration" })).toHaveAttribute("href", imagePath);
+  const image = overviewFigure.getByRole("img", { name: /floating wind turbine with labelled blades/i });
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(overviewFigure.locator("figcaption")).toContainText("AI-generated illustration");
+  expect((await request.get(imagePath)).headers()["content-type"]).toContain("image/png");
   await expect(page.locator("main section figure figcaption")).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "How it works", exact: true })).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "Key engineering considerations", exact: true })).toHaveCount(6);
@@ -71,7 +76,8 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await selectDarkTheme(page);
   await expect(platform.getByRole("heading", { name: "浮式平台", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "查看 RWE 原始示意图" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "查看全尺寸示意图" })).toBeVisible();
+  await expect(page.getByRole("figure", { name: "浮式风机及其主要部件" }).getByRole("img", { name: /浮式风机示意图/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

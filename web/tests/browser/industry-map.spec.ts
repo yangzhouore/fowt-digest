@@ -8,9 +8,9 @@ test("the overview shortcuts jump to five module cards with working destinations
   const shortcuts = page.getByRole("navigation", { name: /Industry modules/ }).getByRole("link");
   await expect(shortcuts).toHaveCount(5);
   const shortcutColors = await shortcuts.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
-  const titleColors = await links.evaluateAll(pills => pills.slice(1).map(pill => getComputedStyle(pill).backgroundColor));
+  const titleColors = await links.evaluateAll(pills => pills.slice(2).map(pill => getComputedStyle(pill).backgroundColor));
   expect(new Set(shortcutColors).size).toBe(5);
-  expect(titleColors).toEqual(shortcutColors.slice(1));
+  expect(titleColors).toEqual(shortcutColors.slice(2));
   for (const shortcut of await shortcuts.all()) {
     const target = await shortcut.getAttribute("href");
     await shortcut.click();
@@ -68,6 +68,15 @@ test("the overview shortcuts jump to five module cards with working destinations
   await sectorLinks.getByText("Wind Turbine", { exact: true }).click();
   await expect(page).toHaveURL("/industry/learn/technology#wind-turbine");
   await expect(page.getByRole("region", { name: "Wind Turbine", exact: true })).toBeInViewport();
+  await page.goto("/industry");
+  const supplyCard = cards.filter({ has: page.getByRole("heading", { name: "Industry & Supply Chain", exact: true }) });
+  await expect(supplyCard.getByRole("link", { name: "Industry & Supply Chain", exact: true }).getByRole("img")).toHaveCount(1);
+  const supplyLinks = supplyCard.getByRole("navigation", { name: /Supply chain sections/ }).getByRole("link");
+  await expect(supplyLinks).toHaveCount(5);
+  await supplyLinks.getByText("Manufacturing & Fabrication", { exact: true }).click();
+  await expect(page).toHaveURL("/industry/learn/supply-chain#manufacturing-fabrication");
+  await expect(page.getByRole("region", { name: "Manufacturing & Fabrication", exact: true })).toBeInViewport();
+
   for (const { href, name } of destinations) {
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);

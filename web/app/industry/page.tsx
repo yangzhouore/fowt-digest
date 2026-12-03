@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { countryEcosystemsPath, industryModules } from "../../data/industry/learning-modules";
+import { supplySectors } from "../../data/industry/supply-sectors";
+import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
 import { IndustryModuleImage } from "./industry-module-image";
 import { TechnologyShortcuts } from "./technology-shortcuts";
 import styles from "./industry-learning.module.css";
@@ -38,13 +40,14 @@ export default function IndustryPage() {
         {industryModules.map((module) => {
           const href = `/industry/learn/${module.slug}`;
           const image = <IndustryModuleImage module={module.slug} />;
+          const hasChapterShortcuts = module.slug === "technology" || module.slug === "supply-chain";
           return (
             <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
-              {module.slug === "technology" ? (
-                <h2 id="technology-title">
-                  <Link className={styles.cardFigureLink} href={href} aria-labelledby="technology-link-label">
+              {hasChapterShortcuts ? (
+                <h2 id={`${module.slug}-title`}>
+                  <Link className={styles.cardFigureLink} href={href} aria-labelledby={`${module.slug}-link-label`}>
                     {image}
-                    <span className="context-sr-only" id="technology-link-label"><Copy {...module.title} /></span>
+                    <span className="context-sr-only" id={`${module.slug}-link-label`}><Copy {...module.title} /></span>
                   </Link>
                 </h2>
               ) : (
@@ -58,7 +61,13 @@ export default function IndustryPage() {
                 </>
               )}
               <p><Copy {...module.intro} /></p>
-              {module.slug === "technology" ? <TechnologyShortcuts pathname={href} /> : (
+              {module.slug === "technology" && <TechnologyShortcuts pathname={href} />}
+              {module.slug === "supply-chain" && <IndustryChapterShortcuts
+                label="Supply chain sections / 供应链章节"
+                chapters={supplySectors}
+                pathname={href}
+              />}
+              {!hasChapterShortcuts && (
                 <ul className={styles.topics} role="list">
                   {module.topics.map((topic) => <li key={topic.en}><Copy {...topic} /></li>)}
                 </ul>

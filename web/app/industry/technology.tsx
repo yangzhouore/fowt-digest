@@ -2,19 +2,11 @@ import Link from "next/link";
 import { technologyChapters } from "../../data/industry/technology-chapters";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { TechnologyChapterFigure } from "./technology-chapter-figure";
+import { TechnologyShortcuts } from "./technology-shortcuts";
 import { TurbineOverviewFigure } from "./turbine-overview-figure";
 import styles from "./technology.module.css";
 
 type Chapter = (typeof technologyChapters)[number];
-
-const chapterColors: Record<string, string> = {
-  "wind-turbine": "technology",
-  "floating-platform": "policy",
-  "mooring-anchoring": "project",
-  "power-cables": "supply_chain",
-  "electrical-systems": "standards",
-  "system-integration": "software",
-};
 
 function Considerations({ chapter }: { chapter: Chapter }) {
   return <div>
@@ -30,16 +22,7 @@ function Considerations({ chapter }: { chapter: Chapter }) {
 
 export function Technology() {
   return <>
-    <nav className={styles.chapterGrid} aria-label="Technology sections / 技术章节">
-      {technologyChapters.map(chapter => <a
-        className={`briefing-category ${styles.chapterCard}`}
-        data-category={chapterColors[chapter.id]}
-        href={`#${chapter.id}`}
-        key={chapter.id}
-      >
-        <Copy {...chapter.title} />
-      </a>)}
-    </nav>
+    <TechnologyShortcuts />
     <TurbineOverviewFigure />
     {technologyChapters.map(chapter => <section id={chapter.id} className={styles.chapter} aria-labelledby={`${chapter.id}-heading`} key={chapter.id} tabIndex={-1}>
       <header className="context-sr-only">

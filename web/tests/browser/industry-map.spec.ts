@@ -8,9 +8,9 @@ test("the overview shortcuts jump to five module cards with working destinations
   const shortcuts = page.getByRole("navigation", { name: /Industry modules/ }).getByRole("link");
   await expect(shortcuts).toHaveCount(5);
   const shortcutColors = await shortcuts.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
-  const titleColors = await links.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
+  const titleColors = await links.evaluateAll(pills => pills.slice(1).map(pill => getComputedStyle(pill).backgroundColor));
   expect(new Set(shortcutColors).size).toBe(5);
-  expect(titleColors).toEqual(shortcutColors);
+  expect(titleColors).toEqual(shortcutColors.slice(1));
   for (const shortcut of await shortcuts.all()) {
     const target = await shortcut.getAttribute("href");
     await shortcut.click();
@@ -21,6 +21,13 @@ test("the overview shortcuts jump to five module cards with working destinations
   const first = links.first();
   const cards = page.locator("main > ol > li");
   const card = cards.first();
+  await expect(card.getByRole("link", { name: "Technology & System", exact: true }).getByRole("img")).toHaveCount(1);
+  const sectorLinks = card.getByRole("navigation", { name: /Technology sections/ }).getByRole("link");
+  await expect(sectorLinks).toHaveCount(6);
+  const sectorShortcuts = await sectorLinks.evaluateAll(links => links.map(link => ({
+    href: link.getAttribute("href"),
+    color: getComputedStyle(link).backgroundColor,
+  })));
   const image = card.getByRole("img", { name: /floating wind turbine with labelled blades/i });
   const illustrations = cards.getByRole("img");
   await expect(illustrations).toHaveCount(5);
@@ -51,6 +58,16 @@ test("the overview shortcuts jump to five module cards with working destinations
   const imageBox = (await image.boundingBox())!;
   await page.mouse.click(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
   await expect(page).toHaveURL("/industry/learn/technology");
+  const chapterLinks = page.getByRole("navigation", { name: /Technology sections/ }).getByRole("link");
+  const chapterShortcuts = await chapterLinks.evaluateAll(links => links.map(link => ({
+    href: `/industry/learn/technology${link.getAttribute("href")}`,
+    color: getComputedStyle(link).backgroundColor,
+  })));
+  expect(sectorShortcuts).toEqual(chapterShortcuts);
+  await page.goto("/industry");
+  await sectorLinks.getByText("Wind Turbine", { exact: true }).click();
+  await expect(page).toHaveURL("/industry/learn/technology#wind-turbine");
+  await expect(page.getByRole("region", { name: "Wind Turbine", exact: true })).toBeInViewport();
   for (const { href, name } of destinations) {
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);

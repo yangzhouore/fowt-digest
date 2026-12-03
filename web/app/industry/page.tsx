@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { countryEcosystemsPath, industryModules } from "../../data/industry/learning-modules";
 import { IndustryModuleImage } from "./industry-module-image";
+import { TechnologyShortcuts } from "./technology-shortcuts";
 import styles from "./industry-learning.module.css";
 
 export const metadata: Metadata = {
@@ -34,20 +35,37 @@ export default function IndustryPage() {
         ))}
       </nav>
       <ol className={styles.grid} role="list">
-        {industryModules.map((module) => (
-          <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
-            <IndustryModuleImage module={module.slug} />
-            <h2 id={`${module.slug}-title`}>
-              <Link className={`briefing-category ${styles.modulePill}`} data-category={moduleColors[module.slug]} href={`/industry/learn/${module.slug}`}>
-                <Copy {...module.title} />
-              </Link>
-            </h2>
-            <p><Copy {...module.intro} /></p>
-            <ul className={styles.topics} role="list">
-              {module.topics.map((topic) => <li key={topic.en}><Copy {...topic} /></li>)}
-            </ul>
-          </li>
-        ))}
+        {industryModules.map((module) => {
+          const href = `/industry/learn/${module.slug}`;
+          const image = <IndustryModuleImage module={module.slug} />;
+          return (
+            <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
+              {module.slug === "technology" ? (
+                <h2 id="technology-title">
+                  <Link className={styles.cardFigureLink} href={href} aria-labelledby="technology-link-label">
+                    {image}
+                    <span className="context-sr-only" id="technology-link-label"><Copy {...module.title} /></span>
+                  </Link>
+                </h2>
+              ) : (
+                <>
+                  {image}
+                  <h2 id={`${module.slug}-title`}>
+                    <Link className={`briefing-category ${styles.modulePill}`} data-category={moduleColors[module.slug]} href={href}>
+                      <Copy {...module.title} />
+                    </Link>
+                  </h2>
+                </>
+              )}
+              <p><Copy {...module.intro} /></p>
+              {module.slug === "technology" ? <TechnologyShortcuts pathname={href} /> : (
+                <ul className={styles.topics} role="list">
+                  {module.topics.map((topic) => <li key={topic.en}><Copy {...topic} /></li>)}
+                </ul>
+              )}
+            </li>
+          );
+        })}
       </ol>
       <div className={styles.pathNav}>
         <Link id="country-comparison" href={`${countryEcosystemsPath}#country-comparison`}><Copy en="Country comparison" zh="国家比较" /></Link>

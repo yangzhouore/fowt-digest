@@ -84,11 +84,16 @@
     var(--interactive-surface-border) border-box;
 }
 
-.card h2 a::after {
+.card h2 .modulePill::after {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-panel);
   content: "";
+}
+
+.cardFigureLink {
+  display: block;
+  border-radius: var(--radius-control);
 }
 
 .cardFigure {

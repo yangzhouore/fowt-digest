@@ -22,6 +22,7 @@ delivery functions. A role can appear in more than one context and a tier
 does not determine the contracting structure.
 
 The overview places one module card per row and provides shortcuts above the
-cards. Technology & System leads with the supplied conceptual turbine
-illustration. The remaining modules are text-only until their artwork is ready.
-The Technology page carries the illustration credit.
+cards. Each card uses a user-supplied conceptual illustration in a 16:9 frame.
+The artwork is approved for the Industry Map and committed under
+`web/public/editorial/industry/`. The cards link to the guides for technical
+evidence. Timelines and cost shares printed in the artwork are illustrative.

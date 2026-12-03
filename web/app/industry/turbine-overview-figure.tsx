@@ -11,7 +11,7 @@ const alt = {
   zh: "浮式风机示意图，标注叶片、机舱、塔架、浮式平台、系泊线、海床锚以及带浮力模块的动态海缆。箭头标示风、海浪和海流。",
 };
 
-export function TurbineSystemImage({ sizes }: { sizes: string }) {
+function TurbineSystemImage({ sizes }: { sizes: string }) {
   const { language } = useLanguage();
 
   return <Image src={figurePath} width={1448} height={1086} sizes={sizes} alt={alt[language]} />;

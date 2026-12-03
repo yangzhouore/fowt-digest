@@ -92,14 +92,10 @@
 }
 
 .cardFigure {
-  margin: 0;
-}
-
-.cardFigure img {
   display: block;
   width: 100%;
   height: auto;
-  max-block-size: 28rem;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
   border-radius: var(--radius-control);
   background: var(--page);

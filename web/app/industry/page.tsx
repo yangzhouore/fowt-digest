@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { countryEcosystemsPath, industryModules } from "../../data/industry/learning-modules";
-import { TurbineSystemImage } from "./turbine-overview-figure";
+import { IndustryModuleImage } from "./industry-module-image";
 import styles from "./industry-learning.module.css";
 
 export const metadata: Metadata = {
@@ -36,11 +36,7 @@ export default function IndustryPage() {
       <ol className={styles.grid} role="list">
         {industryModules.map((module) => (
           <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
-            {module.slug === "technology" && (
-              <div className={styles.cardFigure}>
-                <TurbineSystemImage sizes="(max-width: 650px) calc(100vw - 96px), 600px" />
-              </div>
-            )}
+            <IndustryModuleImage module={module.slug} />
             <h2 id={`${module.slug}-title`}>
               <Link className={`briefing-category ${styles.modulePill}`} data-category={moduleColors[module.slug]} href={`/industry/learn/${module.slug}`}>
                 <Copy {...module.title} />

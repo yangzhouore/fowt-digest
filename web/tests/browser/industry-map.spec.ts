@@ -22,8 +22,14 @@ test("the overview shortcuts jump to five module cards with working destinations
   const cards = page.locator("main > ol > li");
   const card = cards.first();
   const image = card.getByRole("img", { name: /floating wind turbine with labelled blades/i });
-  await image.scrollIntoViewIfNeeded();
-  await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const illustrations = cards.getByRole("img");
+  await expect(illustrations).toHaveCount(5);
+  for (const illustration of await illustrations.all()) {
+    await illustration.scrollIntoViewIfNeeded();
+    await expect.poll(() => illustration.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(illustration).toHaveCSS("aspect-ratio", "16 / 9");
+    await expect(illustration).toHaveCSS("object-fit", "contain");
+  }
   await expect(cards.locator("figcaption, a[href^='https://']")).toHaveCount(0);
   await expect(cards.getByText(/^0[1-5]$/)).toHaveCount(0);
   const boxes = await cards.evaluateAll(entries => entries.map(entry => {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getIndustryCompanies } from "../../data/industry/industry-map";
 import { supplySectors } from "../../data/industry/supply-sectors";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
+import { IndustryChapterFigure } from "./industry-chapter-figure";
 import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
 import { IndustryModuleImage } from "./industry-module-image";
 import styles from "./industry-chapter.module.css";
@@ -20,11 +21,17 @@ export function SupplyChain() {
       </figcaption>
     </figure>
 
-    {supplySectors.map((sector, index) => <section id={sector.id} className={styles.chapter} aria-labelledby={sector.id + "-heading"} tabIndex={-1} key={sector.id}>
-      <header>
-        <h2 id={sector.id + "-heading"}>{String(index + 1).padStart(2, "0")} · <Copy {...sector.title} /></h2>
+    {supplySectors.map(sector => <section id={sector.id} className={styles.chapter} aria-labelledby={sector.id + "-heading"} tabIndex={-1} key={sector.id}>
+      <header className="context-sr-only">
+        <h2 id={sector.id + "-heading"}><Copy {...sector.title} /></h2>
         <p><Copy {...sector.question} /></p>
       </header>
+      <IndustryChapterFigure title={sector.title} illustration={{
+        file: `supply-chain-${sector.id}`,
+        width: 1672,
+        height: 941,
+        alt: sector.illustrationAlt,
+      }} />
       <div>
         <h3><Copy en="Key activities" zh="主要活动" /></h3>
         <ul className={styles.cardGrid} role="list">

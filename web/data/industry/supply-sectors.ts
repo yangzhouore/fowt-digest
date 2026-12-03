@@ -5,6 +5,7 @@ const company = (id: string, en: string, zh: string) => ({ id, role: b(en, zh) }
 export const supplySectors = [
   {
     id: "components-equipment", category: "technology",
+    illustrationAlt: b("Turbines, floating platforms, mooring hardware, subsea cables, electrical equipment and anchors.", "风机、浮式平台、系泊设备、海缆、电气设备与锚。"),
     title: b("Components & Equipment", "部件与设备"),
     question: b("Who supplies the main equipment?", "谁提供主要设备？"),
     activities: [
@@ -16,6 +17,7 @@ export const supplySectors = [
   },
   {
     id: "manufacturing-fabrication", category: "supply_chain",
+    illustrationAlt: b("Steel structures, concrete fabrication yards, turbine assembly, cable factories and quality testing.", "钢结构、混凝土制造场地、风机组装、电缆工厂与质量检测。"),
     title: b("Manufacturing & Fabrication", "制造与组装"),
     question: b("Who builds and assembles the equipment?", "谁负责制造与组装？"),
     activities: [
@@ -27,6 +29,7 @@ export const supplySectors = [
   },
   {
     id: "engineering-services", category: "policy",
+    illustrationAlt: b("Concept design, engineering analysis, certification, digital simulation and physical testing.", "概念设计、工程分析、认证、数字仿真与物理试验。"),
     title: b("Engineering & Services", "工程与技术服务"),
     question: b("Who designs, verifies and supports the system?", "谁负责设计、验证和技术支持？"),
     activities: [
@@ -38,6 +41,7 @@ export const supplySectors = [
   },
   {
     id: "installation-logistics", category: "standards",
+    illustrationAlt: b("Port handling, marine transport, installation vessels, tow-out and offshore installation.", "港口装卸、海上运输、安装船、拖航与海上安装。"),
     title: b("Installation & Logistics", "安装与物流"),
     question: b("Who handles transport and offshore installation?", "谁负责运输与海上施工？"),
     activities: [
@@ -49,6 +53,7 @@ export const supplySectors = [
   },
   {
     id: "development-operations", category: "project",
+    illustrationAlt: b("Site selection and permits, project development, investment decisions, wind farm operations and maintenance.", "选址与许可、项目开发、投资决策、风电场运营与维护。"),
     title: b("Development & Operations", "开发与运营"),
     question: b("Who develops, invests in and operates the project?", "谁负责开发、投资和运营？"),
     activities: [

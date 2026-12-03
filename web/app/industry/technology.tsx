@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { technologyChapters } from "../../data/industry/technology-chapters";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import { TechnologyChapterFigure } from "./technology-chapter-figure";
+import { IndustryChapterFigure } from "./industry-chapter-figure";
 import { TechnologyShortcuts } from "./technology-shortcuts";
 import { TurbineOverviewFigure } from "./turbine-overview-figure";
 import styles from "./industry-chapter.module.css";
@@ -29,7 +29,7 @@ export function Technology() {
         <h2 id={`${chapter.id}-heading`}><Copy {...chapter.title} /></h2>
         <p><Copy {...chapter.intro} /></p>
       </header>
-      <TechnologyChapterFigure illustration={chapter.illustration} title={chapter.title} />
+      <IndustryChapterFigure illustration={chapter.illustration} title={chapter.title} />
       <div className={styles.principle}>
         <h3><Copy en="How it works" zh="工作原理" /></h3>
         <p><Copy {...chapter.how} /></p>

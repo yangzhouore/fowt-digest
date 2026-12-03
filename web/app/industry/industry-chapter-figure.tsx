@@ -12,7 +12,7 @@ export type ChapterIllustration = {
   alt: { en: string; zh: string };
 };
 
-export function TechnologyChapterFigure({ illustration, title }: {
+export function IndustryChapterFigure({ illustration, title }: {
   illustration: ChapterIllustration;
   title: ChapterIllustration["alt"];
 }) {

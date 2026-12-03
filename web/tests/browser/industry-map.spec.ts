@@ -95,6 +95,12 @@ test("technology chapters have diagram sources, explanations and working shortcu
   expect((await request.get(imagePath)).headers()["content-type"]).toContain("image/png");
   const chapterFigures = page.locator("main section figure");
   await expect(chapterFigures.locator("figcaption")).toHaveCount(6);
+  const chapterHeaders = page.locator("main section > header");
+  await expect(chapterHeaders.getByRole("heading", { level: 2 })).toHaveCount(6);
+  for (const header of await chapterHeaders.all()) {
+    await expect(header).toHaveCSS("position", "absolute");
+    await expect(header).toHaveCSS("clip-path", "inset(50%)");
+  }
   const assetPaths = new Set<string>();
   for (const figure of await chapterFigures.all()) {
     const diagram = figure.getByRole("img");

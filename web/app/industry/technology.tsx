@@ -42,7 +42,7 @@ export function Technology() {
     </nav>
     <TurbineOverviewFigure />
     {technologyChapters.map(chapter => <section id={chapter.id} className={styles.chapter} aria-labelledby={`${chapter.id}-heading`} key={chapter.id} tabIndex={-1}>
-      <header>
+      <header className="context-sr-only">
         <h2 id={`${chapter.id}-heading`}><Copy {...chapter.title} /></h2>
         <p><Copy {...chapter.intro} /></p>
       </header>

@@ -14,7 +14,6 @@ export default function IndustryPage() {
   return (
     <main className={styles.page}>
       <header className={styles.intro}>
-        <p className={styles.caption}><Copy en="Floating offshore wind" zh="浮式海上风电" /></p>
         <h1><Copy en="Industry Map" zh="产业图谱" /></h1>
         <p><Copy en="From technology to commercial operation. Explore how the system works, who delivers it and how projects earn revenue in different countries." zh="从技术原理到商业运营，了解系统如何工作、谁负责交付，以及不同国家的项目如何取得收入。" /></p>
       </header>

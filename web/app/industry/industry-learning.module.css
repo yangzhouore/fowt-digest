@@ -24,10 +24,6 @@
   list-style: none;
 }
 
-.grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-}
-
 .card,
 .panel {
   min-inline-size: 0;
@@ -38,6 +34,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -52,6 +49,31 @@
 .panel h2,
 .panel h3 {
   margin: 0;
+}
+
+.card h2 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-panel);
+  content: "";
+}
+
+.cardFigure {
+  margin: 0;
+}
+
+.cardFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-block-size: 28rem;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  background: var(--page);
+}
+
+.cardFigure figcaption {
+  margin-block-start: var(--space-1);
 }
 
 .card h2,
@@ -75,14 +97,18 @@
   align-content: center;
   justify-items: start;
   gap: var(--space-1);
-  aspect-ratio: 16 / 9;
-  margin: auto 0 0;
+  margin: 0;
   padding: var(--space-3);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-control);
   background: var(--page);
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
+}
+
+.sourceLink {
+  position: relative;
+  z-index: 1;
 }
 
 .topics {

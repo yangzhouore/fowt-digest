@@ -5,10 +5,20 @@ test("the overview links to five working modules and keeps attributed references
   await page.goto("/industry");
   const links = page.locator("main h2 a");
   await expect(links).toHaveCount(5);
-  await expect(page.locator("main figure figcaption")).toHaveCount(5);
+  await expect(page.locator("main figure figcaption")).toHaveCount(6);
   await expect(page.locator("main figure a[href^='https://']")).toHaveCount(5);
   const first = links.first();
-  const card = page.locator("main > ol > li").first();
+  const cards = page.locator("main > ol > li");
+  const card = cards.first();
+  const image = card.getByRole("img", { name: /floating wind turbine with labelled blades/i });
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(card).toContainText("User-supplied AI-generated illustration");
+  const boxes = await cards.evaluateAll(entries => entries.map(entry => {
+    const { left, top, bottom } = entry.getBoundingClientRect();
+    return { left, top, bottom };
+  }));
+  expect(boxes.every((box, index) => box.left === boxes[0].left && (index === 0 || box.top >= boxes[index - 1].bottom))).toBe(true);
   await expect(card).toHaveCSS("background-image", "none");
   await first.press("Shift+Tab");
   await page.keyboard.press("Tab");
@@ -19,6 +29,10 @@ test("the overview links to five working modules and keeps attributed references
     href: link.getAttribute("href")!,
     name: link.textContent!,
   })));
+  await image.scrollIntoViewIfNeeded();
+  const imageBox = (await image.boundingBox())!;
+  await page.mouse.click(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
+  await expect(page).toHaveURL("/industry/learn/technology");
   for (const { href, name } of destinations) {
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);

@@ -21,6 +21,6 @@ records, and country guide topic anchors are retained. The tiers explain
 delivery functions. A role can appear in more than one context and a tier
 does not determine the contracting structure.
 
-The overview reserves the same 16:9 space for each module's attributed
-source link. When reuse permission for an image cannot be established, the
-frame displays the credited reference as text.
+The overview places one module card per row. Technology & System leads with
+the supplied conceptual turbine illustration, credited as AI-generated. The
+other modules present complete text cards with their credited source links.

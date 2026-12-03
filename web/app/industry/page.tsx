@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { countryEcosystemsPath, industryModules } from "../../data/industry/learning-modules";
+import { TurbineSystemImage } from "./turbine-overview-figure";
 import styles from "./industry-learning.module.css";
 
 export const metadata: Metadata = {
@@ -20,6 +21,14 @@ export default function IndustryPage() {
       <ol className={styles.grid} role="list">
         {industryModules.map((module, index) => (
           <li className={styles.card} key={module.slug}>
+            {module.slug === "technology" && (
+              <figure className={styles.cardFigure}>
+                <TurbineSystemImage sizes="(max-width: 650px) calc(100vw - 96px), 600px" />
+                <figcaption className={styles.caption}>
+                  <Copy en="User-supplied AI-generated illustration · not to scale" zh="用户提供的 AI 生成插图 · 未按比例绘制" />
+                </figcaption>
+              </figure>
+            )}
             <p className={styles.caption}>{String(index + 1).padStart(2, "0")}</p>
             <h2><Link href={`/industry/learn/${module.slug}`}><Copy {...module.title} /></Link></h2>
             <p><Copy {...module.intro} /></p>
@@ -27,7 +36,7 @@ export default function IndustryPage() {
               {module.topics.map((topic) => <li key={topic.en}><Copy {...topic} /></li>)}
             </ul>
             <figure className={styles.reference}>
-              <a href={module.reference.url}><Copy {...module.reference.title} /></a>
+              <a className={styles.sourceLink} href={module.reference.url}><Copy {...module.reference.title} /></a>
               <figcaption className={styles.caption}>{module.reference.credit}</figcaption>
             </figure>
           </li>

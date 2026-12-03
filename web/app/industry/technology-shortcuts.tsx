@@ -1,6 +1,5 @@
 import { technologyChapters } from "../../data/industry/technology-chapters";
-import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import styles from "./technology.module.css";
+import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
 
 const chapterColors: Record<string, string> = {
   "wind-turbine": "technology",
@@ -12,14 +11,9 @@ const chapterColors: Record<string, string> = {
 };
 
 export function TechnologyShortcuts({ pathname = "" }: { pathname?: string }) {
-  return <nav className={styles.chapterGrid} aria-label="Technology sections / 技术章节">
-    {technologyChapters.map(chapter => <a
-      className={`briefing-category ${styles.chapterCard}`}
-      data-category={chapterColors[chapter.id]}
-      href={`${pathname}#${chapter.id}`}
-      key={chapter.id}
-    >
-      <Copy {...chapter.title} />
-    </a>)}
-  </nav>;
+  return <IndustryChapterShortcuts
+    label="Technology sections / 技术章节"
+    chapters={technologyChapters.map(({ id, title }) => ({ id, title, category: chapterColors[id] }))}
+    pathname={pathname}
+  />;
 }

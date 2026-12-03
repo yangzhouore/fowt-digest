@@ -4,7 +4,7 @@ import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { TechnologyChapterFigure } from "./technology-chapter-figure";
 import { TechnologyShortcuts } from "./technology-shortcuts";
 import { TurbineOverviewFigure } from "./turbine-overview-figure";
-import styles from "./technology.module.css";
+import styles from "./industry-chapter.module.css";
 
 type Chapter = (typeof technologyChapters)[number];
 

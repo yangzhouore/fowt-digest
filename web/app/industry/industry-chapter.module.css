@@ -138,6 +138,13 @@
   font-weight: 650;
 }
 
+.categorySummary {
+  min-block-size: var(--control-height);
+  align-content: center;
+  cursor: pointer;
+  font-weight: 650;
+}
+
 .referenceList {
   display: grid;
   gap: var(--space-2);

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLanguage } from "../i18n/language-context";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import styles from "./technology.module.css";
+import styles from "./industry-chapter.module.css";
 
 const figurePath = "/editorial/industry/floating-offshore-wind-turbine-system-components.png";
 const alt = {

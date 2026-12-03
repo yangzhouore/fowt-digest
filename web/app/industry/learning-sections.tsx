@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { getIndustryMap, industryCompanyCount, industryRoleLabels } from "../../data/industry/industry-map";
-import { categoryLabelsZh, crossCutting, lifecycleStages, supplyTiers } from "../../data/industry/learning-content";
+import { lifecycleStages } from "../../data/industry/learning-content";
 import { countryEcosystemsPath } from "../../data/industry/learning-modules";
 import { powerFlows, powerGlossary, powerTopics } from "../../data/industry/learning-power";
 import { assertUKGuide } from "../../data/industry/uk-guide-validator";
@@ -10,34 +9,6 @@ import styles from "./industry-learning.module.css";
 
 function UKTopic({ number }: { number: number }) {
   return <Link href={`/industry/uk#uk-topic-${String(number).padStart(2, "0")}`}><Copy en="UK guide evidence" zh="英国指南依据" /></Link>;
-}
-
-const categories = getIndustryMap().flatMap(stage => stage.categories);
-
-export function SupplyChain() {
-  return <>
-    <section className={styles.section}>
-      <h2><Copy en="From materials to project delivery" zh="从原材料到项目交付" /></h2>
-      <ol className={styles.flow} role="list">
-        {supplyTiers.map(tier => <li key={tier.title.en}><strong><Copy {...tier.title} /></strong><div><Copy {...tier.items} /></div></li>)}
-      </ol>
-      <p className={styles.caption}><Copy en="These tiers explain what gets delivered. Contracts can combine tiers or connect them directly." zh="这些层级用于解释交付内容。合同可以合并多个层级，也可直接跨层签订。" /></p>
-    </section>
-    <section className={styles.panel}>
-      <h2><Copy en="Services across the chain" zh="贯穿供应链的服务" /></h2>
-      <ul>{crossCutting.map(service => <li key={service.en}><Copy {...service} /></li>)}</ul>
-      <p><Link href="/industry/uk#uk-chain"><Copy en="Read the complete chain in the UK guide" zh="阅读英国指南的完整产业链" /></Link></p>
-    </section>
-    <section className={styles.section}>
-      <h2><Copy en="Explore the existing industry categories" zh="浏览现有产业类别" /></h2>
-      <p><Copy en={`The directory brings together ${industryCompanyCount} companies and institutions across ${categories.length} categories and ${Object.keys(industryRoleLabels).length} roles. A company can appear in several categories with one profile.`} zh={`企业目录收录 ${industryCompanyCount} 家企业和机构，覆盖 ${categories.length} 个类别及 ${Object.keys(industryRoleLabels).length} 种角色。同一企业可出现在多个类别中，但只有一份档案。`} /></p>
-      <div className={styles.cards}>{categories.map(category => <details className={styles.panel} key={category.id}>
-        <summary><Copy en={category.title} zh={categoryLabelsZh[category.id] ?? category.title} /> ({category.companies.length})</summary>
-        <ul>{category.companies.slice(0, 3).map(company => <li key={company.id}><Link href={`/companies/${company.id}`} translate="no">{company.name}</Link></li>)}</ul>
-        <p><Link href="/companies"><Copy en="Open Companies to filter by category" zh="打开企业目录并按类别筛选" /></Link></p>
-      </details>)}</div>
-    </section>
-  </>;
 }
 
 const ukGuide: unknown = ukGuideData;

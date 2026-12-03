@@ -6,7 +6,7 @@ path and points back to existing evidence or canonical profiles.
 | Module | Material reused | Presentation |
 | --- | --- | --- |
 | Technology & System | UK guide topics 5–9 and 20, canonical project participants and roles | Six introductory component profiles with related records |
-| Industry & Supply Chain | The complete-chain country guide sections, committed Industry categories, roles and company IDs | Five explanatory tiers and four cross-cutting services, with links to Companies |
+| Industry & Supply Chain | The complete-chain country guide sections, committed Industry categories, roles and company IDs | Five supply-chain sectors with key activities and representative company profiles |
 | Project Lifecycle | UK guide topic 3's 17 lifecycle rows and the Projects directory | Seven navigable stages with the original rows retained under each group |
 | Power, Market & Finance | UK guide topics 6, 8–14 and country comparisons | Separate electricity and commercial flows, six explainers and a glossary |
 | Country Ecosystems | Current country overview, comparison evidence and four original guides | Dedicated comparison landing with a seven-theme reading index in each guide |

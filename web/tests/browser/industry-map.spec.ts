@@ -77,11 +77,11 @@ test("the overview shortcuts jump to five module cards with working destinations
   }
 });
 
-test("the supply chain overview links to stacked tiers, services and the company directory", async ({ page }) => {
+test("the supply chain overview links to five sectors with activities and company profiles", async ({ page }) => {
   await page.goto("/industry/learn/supply-chain");
   const nav = page.getByRole("navigation", { name: /Supply chain sections/ });
   const shortcuts = nav.getByRole("link");
-  await expect(shortcuts).toHaveCount(3);
+  await expect(shortcuts).toHaveCount(5);
   await expect(page.getByRole("img", { name: /Floating wind supply chain/ })).toBeVisible();
   for (const shortcut of await shortcuts.all()) {
     const target = await shortcut.getAttribute("href");
@@ -89,17 +89,12 @@ test("the supply chain overview links to stacked tiers, services and the company
     expect(new URL(page.url()).hash).toBe(target);
     await expect(page.locator(`main section${target}`)).toBeFocused();
   }
-  const tiers = page.locator("#delivery-tiers li");
-  await expect(tiers).toHaveCount(5);
-  const rows = await tiers.evaluateAll(cards => cards.map(card => card.getBoundingClientRect().top));
-  expect(new Set(rows).size).toBe(5);
-  await expect(page.locator("#cross-cutting-services ul li")).toHaveCount(4);
+  for (const section of await page.locator("main > section").all()) {
+    await expect(section.getByRole("heading", { name: "Key activities" })).toBeVisible();
+    await expect(section.getByRole("heading", { name: "Key companies" })).toBeVisible();
+    expect(await section.locator('a[href^="/companies/"]').count()).toBeGreaterThan(0);
+  }
   await expect(page.getByRole("link", { name: /Read the complete chain/ })).toHaveAttribute("href", "/industry/uk#uk-chain");
-  const category = page.locator("#industry-categories details").first();
-  await category.locator("summary").click();
-  await expect(category).toHaveAttribute("open", "");
-  await expect(category.locator("a[href^='/companies/']").first()).toBeVisible();
-  await expect(category.getByRole("link", { name: /Open Companies/ })).toHaveAttribute("href", "/companies");
 });
 
 test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chinese", async ({ page }) => {

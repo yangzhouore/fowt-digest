@@ -22,7 +22,9 @@ test("the overview links to five working modules and keeps attributed references
   for (const { href, name } of destinations) {
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
-    await expect(page.locator("main nav [aria-current='page']")).toHaveAttribute("href", href);
+    const moduleNav = page.getByRole("navigation", { name: "Industry Map", exact: true });
+    if (href.endsWith("/technology")) await expect(moduleNav).toHaveCount(0);
+    else await expect(moduleNav.locator("[aria-current='page']")).toHaveAttribute("href", href);
   }
 });
 
@@ -62,9 +64,21 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await expect(page.locator("main section figure figcaption")).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "How it works", exact: true })).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "Key engineering considerations", exact: true })).toHaveCount(6);
-  await page.getByRole("navigation", { name: /Technology sections/ }).getByRole("link", { name: "Floating Platform" }).click();
+  const chapterNav = page.getByRole("navigation", { name: /Technology sections/ });
+  const cards = chapterNav.getByRole("link");
+  await expect(cards).toHaveCount(6);
+  const colors = await cards.evaluateAll(links => links.map(link => getComputedStyle(link).backgroundColor));
+  expect(new Set(colors).size).toBe(6);
+  const platformCard = chapterNav.getByRole("link", { name: "Floating Platform", exact: true });
+  await platformCard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(platformCard).toBeFocused();
+  await expect(platformCard).toHaveCSS("outline-style", "solid");
+  await expect(platformCard).toHaveCSS("background-image", /linear-gradient/);
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#floating-platform$/);
   const platform = page.locator("#floating-platform");
+  await expect(platform).toBeFocused();
   await expect(platform.getByRole("link", { name: /Four floating foundation concepts/ })).toHaveAttribute("href", /sumitomocorp\.com/);
   await expect(platform.getByText("Tension-leg platform (TLP)", { exact: true })).toBeVisible();
   await platform.getByText("Key terms", { exact: true }).click();

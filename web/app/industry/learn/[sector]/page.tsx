@@ -41,10 +41,10 @@ export default async function LearningPage({ params }: Props) {
       <h1><Copy {...entry.title} /></h1>
       <p><Copy {...entry.intro} /></p>
     </header>
-    <nav className={styles.pathNav} aria-label="Industry Map">
+    {entry.slug !== "technology" && <nav className={styles.pathNav} aria-label="Industry Map">
       <Link href="/industry"><Copy en="Industry Map" zh="产业图谱" /></Link>
       {industryModules.map(({ slug, title }) => <Link key={slug} href={`/industry/learn/${slug}`} aria-current={slug === sector ? "page" : undefined}><Copy {...title} /></Link>)}
-    </nav>
+    </nav>}
     <Content />
   </main>;
 }

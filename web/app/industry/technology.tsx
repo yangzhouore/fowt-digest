@@ -9,6 +9,15 @@ import styles from "./technology.module.css";
 
 type Chapter = (typeof technologyChapters)[number];
 
+const chapterColors: Record<string, string> = {
+  "wind-turbine": "technology",
+  "floating-platform": "policy",
+  "mooring-anchoring": "project",
+  "power-cables": "supply_chain",
+  "electrical-systems": "standards",
+  "system-integration": "software",
+};
+
 const roleZh: Record<string, string> = {
   wind_turbine_oem: "风机整机厂",
   floating_platform_technology_provider: "平台／技术",
@@ -67,11 +76,18 @@ function Examples({ chapter }: { chapter: Chapter }) {
 
 export function Technology() {
   return <>
-    <nav className={styles.jumpLinks} aria-label="Technology sections / 技术章节">
-      {technologyChapters.map(chapter => <a href={`#${chapter.id}`} key={chapter.id}><Copy {...chapter.title} /></a>)}
+    <nav className={styles.chapterGrid} aria-label="Technology sections / 技术章节">
+      {technologyChapters.map(chapter => <a
+        className={`briefing-category ${styles.chapterCard}`}
+        data-category={chapterColors[chapter.id]}
+        href={`#${chapter.id}`}
+        key={chapter.id}
+      >
+        <Copy {...chapter.title} />
+      </a>)}
     </nav>
     <TurbineOverviewFigure />
-    {technologyChapters.map(chapter => <section id={chapter.id} className={styles.chapter} aria-labelledby={`${chapter.id}-heading`} key={chapter.id}>
+    {technologyChapters.map(chapter => <section id={chapter.id} className={styles.chapter} aria-labelledby={`${chapter.id}-heading`} key={chapter.id} tabIndex={-1}>
       <header>
         <h2 id={`${chapter.id}-heading`}><Copy {...chapter.title} /></h2>
         <p><Copy {...chapter.intro} /></p>

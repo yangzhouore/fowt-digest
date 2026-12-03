@@ -118,8 +118,8 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await expect(platform).toBeFocused();
   await expect(platform.getByRole("link", { name: /Four floating foundation concepts/ })).toHaveAttribute("href", /sumitomocorp\.com/);
   await expect(platform.getByText("Tension-leg platform (TLP)", { exact: true })).toBeVisible();
-  await platform.getByText("Key terms", { exact: true }).click();
   await expect(platform.getByText("The depth of the hull below the waterline.")).toBeVisible();
+  await expect(platform.locator("ol > li")).toHaveCount(3);
   await expect(platform.getByRole("link", { name: "Equinor" })).toHaveAttribute("href", "/companies/equinor");
   await expect(platform.getByRole("link", { name: "WindFloat Atlantic" })).toHaveAttribute("href", "/projects/windfloat-atlantic");
   await expect(platform.getByRole("link", { name: "UK guide evidence" })).toHaveAttribute("href", "/industry/uk#uk-topic-05");

@@ -30,19 +30,6 @@
   }
 }
 
-.jumpLinks,
-.concepts,
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-ui);
-  line-height: var(--leading-ui);
-}
-
 .chapter {
   display: grid;
   min-inline-size: 0;
@@ -119,51 +106,81 @@
   gap: var(--space-5) var(--space-6);
 }
 
-.components {
+.cardGrid {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.components dt {
+.infoCard,
+.exampleCard {
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.infoCard {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.infoCard dt,
+.infoCard dd {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.infoCard dt,
+.infoCard strong,
+.exampleCard strong {
   font-weight: 650;
 }
 
-.components dd {
-  margin: 0;
-  color: var(--muted);
+.exampleCard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-block-size: 100%;
+  text-decoration: none;
 }
 
-.concepts li,
-.chips li {
-  padding: var(--space-1) var(--space-2);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-control);
+.exampleCard strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.chips + .chips {
-  margin-block-start: var(--space-2);
-}
-
-.chips small {
+.exampleCard small {
   display: block;
   color: var(--muted);
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
 }
 
-.terms {
-  margin-block-start: var(--space-3);
+.exampleCard:is(:hover, :focus-visible, :active) {
+  border-color: transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--interactive-surface-border) border-box;
 }
 
-.terms summary {
-  color: var(--accent);
-  cursor: pointer;
+.referenceList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
   font-size: var(--text-ui);
+  line-height: var(--leading-ui);
 }
 
-.terms dl {
-  margin-block-start: var(--space-2);
+.referenceList li::marker {
+  content: "[" counter(list-item) "]  ";
+  color: var(--muted);
 }
 
 @media (max-width: 760px) {

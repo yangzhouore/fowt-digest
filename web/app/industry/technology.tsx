@@ -49,16 +49,40 @@ function Examples({ chapter }: { chapter: Chapter }) {
   }
   return <div className={styles.examples}>
     <h3><Copy en="Real-world examples" zh="实际案例" /></h3>
-    {companies.size > 0 && <ul className={styles.chips} role="list">
+    <ul className={styles.cardGrid} role="list">
       {[...companies.values()].map(company => <li key={company.href}>
-        <Link href={company.href} translate="no">{company.name}</Link>
-        <small>{[...company.roles].map(([key, { role, status }], index) =>
-          <span key={key}>{index > 0 && " · "}<Copy en={formatRole(role)} zh={roleZh[role] ?? formatRole(role)} /> (<Copy {...status} />)</span>
-        )}</small>
+        <Link className={styles.exampleCard} href={company.href}>
+          <strong translate="no">{company.name}</strong>
+          <small>{[...company.roles].map(([key, { role, status }], index) =>
+            <span key={key}>{index > 0 && " · "}<Copy en={formatRole(role)} zh={roleZh[role] ?? formatRole(role)} /> (<Copy {...status} />)</span>
+          )}</small>
+        </Link>
       </li>)}
-    </ul>}
-    <ul className={styles.chips} role="list">
-      {projects.map(project => <li key={project.id}><Link href={`/projects/${project.slug}`} translate="no">{project.name}</Link></li>)}
+      {projects.map(project => <li key={project.id}>
+        <Link className={styles.exampleCard} href={`/projects/${project.slug}`}>
+          <strong translate="no">{project.name}</strong>
+          <small><Copy en="Floating offshore wind project" zh="浮式海上风电项目" /></small>
+        </Link>
+      </li>)}
+    </ul>
+  </div>;
+}
+
+function Considerations({ chapter }: { chapter: Chapter }) {
+  const definitions = new Map(chapter.terms.map(term => [term.title.en, term]));
+  const cards = chapter.considerations.map(title => ({
+    title,
+    text: definitions.get(title.en)?.text,
+  }));
+  const supplemental = chapter.terms.filter(term => !chapter.considerations.some(title => title.en === term.title.en));
+
+  return <div>
+    <h3><Copy en="Key engineering considerations" zh="关键工程要点" /></h3>
+    <ul className={styles.cardGrid} role="list">
+      {[...cards, ...supplemental].map(({ title, text }) => <li className={styles.infoCard} key={title.en}>
+        <strong><Copy {...title} /></strong>
+        {text && <p><Copy {...text} /></p>}
+      </li>)}
     </ul>
   </div>;
 }
@@ -89,37 +113,23 @@ export function Technology() {
       <div className={styles.chapterDetails}>
         <div>
           <h3><Copy en="Main types and components" zh="主要类型与部件" /></h3>
-          <dl className={styles.components}>
-            {chapter.components.map(item => <div key={item.title.en}>
+          <dl className={styles.cardGrid}>
+            {chapter.components.map(item => <div className={styles.infoCard} key={item.title.en}>
               <dt><Copy {...item.title} /></dt>
               <dd><Copy {...item.text} /></dd>
             </div>)}
           </dl>
         </div>
-        <div>
-          <h3><Copy en="Key engineering considerations" zh="关键工程要点" /></h3>
-          <ul className={styles.concepts} role="list">
-            {chapter.considerations.map(concept => <li key={concept.en}><Copy {...concept} /></li>)}
-          </ul>
-          <details className={styles.terms}>
-            <summary><Copy en="Key terms" zh="术语简释" /></summary>
-            <dl className={styles.components}>
-              {chapter.terms.map(item => <div key={item.title.en}>
-                <dt><Copy {...item.title} /></dt>
-                <dd><Copy {...item.text} /></dd>
-              </div>)}
-            </dl>
-          </details>
-        </div>
+        <Considerations chapter={chapter} />
       </div>
       <Examples chapter={chapter} />
       <div className={styles.references}>
         <h3><Copy en="Technical references" zh="技术参考" /></h3>
-        <ul className={styles.jumpLinks} role="list">
+        <ol className={styles.referenceList}>
           <li><Link href={`/industry/uk#uk-topic-${String(chapter.topic).padStart(2, "0")}`}><Copy en="UK guide evidence" zh="英国指南依据" /></Link></li>
           <li><a href={chapter.visual.view}><Copy {...chapter.visual.label} /></a> · {chapter.visual.publisher}</li>
           {chapter.visual.source !== chapter.visual.view && <li><a href={chapter.visual.source}><Copy en="Publisher’s technical notes" zh="发布方技术说明" /></a></li>}
-        </ul>
+        </ol>
         {chapter.visual.note && <p className={styles.caption}><Copy {...chapter.visual.note} /></p>}
       </div>
     </section>)}

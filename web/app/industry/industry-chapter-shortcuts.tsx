@@ -4,7 +4,6 @@ import styles from "./industry-chapter.module.css";
 type Shortcut = {
   id: string;
   title: { en: string; zh: string };
-  category?: string;
 };
 
 export function IndustryChapterShortcuts({ label, chapters, pathname = "" }: {
@@ -14,8 +13,7 @@ export function IndustryChapterShortcuts({ label, chapters, pathname = "" }: {
 }) {
   return <nav className={styles.chapterGrid} aria-label={label}>
     {chapters.map(chapter => <a
-      className={chapter.category ? `briefing-category ${styles.chapterCard}` : styles.chapterCard}
-      data-category={chapter.category}
+      className={styles.chapterCard}
       href={`${pathname}#${chapter.id}`}
       key={chapter.id}
     >

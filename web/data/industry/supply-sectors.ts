@@ -4,7 +4,7 @@ const company = (id: string, en: string, zh: string) => ({ id, role: b(en, zh) }
 
 export const supplySectors = [
   {
-    id: "components-equipment", category: "technology",
+    id: "components-equipment",
     illustrationAlt: b("Turbines, floating platforms, mooring hardware, subsea cables, electrical equipment and anchors.", "风机、浮式平台、系泊设备、海缆、电气设备与锚。"),
     title: b("Components & Equipment", "部件与设备"),
     question: b("Who supplies the main equipment?", "谁提供主要设备？"),
@@ -16,7 +16,7 @@ export const supplySectors = [
     companies: [company("vestas", "Wind turbines", "风机"), company("principle-power", "WindFloat platform technology", "WindFloat 平台技术"), company("vicinay-marine", "Mooring chains and accessories", "系泊链及配件"), company("prysmian", "Submarine power cables", "海底电力电缆"), company("hitachi-energy", "Grid connection and power conversion equipment", "并网与电力转换设备")],
   },
   {
-    id: "manufacturing-fabrication", category: "supply_chain",
+    id: "manufacturing-fabrication",
     illustrationAlt: b("Steel structures, concrete fabrication yards, turbine assembly, cable factories and quality testing.", "钢结构、混凝土制造场地、风机组装、电缆工厂与质量检测。"),
     title: b("Manufacturing & Fabrication", "制造与组装"),
     question: b("Who builds and assembles the equipment?", "谁负责制造与组装？"),
@@ -28,7 +28,7 @@ export const supplySectors = [
     companies: [company("navantia-windar", "Fabrication for Hywind Scotland and Kincardine", "Hywind Scotland 和 Kincardine 项目制造"), company("aker-solutions", "Substructures for Hywind Tampen", "Hywind Tampen 项目基础结构"), company("ferrovial", "Fabrication for DemoSATH", "DemoSATH 项目制造")],
   },
   {
-    id: "engineering-services", category: "policy",
+    id: "engineering-services",
     illustrationAlt: b("Concept design, engineering analysis, certification, digital simulation and physical testing.", "概念设计、工程分析、认证、数字仿真与物理试验。"),
     title: b("Engineering & Services", "工程与技术服务"),
     question: b("Who designs, verifies and supports the system?", "谁负责设计、验证和技术支持？"),
@@ -40,7 +40,7 @@ export const supplySectors = [
     companies: [company("ramboll", "Offshore wind design and engineering consultancy", "海上风电设计与工程咨询"), company("orcina", "Offshore system simulation software", "海洋工程系统仿真软件"), company("dnv", "Technical advice, verification and certification", "技术咨询、验证与认证")],
   },
   {
-    id: "installation-logistics", category: "standards",
+    id: "installation-logistics",
     illustrationAlt: b("Port handling, marine transport, installation vessels, tow-out and offshore installation.", "港口装卸、海上运输、安装船、拖航与海上安装。"),
     title: b("Installation & Logistics", "安装与物流"),
     question: b("Who handles transport and offshore installation?", "谁负责运输与海上施工？"),
@@ -52,7 +52,7 @@ export const supplySectors = [
     companies: [company("boskalis", "Marine transport and offshore installation", "海上运输与安装"), company("deme", "Foundation and cable installation", "基础安装与海缆敷设"), company("subsea7-seaway7", "Offshore engineering and installation services", "海上工程与安装服务")],
   },
   {
-    id: "development-operations", category: "project",
+    id: "development-operations",
     illustrationAlt: b("Site selection and permits, project development, investment decisions, wind farm operations and maintenance.", "选址与许可、项目开发、投资决策、风电场运营与维护。"),
     title: b("Development & Operations", "开发与运营"),
     question: b("Who develops, invests in and operates the project?", "谁负责开发、投资和运营？"),

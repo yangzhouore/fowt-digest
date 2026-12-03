@@ -21,6 +21,7 @@ records, and country guide topic anchors are retained. The tiers explain
 delivery functions. A role can appear in more than one context and a tier
 does not determine the contracting structure.
 
-The overview places one module card per row. Technology & System leads with
-the supplied conceptual turbine illustration, credited as AI-generated. The
-other modules present complete text cards with their credited source links.
+The overview places one module card per row and provides shortcuts above the
+cards. Technology & System leads with the supplied conceptual turbine
+illustration. The remaining modules are text-only until their artwork is ready.
+The Technology page carries the illustration credit.

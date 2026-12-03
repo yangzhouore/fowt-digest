@@ -1,19 +1,27 @@
 import { expect, test } from "@playwright/test";
 import { selectDarkTheme } from "./theme";
 
-test("the overview links to five working modules and keeps attributed references separate", async ({ page }) => {
+test("the overview shortcuts jump to five module cards with working destinations", async ({ page }) => {
   await page.goto("/industry");
   const links = page.locator("main h2 a");
   await expect(links).toHaveCount(5);
-  await expect(page.locator("main figure figcaption")).toHaveCount(6);
-  await expect(page.locator("main figure a[href^='https://']")).toHaveCount(5);
+  const shortcuts = page.getByRole("navigation", { name: /Industry modules/ }).getByRole("link");
+  await expect(shortcuts).toHaveCount(5);
+  for (const shortcut of await shortcuts.all()) {
+    const target = await shortcut.getAttribute("href");
+    await shortcut.click();
+    expect(new URL(page.url()).hash).toBe(target);
+    await expect(page.locator(`main > ol > li${target}`)).toBeFocused();
+  }
+  await page.goto("/industry");
   const first = links.first();
   const cards = page.locator("main > ol > li");
   const card = cards.first();
   const image = card.getByRole("img", { name: /floating wind turbine with labelled blades/i });
   await image.scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(card).toContainText("User-supplied AI-generated illustration");
+  await expect(cards.locator("figcaption, a[href^='https://']")).toHaveCount(0);
+  await expect(cards.getByText(/^0[1-5]$/)).toHaveCount(0);
   const boxes = await cards.evaluateAll(entries => entries.map(entry => {
     const { left, top, bottom } = entry.getBoundingClientRect();
     return { left, top, bottom };

@@ -18,27 +18,30 @@ export default function IndustryPage() {
         <h1><Copy en="Industry Map" zh="产业图谱" /></h1>
         <p><Copy en="From technology to commercial operation. Explore how the system works, who delivers it and how projects earn revenue in different countries." zh="从技术原理到商业运营，了解系统如何工作、谁负责交付，以及不同国家的项目如何取得收入。" /></p>
       </header>
+      <nav className={styles.moduleShortcuts} aria-label="Industry modules / 产业图谱模块">
+        {industryModules.map(({ slug, title }) => (
+          <a className={`briefing-category ${styles.modulePill}`} data-category="software" href={`#${slug}`} key={slug}>
+            <Copy {...title} />
+          </a>
+        ))}
+      </nav>
       <ol className={styles.grid} role="list">
-        {industryModules.map((module, index) => (
-          <li className={styles.card} key={module.slug}>
+        {industryModules.map((module) => (
+          <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
             {module.slug === "technology" && (
-              <figure className={styles.cardFigure}>
+              <div className={styles.cardFigure}>
                 <TurbineSystemImage sizes="(max-width: 650px) calc(100vw - 96px), 600px" />
-                <figcaption className={styles.caption}>
-                  <Copy en="User-supplied AI-generated illustration · not to scale" zh="用户提供的 AI 生成插图 · 未按比例绘制" />
-                </figcaption>
-              </figure>
+              </div>
             )}
-            <p className={styles.caption}>{String(index + 1).padStart(2, "0")}</p>
-            <h2><Link href={`/industry/learn/${module.slug}`}><Copy {...module.title} /></Link></h2>
+            <h2 id={`${module.slug}-title`}>
+              <Link className={`briefing-category ${styles.modulePill}`} data-category="software" href={`/industry/learn/${module.slug}`}>
+                <Copy {...module.title} />
+              </Link>
+            </h2>
             <p><Copy {...module.intro} /></p>
             <ul className={styles.topics} role="list">
               {module.topics.map((topic) => <li key={topic.en}><Copy {...topic} /></li>)}
             </ul>
-            <figure className={styles.reference}>
-              <a className={styles.sourceLink} href={module.reference.url}><Copy {...module.reference.title} /></a>
-              <figcaption className={styles.caption}>{module.reference.credit}</figcaption>
-            </figure>
           </li>
         ))}
       </ol>

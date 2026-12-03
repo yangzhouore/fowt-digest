@@ -7,6 +7,10 @@ test("the overview shortcuts jump to five module cards with working destinations
   await expect(links).toHaveCount(5);
   const shortcuts = page.getByRole("navigation", { name: /Industry modules/ }).getByRole("link");
   await expect(shortcuts).toHaveCount(5);
+  const shortcutColors = await shortcuts.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
+  const titleColors = await links.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
+  expect(new Set(shortcutColors).size).toBe(5);
+  expect(titleColors).toEqual(shortcutColors);
   for (const shortcut of await shortcuts.all()) {
     const target = await shortcut.getAttribute("href");
     await shortcut.click();

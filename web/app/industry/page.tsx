@@ -11,6 +11,14 @@ export const metadata: Metadata = {
     "Learn how floating offshore wind works, who delivers it, how projects progress and how four countries organise the industry.",
 };
 
+const moduleColors = {
+  technology: "software",
+  "supply-chain": "supply_chain",
+  "project-lifecycle": "project",
+  "power-market-finance": "standards",
+  "country-ecosystems": "policy",
+} satisfies Record<(typeof industryModules)[number]["slug"], string>;
+
 export default function IndustryPage() {
   return (
     <main className={styles.page}>
@@ -20,7 +28,7 @@ export default function IndustryPage() {
       </header>
       <nav className={styles.moduleShortcuts} aria-label="Industry modules / 产业图谱模块">
         {industryModules.map(({ slug, title }) => (
-          <a className={`briefing-category ${styles.modulePill}`} data-category="software" href={`#${slug}`} key={slug}>
+          <a className={`briefing-category ${styles.modulePill}`} data-category={moduleColors[slug]} href={`#${slug}`} key={slug}>
             <Copy {...title} />
           </a>
         ))}
@@ -34,7 +42,7 @@ export default function IndustryPage() {
               </div>
             )}
             <h2 id={`${module.slug}-title`}>
-              <Link className={`briefing-category ${styles.modulePill}`} data-category="software" href={`/industry/learn/${module.slug}`}>
+              <Link className={`briefing-category ${styles.modulePill}`} data-category={moduleColors[module.slug]} href={`/industry/learn/${module.slug}`}>
                 <Copy {...module.title} />
               </Link>
             </h2>

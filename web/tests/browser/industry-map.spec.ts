@@ -72,7 +72,7 @@ test("the overview shortcuts jump to five module cards with working destinations
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     const moduleNav = page.getByRole("navigation", { name: "Industry Map", exact: true });
-    if (href.endsWith("/technology")) await expect(moduleNav).toHaveCount(0);
+    if (href.endsWith("/technology") || href.endsWith("/supply-chain")) await expect(moduleNav).toHaveCount(0);
     else await expect(moduleNav.locator("[aria-current='page']")).toHaveAttribute("href", href);
   }
 });
@@ -94,7 +94,9 @@ test("the supply chain overview links to five sectors with activities and compan
     await expect(section.getByRole("heading", { name: "Key companies" })).toBeVisible();
     expect(await section.locator('a[href^="/companies/"]').count()).toBeGreaterThan(0);
   }
-  await expect(page.getByRole("link", { name: /Read the complete chain/ })).toHaveAttribute("href", "/industry/uk#uk-chain");
+  await expect(page.getByRole("link", { name: /Read the complete chain/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Browse the company directory" })).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("navigation", { name: "Industry Map", exact: true })).toHaveCount(0);
 });
 
 test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chinese", async ({ page }) => {

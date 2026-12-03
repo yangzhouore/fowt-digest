@@ -48,6 +48,5 @@ export default async function LearningPage({ params }: Props) {
     </header>
     {entry.slug !== "technology" && entry.slug !== "supply-chain" && moduleNav}
     <Content />
-    {entry.slug === "supply-chain" && moduleNav}
   </main>;
 }

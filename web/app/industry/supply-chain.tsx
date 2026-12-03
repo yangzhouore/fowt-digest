@@ -52,9 +52,5 @@ export function SupplyChain() {
         </ul>
       </div>
     </section>)}
-    <div>
-      <Link href="/companies"><Copy en="Browse the company directory" zh="浏览企业目录" /></Link>
-      <ol className={styles.referenceList}><li><Link href="/industry/uk#uk-chain"><Copy en="Read the complete chain in the UK guide" zh="阅读英国指南的完整产业链" /></Link></li></ol>
-    </div>
   </>;
 }

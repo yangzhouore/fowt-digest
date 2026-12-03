@@ -77,7 +77,7 @@ test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chines
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("technology chapters have diagram sources, explanations and canonical examples", async ({ page, request }) => {
+test("technology chapters have diagram sources, explanations and working shortcuts", async ({ page, request }) => {
   await page.goto("/industry/learn/technology");
   const overviewFigure = page.getByRole("figure", { name: "Floating turbine and its main components" });
   const imagePath = "/editorial/industry/floating-offshore-wind-turbine-system-components.png";
@@ -126,8 +126,8 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await expect(platform.getByText(/Water displaced by the hull pushes it upward/)).toBeVisible();
   await expect(platform.getByText("The depth of the hull below the waterline.")).toBeVisible();
   await expect(platform.locator("ol > li")).toHaveCount(3);
-  await expect(platform.getByRole("link", { name: "Equinor" })).toHaveAttribute("href", "/companies/equinor");
-  await expect(platform.getByRole("link", { name: "WindFloat Atlantic" })).toHaveAttribute("href", "/projects/windfloat-atlantic");
+  await expect(page.getByRole("heading", { name: "Real-world examples" })).toHaveCount(0);
+  await expect(page.locator('main section a:is([href^="/companies/"], [href^="/projects/"])')).toHaveCount(0);
   await expect(platform.getByRole("link", { name: "UK guide evidence" })).toHaveAttribute("href", "/industry/uk#uk-topic-05");
   await page.setViewportSize({ width: 320, height: 760 });
   await page.getByRole("button", { name: "中文", exact: true }).click();

@@ -1,9 +1,20 @@
-.chapterGrid,
 .chapterDetails,
 .cardGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+}
+
+.chapterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+  .chapterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .chapterGrid .chapterCard {
@@ -106,17 +117,13 @@
   list-style: none;
 }
 
-.infoCard,
-.exampleCard {
+.infoCard {
   min-inline-size: 0;
   padding: var(--space-3);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-panel);
   background: var(--surface);
   overflow-wrap: anywhere;
-}
-
-.infoCard {
   font-size: var(--text-body);
   line-height: var(--leading-body);
 }
@@ -129,35 +136,8 @@
 }
 
 .infoCard dt,
-.infoCard strong,
-.exampleCard strong {
+.infoCard strong {
   font-weight: 650;
-}
-
-.exampleCard {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  min-block-size: 100%;
-  text-decoration: none;
-}
-
-.exampleCard strong {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.exampleCard small {
-  display: block;
-  color: var(--muted);
-  font-size: var(--text-caption);
-  line-height: var(--leading-caption);
-}
-
-.exampleCard:is(:hover, :focus-visible, :active) {
-  border-color: transparent;
-  background: linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--interactive-surface-border) border-box;
 }
 
 .referenceList {

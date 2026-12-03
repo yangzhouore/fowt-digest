@@ -23,10 +23,13 @@ export const technologyChapters = [
       term(b("Direct drive", "直驱系统"), b("The rotor drives a low-speed generator without a gearbox.", "转子直接驱动低速发电机，无需齿轮箱。")),
       term(b("Nacelle and tower", "机舱与塔架"), b("The nacelle houses machinery, and the tower transfers loads down to the floater.", "机舱容纳机械设备，塔架向下把载荷传递至浮体。")),
     ],
-    considerations: [b("Rotor loads", "转子载荷"), b("Drivetrain", "传动系统"), b("Tower dynamics", "塔架动力响应"), b("Control", "控制"), b("Platform motion", "平台运动")],
-    terms: [
-      term(b("Blade pitch", "叶片桨距"), b("The angle of a blade around its long axis, adjusted to control power and loads.", "叶片绕自身长轴的角度，可调节功率和载荷。")),
+    considerations: [
+      term(b("Rotor loads", "转子载荷"), b("Uneven or changing winds vary the forces on the blades and hub as they rotate.", "风速分布不均或随时间变化时，旋转中的叶片和轮毂所受的力也会变化。")),
+      term(b("Drivetrain", "传动系统"), b("The drivetrain transfers torque to the generator and must handle changes in speed and load.", "传动系统将转矩传给发电机，并需要适应转速和载荷的变化。")),
       term(b("Tower dynamics", "塔架动力响应"), b("How the tower bends and vibrates as wind, machinery and platform motion act on it.", "塔架在风、机械运转及平台运动共同作用下的弯曲与振动。")),
+      term(b("Control", "控制"), b("The controller adjusts blade pitch and generator torque to regulate power and manage loads.", "控制器调整叶片桨距和发电机转矩，以调节功率和控制载荷。")),
+      term(b("Platform motion", "平台运动"), b("As the floater tilts and moves, the rotor sees a different airflow, which changes turbine loads.", "浮体倾斜和运动会改变转子感受到的气流，从而改变风机载荷。")),
+      term(b("Blade pitch", "叶片桨距"), b("The angle of a blade around its long axis, adjusted to control power and loads.", "叶片绕自身长轴的角度，可调节功率和载荷。")),
     ],
     visual: {
       label: b("See the floating turbine illustration", "查看浮式风机示意图"),
@@ -52,9 +55,13 @@ export const technologyChapters = [
       term(b("Tension-leg platform (TLP)", "张力腿平台（TLP）"), b("Tensioned tendons attach a buoyant hull to the seabed and restrain vertical motion.", "张紧的张力腿将浮体连接到海床，并限制垂向运动。")),
       term(b("Barge", "驳船式平台"), b("A broad, shallow-draft hull uses its wide waterplane for stability.", "宽而吃水浅的浮体利用较宽的水线面保持稳定。")),
     ],
-    considerations: [b("Buoyancy", "浮力"), b("Stability", "稳定性"), b("Platform motions", "平台运动"), b("Structural loads", "结构载荷"), b("Draft", "吃水"), b("Fabrication", "制造")],
-    terms: [
+    considerations: [
+      term(b("Buoyancy", "浮力"), b("Water displaced by the hull pushes it upward, helping support the platform and turbine.", "浮体排开的海水产生向上的浮力，帮助支撑平台和风机。")),
+      term(b("Stability", "稳定性"), b("Hull shape and ballast help the platform return toward its upright position after a tilt.", "浮体外形和压载有助于平台在倾斜后回正。")),
+      term(b("Platform motions", "平台运动"), b("Wind and waves make the platform rise, shift and rotate, affecting the turbine, moorings and cable.", "风浪使平台升沉、平移和转动，进而影响风机、系泊和海缆。")),
+      term(b("Structural loads", "结构载荷"), b("The hull and its connections carry forces from the turbine, waves and mooring lines.", "浮体及其连接部位承受来自风机、波浪和系泊线的作用力。")),
       term(b("Draft", "吃水"), b("The depth of the hull below the waterline.", "浮体在水线以下的深度。")),
+      term(b("Fabrication", "制造"), b("The hull design affects how its sections can be built, moved and assembled at port.", "浮体设计影响各分段如何制造、搬运和在港口组装。")),
       term(b("Ballast", "压载"), b("Weight placed in the hull to adjust its draft, balance or stability.", "置于浮体内、用于调整吃水、平衡或稳定性的重量。")),
     ],
     visual: {
@@ -81,10 +88,12 @@ export const technologyChapters = [
       term(b("Tension legs", "张力腿"), b("Near-vertical tendons resist uplift from a buoyant tension-leg platform.", "近乎垂直的张力腿抵抗张力腿平台的向上浮力。")),
       term(b("Anchors and connectors", "锚与连接件"), b("Anchors transfer loads to the soil, and connectors join line sections and attachment points.", "锚把载荷传给土体，连接件连接各段系泊线和连接点。")),
     ],
-    considerations: [b("Station keeping", "定位"), b("Line tension", "系泊线张力"), b("Anchor capacity", "锚固承载力"), b("Fatigue", "疲劳"), b("Seabed conditions", "海床条件")],
-    terms: [
+    considerations: [
       term(b("Station keeping", "定位"), b("Keeping a floating unit within its intended operating area.", "使浮式机组保持在预定运行范围内。")),
+      term(b("Line tension", "系泊线张力"), b("The pull on each mooring line changes as the platform moves under wind, waves and current.", "平台在风、浪和海流作用下运动时，各根系泊线的张力随之变化。")),
+      term(b("Anchor capacity", "锚固承载力"), b("An anchor and the soil around it must resist the pull transferred by the mooring line.", "锚及其周围土体须抵抗系泊线传来的拉力。")),
       term(b("Fatigue", "疲劳"), b("Damage that can build up when a part is loaded and unloaded repeatedly.", "部件在反复加载和卸载时可能累积的损伤。")),
+      term(b("Seabed conditions", "海床条件"), b("Soil type and strength affect which anchors can be installed and how well they hold.", "土质和土体强度影响可安装的锚型及其持力能力。")),
     ],
     visual: {
       label: b("Mooring system components and their connections", "系泊系统部件及其连接方式"),
@@ -110,9 +119,11 @@ export const technologyChapters = [
       term(b("Array circuit", "阵列回路"), b("It gathers the output of one or more turbines for onward transmission.", "汇集一台或多台风机的输出，供后续输送。")),
       term(b("Export circuit", "送出回路"), b("It transfers collected power toward the onshore grid connection.", "将汇集的电力输往陆上并网点。")),
     ],
-    considerations: [b("Dynamic motion", "动态运动"), b("Bend radius", "弯曲半径"), b("Fatigue", "疲劳"), b("Cable configuration", "海缆构型"), b("Touchdown", "触地点")],
-    terms: [
+    considerations: [
+      term(b("Dynamic motion", "动态运动"), b("Platform motion changes the shape and tension of the suspended cable section.", "平台运动会改变海缆悬垂段的形状和张力。")),
       term(b("Bend radius", "弯曲半径"), b("A measure of the tightness of a bend. A smaller radius means sharper bending.", "衡量弯曲程度的指标。半径越小，弯曲越急。")),
+      term(b("Fatigue", "疲劳"), b("Repeated bending and tension changes can damage cable layers over time.", "反复弯曲和张力变化可能使海缆各结构层逐渐受损。")),
+      term(b("Cable configuration", "海缆构型"), b("The suspended cable shape and any buoyancy modules help manage tension and bending as the platform moves.", "悬垂海缆的线形及所用浮力模块有助于控制平台运动引起的张力和弯曲。")),
       term(b("Touchdown", "触地点"), b("The area where a suspended cable meets the seabed and may move as the platform moves.", "悬垂海缆接触海床的位置，可能随平台运动而移动。")),
     ],
     visual: {
@@ -140,10 +151,13 @@ export const technologyChapters = [
       term(b("Switchgear and protection", "开关设备与保护"), b("They detect or isolate electrical faults so healthy circuits can remain in service where possible.", "它们检测或隔离电气故障，使正常回路尽可能继续运行。")),
       term(b("AC or DC export", "交流或直流送出"), b("High-voltage AC transmits alternating current, while high-voltage DC requires conversion at its terminals.", "高压交流输送交流电，高压直流则需要在两端进行换流。")),
     ],
-    considerations: [b("Power collection", "电力汇集"), b("Voltage transformation", "电压变换"), b("Protection", "保护"), b("HVAC / HVDC", "高压交流／高压直流"), b("Grid connection", "并网")],
-    terms: [
-      term(b("Switchgear", "开关设备"), b("Equipment that switches and isolates power circuits.", "用于接通、断开和隔离电力回路的设备。")),
+    considerations: [
+      term(b("Power collection", "电力汇集"), b("Array circuits gather power from turbines before forwarding it to the export system.", "阵列回路汇集各台风机的电力，再送往送出系统。")),
+      term(b("Voltage transformation", "电压变换"), b("Transformers change the voltage to match the collection or transmission network.", "变压器将电压调整到与集电或输电网络相匹配的水平。")),
+      term(b("Protection", "保护"), b("Protection detects faults and triggers equipment to disconnect the affected circuit.", "保护装置检测故障并触发设备切断受影响的回路。")),
+      term(b("HVAC / HVDC", "高压交流／高压直流"), b("A project can export power as high-voltage AC or use converter stations to transmit it as DC.", "项目可采用高压交流送电，也可通过换流站采用高压直流输电。")),
       term(b("Grid connection", "并网"), b("The physical connection and operating requirements for delivering power to the grid.", "将电力送入电网所需的物理连接和运行要求。")),
+      term(b("Switchgear", "开关设备"), b("Equipment that switches and isolates power circuits.", "用于接通、断开和隔离电力回路的设备。")),
     ],
     visual: {
       label: b("Floating offshore wind power system illustration", "浮式海上风电电力系统示意图"),
@@ -169,9 +183,12 @@ export const technologyChapters = [
       term(b("Package interfaces", "设备包接口"), b("Teams agree how loads, motion limits and electrical connections pass between packages.", "各团队明确设备包之间的载荷传递、运动限值和电气连接。")),
       term(b("Installation and handover", "安装与移交"), b("Port assembly, towing and offshore connections are planned and checked together.", "对港口组装、拖航及海上连接进行统筹规划和检查。")),
     ],
-    considerations: [b("Coupled dynamics", "耦合动力学"), b("Control interactions", "控制相互作用"), b("Package interfaces", "设备包接口"), b("Marine installation", "海上安装"), b("System reliability", "系统可靠性")],
-    terms: [
+    considerations: [
       term(b("Coupled dynamics", "耦合动力学"), b("Motion or loads in one part change the response of another.", "一个部件的运动或载荷改变另一个部件的响应。")),
+      term(b("Control interactions", "控制相互作用"), b("Blade pitch changes rotor thrust, which can alter platform motion and feed back into turbine control.", "叶片桨距改变转子推力，可能进一步改变平台运动并反过来影响风机控制。")),
+      term(b("Package interfaces", "设备包接口"), b("Each connection must accommodate the loads and movements passed between separately designed packages.", "各接口须适应独立设计的设备包之间传递的载荷和相对运动。")),
+      term(b("Marine installation", "海上安装"), b("Tow-out, mooring hookup and cable connection must be planned in sequence around weather and vessel limits.", "拖航、系泊连接和接缆须按顺序安排，并考虑天气和船舶作业限制。")),
+      term(b("System reliability", "系统可靠性"), b("Engineers check how a fault in one part affects the rest of the system and how it can be isolated or repaired.", "工程师检查单个部件故障对其他部分的影响，以及如何隔离故障或实施维修。")),
       term(b("Aero-hydro-servo-elastic", "气动-水动-伺服-弹性"), b("A modelling approach that connects wind loads, wave and water loads, controls and structural flexibility.", "将风载、水动力、控制和结构柔性连接起来的建模方法。")),
     ],
     visual: {

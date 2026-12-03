@@ -1,6 +1,8 @@
-.chapterGrid {
+.chapterGrid,
+.chapterDetails,
+.cardGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -22,12 +24,6 @@
   border-color: transparent;
   background: linear-gradient(var(--chapter-tint), var(--chapter-tint)) padding-box,
     var(--interactive-surface-border) border-box;
-}
-
-@media (max-width: 480px) {
-  .chapterGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .chapter {
@@ -101,15 +97,10 @@
 }
 
 .chapterDetails {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: var(--space-5) var(--space-6);
+  gap: var(--space-5);
 }
 
 .cardGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -181,10 +172,4 @@
 .referenceList li::marker {
   content: "[" counter(list-item) "]  ";
   color: var(--muted);
-}
-
-@media (max-width: 760px) {
-  .chapterDetails {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

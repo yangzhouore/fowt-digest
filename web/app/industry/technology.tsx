@@ -69,19 +69,12 @@ function Examples({ chapter }: { chapter: Chapter }) {
 }
 
 function Considerations({ chapter }: { chapter: Chapter }) {
-  const definitions = new Map(chapter.terms.map(term => [term.title.en, term]));
-  const cards = chapter.considerations.map(title => ({
-    title,
-    text: definitions.get(title.en)?.text,
-  }));
-  const supplemental = chapter.terms.filter(term => !chapter.considerations.some(title => title.en === term.title.en));
-
   return <div>
     <h3><Copy en="Key engineering considerations" zh="关键工程要点" /></h3>
     <ul className={styles.cardGrid} role="list">
-      {[...cards, ...supplemental].map(({ title, text }) => <li className={styles.infoCard} key={title.en}>
+      {chapter.considerations.map(({ title, text }) => <li className={styles.infoCard} key={title.en}>
         <strong><Copy {...title} /></strong>
-        {text && <p><Copy {...text} /></p>}
+        <p><Copy {...text} /></p>
       </li>)}
     </ul>
   </div>;

@@ -100,7 +100,12 @@ test("technology chapters have diagram sources, explanations and canonical examp
   }
   expect(assetPaths.size).toBe(6);
   await expect(page.getByRole("heading", { name: "How it works", exact: true })).toHaveCount(6);
-  await expect(page.getByRole("heading", { name: "Key engineering considerations", exact: true })).toHaveCount(6);
+  const considerations = page.getByRole("heading", { name: "Key engineering considerations", exact: true });
+  await expect(considerations).toHaveCount(6);
+  for (const heading of await considerations.all()) {
+    const cards = heading.locator("..").getByRole("listitem");
+    await expect(cards.locator("p")).toHaveCount(await cards.count());
+  }
   const chapterNav = page.getByRole("navigation", { name: /Technology sections/ });
   const cards = chapterNav.getByRole("link");
   await expect(cards).toHaveCount(6);
@@ -118,6 +123,7 @@ test("technology chapters have diagram sources, explanations and canonical examp
   await expect(platform).toBeFocused();
   await expect(platform.getByRole("link", { name: /Four floating foundation concepts/ })).toHaveAttribute("href", /sumitomocorp\.com/);
   await expect(platform.getByText("Tension-leg platform (TLP)", { exact: true })).toBeVisible();
+  await expect(platform.getByText(/Water displaced by the hull pushes it upward/)).toBeVisible();
   await expect(platform.getByText("The depth of the hull below the waterline.")).toBeVisible();
   await expect(platform.locator("ol > li")).toHaveCount(3);
   await expect(platform.getByRole("link", { name: "Equinor" })).toHaveAttribute("href", "/companies/equinor");

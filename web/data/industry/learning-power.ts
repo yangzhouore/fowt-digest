@@ -5,6 +5,7 @@ const link = (href: string, en: string, zh: string) => ({ href, label: b(en, zh)
 export const powerSectors = [
   {
     id: "power-transmission-grid",
+    illustrationAlt: b("Array cables gather power from floating turbines. An offshore substation feeds an export cable connected to the onshore grid.", "阵列电缆汇集浮式风机电力，经海上变电站和送出海缆接入陆上电网。"),
     title: b("Power Transmission & Grid", "电力输送与电网"),
     overview: b(
       "Turbines generate offshore, while most customers draw electricity from the onshore grid. The connection must carry the wind farm's output and meet the grid operator's requirements.",
@@ -36,6 +37,7 @@ export const powerSectors = [
   },
   {
     id: "electricity-market-ppa",
+    illustrationAlt: b("Two paths compare electricity flowing through the grid with a generator selling power to an offtaker under a PPA or through a wholesale market.", "两条路径对比电力经电网输送，以及发电商通过购电协议或批发市场向承购方售电。"),
     title: b("Electricity Market & PPA", "电力市场与购电协议"),
     overview: b(
       "Electricity enters a shared network while buyers and generators agree commercial terms separately. A wind farm may sell through the wholesale market, through an agreement with a buyer, or through both.",
@@ -66,6 +68,7 @@ export const powerSectors = [
   },
   {
     id: "revenue-support-policy",
+    illustrationAlt: b("A two-way CfD graph shows top-up payments when the reference price is below the strike price and payback when it is above.", "双向差价合约示意图显示，参考价格低于执行价格时补足差额，高于执行价格时返还差额。"),
     title: b("Revenue Support & Policy", "收入支持与政策"),
     overview: b(
       "Some markets offer eligible projects support to reduce exposure to changing electricity prices. A power purchase agreement sets sale terms with a buyer. A support contract can settle a separate payment under scheme rules.",
@@ -96,6 +99,7 @@ export const powerSectors = [
   },
   {
     id: "project-economics",
+    illustrationAlt: b("Diagram showing how capital spending, operating costs, generation and financing inform LCOE, alongside an illustrative cost and revenue comparison.", "示意图展示资本支出、运营成本、发电量与融资如何影响平准化度电成本，并示意比较成本与收入。"),
     title: b("Project Economics", "项目经济性"),
     overview: b(
       "A floating wind farm spends money before construction and during operations. The amount of electricity it generates and the price it earns determine how much revenue is available to cover costs.",
@@ -124,6 +128,7 @@ export const powerSectors = [
   },
   {
     id: "investment-financing",
+    illustrationAlt: b("An example project company receives equity from sponsors and debt from lenders. The diagram shows the investment decision, construction funding, equity returns and debt repayment.", "示例项目公司接受发起方的股权资金和贷款机构的债务资金。示意图展示投资决策、建设资金、股权回报和债务偿还。"),
     title: b("Investment & Financing", "投资与融资"),
     overview: b(
       "Building a wind farm requires funding before it earns revenue. Sponsors arrange capital and decide whether the expected project and its risks justify committing funds.",

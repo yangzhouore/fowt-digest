@@ -28,10 +28,16 @@ export function Power() {
     </p>
     {powerSectors.map(sector => (
       <section id={sector.id} className={styles.chapter} aria-labelledby={`${sector.id}-heading`} tabIndex={-1} key={sector.id}>
-        <header className={styles.principle}>
-          <h2 id={`${sector.id}-heading`}><Copy {...sector.title} /></h2>
-          <p><Copy {...sector.overview} /></p>
+        <header>
+          <h2 className="context-sr-only" id={`${sector.id}-heading`}><Copy {...sector.title} /></h2>
+          <IndustryChapterFigure title={sector.title} illustration={{
+            file: sector.id,
+            width: 1672,
+            height: 941,
+            alt: sector.illustrationAlt,
+          }} />
         </header>
+        <p className={styles.principle}><Copy {...sector.overview} /></p>
         <div className={styles.principle}>
           <h3><Copy en="How it works" zh="运作方式" /></h3>
           <p><Copy {...sector.mechanism} /></p>

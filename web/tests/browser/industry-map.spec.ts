@@ -306,6 +306,11 @@ test("power, market and finance explains five sectors with accessible shortcuts 
     await expect(sector).toBeFocused();
     await expect(sector.getByRole("heading", { name: "How it works" })).toBeVisible();
     await expect(sector.locator("dt")).toHaveCount(5);
+    const figure = sector.locator("header figure");
+    await expect(figure.getByRole("link")).toHaveAttribute("href", `/editorial/industry/${target?.slice(1)}.png`);
+    const sectorImage = figure.getByRole("img");
+    await sectorImage.scrollIntoViewIfNeeded();
+    await expect.poll(() => sectorImage.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(sector.locator('a[href^="/projects/"]').first()).toBeVisible();
     await expect(sector.locator('a[href^="/industry/uk#uk-topic-"]').first()).toBeVisible();
   }

@@ -46,7 +46,7 @@ test("lifecycle and organisations preserve decision fields and existing project 
   const lifecycle = page.locator("#uk-topic-03"); await lifecycle.locator(":scope > summary").click();
   await expect(lifecycle.locator(".uk-en tbody tr")).toHaveCount(17);
   await expect(lifecycle.getByText(/investor|Sponsor\/project-company investment governance/).first()).toBeVisible();
-  const jurisdiction = page.locator("#uk-topic-04"); await jurisdiction.locator(":scope > summary").click();
+  const jurisdiction = page.locator("#uk-topic-04"); await expect(jurisdiction).toHaveAttribute("open", "");
   await expect(jurisdiction.getByText(/capacity alone/)).toBeVisible();
   const organisations = page.locator("#uk-topic-19"); await organisations.locator(":scope > summary").click();
   await expect(organisations.locator(".uk-en .uk-organisation-card")).toHaveCount(23);

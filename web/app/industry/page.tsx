@@ -42,26 +42,14 @@ export default function IndustryPage() {
         {industryModules.map((module) => {
           const href = `/industry/learn/${module.slug}`;
           const image = <IndustryModuleImage module={module.slug} />;
-          const hasChapterShortcuts = module.slug === "technology" || module.slug === "supply-chain" || module.slug === "project-lifecycle" || module.slug === "power-market-finance";
           return (
             <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
-              {hasChapterShortcuts ? (
-                <h2 id={`${module.slug}-title`}>
-                  <Link className={styles.cardFigureLink} href={href} aria-labelledby={`${module.slug}-link-label`}>
-                    {image}
-                    <span className="context-sr-only" id={`${module.slug}-link-label`}><Copy {...module.title} /></span>
-                  </Link>
-                </h2>
-              ) : (
-                <>
+              <h2 id={`${module.slug}-title`}>
+                <Link className={styles.cardFigureLink} href={href} aria-labelledby={`${module.slug}-link-label`}>
                   {image}
-                  <h2 id={`${module.slug}-title`}>
-                    <Link className={`briefing-category ${styles.modulePill}`} data-category={moduleColors[module.slug]} href={href}>
-                      <Copy {...module.title} />
-                    </Link>
-                  </h2>
-                </>
-              )}
+                  <span className="context-sr-only" id={`${module.slug}-link-label`}><Copy {...module.title} /></span>
+                </Link>
+              </h2>
               <p><Copy {...module.intro} /></p>
               {module.slug === "technology" && <TechnologyShortcuts pathname={href} />}
               {module.slug === "supply-chain" && <IndustryChapterShortcuts
@@ -79,11 +67,10 @@ export default function IndustryPage() {
                 chapters={powerSectors}
                 pathname={href}
               />}
-              {!hasChapterShortcuts && (
-                <ul className={styles.topics} role="list">
-                  {module.topics.map((topic) => <li key={topic.en}><Copy {...topic} /></li>)}
-                </ul>
-              )}
+              {module.slug === "country-ecosystems" && <nav className={styles.pathNav} aria-label="Country Ecosystems paths / 国家产业生态入口">
+                <Link href={`${href}#country-comparison`}><Copy en="Compare countries" zh="比较各国" /></Link>
+                <Link href={`${href}#country-guides`}><Copy en="Explore country guides" zh="浏览国家指南" /></Link>
+              </nav>}
             </li>
           );
         })}

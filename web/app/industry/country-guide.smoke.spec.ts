@@ -77,9 +77,22 @@ for (const country of ["germany", "norway", "china"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await lifecycle.scrollIntoViewIfNeeded(); await page.screenshot({ path: `test-results/${country}-mobile-zh-dark.png` });
     await page.getByRole("link", { name: "国家比较", exact: true }).click();
-    await expect(page).toHaveURL("/industry/learn/country-ecosystems");
+    await expect(page).toHaveURL("/industry/learn/country-ecosystems#country-comparison");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("国家产业生态");
     await page.screenshot({ path: "test-results/international-overview-mobile-zh-dark.png" });
+    const comparisons = page.locator("#country-comparison .country-comparison-group");
+    await expect(comparisons).toHaveCount(2);
+    for (const comparison of await comparisons.all()) {
+      const rows = comparison.locator(".country-row");
+      await expect(rows).toHaveCount(4);
+      await expect(rows.locator(".country-locator")).toHaveCount(4);
+      await expect(rows.locator('a[href*="-topic-"]')).toHaveCount(12);
+      const positions = await rows.evaluateAll(items => items.map(item => {
+        const { left, right, top, bottom } = item.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }));
+      expect(positions.every((row, i) => row.left === positions[0].left && row.right <= 390 && (i === 0 || row.top >= positions[i - 1].bottom))).toBe(true);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }

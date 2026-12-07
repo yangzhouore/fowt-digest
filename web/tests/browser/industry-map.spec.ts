@@ -8,9 +8,7 @@ test("the overview shortcuts jump to five module cards with working destinations
   const shortcuts = page.getByRole("navigation", { name: /Industry modules/ }).getByRole("link");
   await expect(shortcuts).toHaveCount(5);
   const shortcutColors = await shortcuts.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
-  const titleColors = await links.evaluateAll(pills => pills.slice(4).map(pill => getComputedStyle(pill).backgroundColor));
   expect(new Set(shortcutColors).size).toBe(5);
-  expect(titleColors).toEqual(shortcutColors.slice(4));
   for (const shortcut of await shortcuts.all()) {
     const target = await shortcut.getAttribute("href");
     await shortcut.click();
@@ -280,13 +278,20 @@ test("technology chapters have diagram sources, explanations and working shortcu
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("each country has seven guide themes", async ({ page }) => {
+test("each country has six guide sections and 22 addressable research questions", async ({ page }) => {
   for (const country of ["uk", "germany", "norway", "china"]) {
     await page.goto(`/industry/${country}`);
-    const themes = page.getByRole("navigation", { name: /Country guide themes/ }).getByRole("link");
-    await expect(themes).toHaveCount(7);
+    const themes = page.getByRole("navigation", { name: /Country guide sections/ }).getByRole("link");
+    await expect(themes).toHaveCount(6);
     const anchors = await themes.evaluateAll(elements => elements.map(link => link.getAttribute("href")!));
     for (const anchor of anchors) await expect(page.locator(anchor)).toHaveCount(1);
+    await expect(page.locator(".country-question-index a")).toHaveCount(22);
+    await expect(page.locator(`[id^="${country}-topic-"]`)).toHaveCount(22);
+    await expect(page.locator(`#${country}-topic-18 table`).first()).toBeVisible();
+    await page.goto(`/industry/${country}#${country}-topic-13`);
+    const target = page.locator(`#${country}-topic-13`);
+    await expect(target).toHaveAttribute("open", "");
+    await expect(target.locator(":scope > summary")).toBeFocused();
   }
 });
 

@@ -12,7 +12,25 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
 test("overview connects four guides, comparison evidence and company project cards", async ({ page }) => {
   await page.goto("/industry/learn/country-ecosystems");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
+  const overviewCards = page.locator(".country-overview-card");
+  await expect(overviewCards).toHaveCount(4);
+  for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
+    const card = overviewCards.nth(index);
+    await expect(card).toHaveAttribute("href", `/industry/${country}`);
+    const artwork = card.locator("figure img");
+    await artwork.scrollIntoViewIfNeeded();
+    await expect.poll(() => artwork.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const imageBox = await artwork.boundingBox();
+    const summaryBox = await card.locator(":scope > p").first().boundingBox();
+    expect(summaryBox!.y).toBeGreaterThan(imageBox!.y + imageBox!.height);
+  }
+  await overviewCards.first().press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(overviewCards.first()).toBeFocused();
+  await expect(overviewCards.first()).toHaveCSS("background-image", /linear-gradient/);
+  await expect(overviewCards.first()).toHaveCSS("outline-style", "solid");
   await expect(page.locator(".country-card")).toHaveCount(4);
+  await expect(page.locator(".country-card .country-locator")).toHaveCount(4);
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
   await page.getByRole("link", { name: /Read the Germany guide/ }).click();
   await expect(page).toHaveURL("/industry/germany");
@@ -85,7 +103,7 @@ for (const country of ["germany", "norway", "china"]) {
     for (const comparison of await comparisons.all()) {
       const rows = comparison.locator(".country-row");
       await expect(rows).toHaveCount(4);
-      await expect(rows.locator(".country-locator path")).toHaveCount(4);
+      await expect(rows.locator(".country-locator")).toHaveCount(0);
       await expect(rows.locator('.country-name img[src^="/flags/"]')).toHaveCount(4);
       for (const row of await rows.all()) {
         const tops = await row.locator("dl > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));

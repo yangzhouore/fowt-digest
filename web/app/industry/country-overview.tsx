@@ -6,6 +6,7 @@ import { bilingual as b } from "../../data/industry/learning-modules";
 import ukData from "../../data/industry/uk-system-guide.json";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { localizeServerContent } from "../i18n/server-content";
+import { CountryEcosystemImage } from "./industry-module-image";
 import { IndustryChapterFigure } from "./industry-chapter-figure";
 import { CountrySources } from "./country-system-guide";
 import { questionId } from "./country-reading-index";
@@ -81,7 +82,6 @@ function CountryComparison({ id, title, headings, cells }: {
           <h4 className="country-name"><Link href={`/industry/${country.slug}`}><Copy {...country.name} /></Link><CountryFlag country={country.slug} /></h4>
           <small className="country-review"><Copy en="Reviewed" zh="复核" /> <time dateTime={country.reviewedOn}>{country.reviewedOn}</time></small>
         </header>
-        <CountryMap country={country.slug} />
         <dl>
           {cells(country).map(([number, copy], index) => <div key={number}>
             <dt><Copy {...headings[index]} /></dt>
@@ -111,10 +111,21 @@ export function CountryOverview() {
     </nav>
     <section className="uk-chapter" aria-labelledby="country-overview-heading">
       <header className="uk-section-intro"><h2 id="country-overview-heading"><Copy en="Four countries at a glance" zh="四国概览" /></h2></header>
-      <dl className="country-overview-list">{countries.map(country => <div key={country.slug}>
-        <dt><Link href={`/industry/${country.slug}`}><Copy {...country.name} /></Link></dt>
-        <dd><p><Copy {...country.summary} /></p><p className="uk-note"><Copy {...country.distinction} /></p></dd>
-      </div>)}</dl>
+      <ul className="country-overview-list" role="list">
+        {countries.map(country => (
+          <li key={country.slug}>
+            <Link className="country-overview-card" href={`/industry/${country.slug}`} aria-labelledby={`country-overview-${country.slug}`}>
+              <figure>
+                <CountryEcosystemImage country={country.slug} />
+                <figcaption className="uk-note"><Copy en="User-supplied conceptual illustration. See the guide for dated evidence." zh="用户提供的概念示意图。有日期的依据详见国家指南。" /></figcaption>
+              </figure>
+              <h3 className="country-name" id={`country-overview-${country.slug}`}><Copy {...country.name} /><CountryFlag country={country.slug} /></h3>
+              <p><Copy {...country.summary} /></p>
+              <p className="uk-note"><Copy {...country.distinction} /></p>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
     <section className="uk-chapter country-comparison" id="country-comparison" aria-labelledby="comparison-heading">
       <header className="uk-section-intro">

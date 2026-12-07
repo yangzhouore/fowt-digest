@@ -290,9 +290,11 @@ test("connected context works in mobile Chinese and dark theme without translati
   await coverage.getByRole("link", { name: /^阅读工程条目/ }).first().click();
   await expect(page.getByText("项目背景", { exact: true }).first()).toBeVisible();
   await page.goto("/industry");
-  await expect(page.getByRole("link", { name: "企业目录", exact: true })).toBeVisible();
   await selectDarkTheme(page);
-  await page.getByRole("link", { name: "企业目录", exact: true }).click();
+  await page.getByRole("button", { name: "菜单", exact: true }).click();
+  const primary = page.getByRole("navigation", { name: "主导航" });
+  await expect(primary.getByRole("link", { name: "产业图谱", exact: true })).toHaveAttribute("aria-current", "page");
+  await primary.getByRole("link", { name: "企业", exact: true }).click();
   await page.getByRole("region", { name: "企业目录" }).getByRole("link", { name: "Equinor", exact: true }).click();
   const records = page.getByRole("region", { name: "相关项目", exact: true });
   await expect(records.locator(".context-company-role summary").first()).toHaveCSS("display", "list-item");
@@ -319,7 +321,7 @@ test("briefing navigation exposes six primary sections, footer utilities and key
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(navigation).toHaveCount(0);
   await menu.press("Space");
-  await expect(navigation.getByRole("link")).toHaveText(["Briefing", "Projects", "Companies", "Industry", "Digital & AI", "Subscribe"]);
+  await expect(navigation.getByRole("link")).toHaveText(["Briefing", "Projects", "Companies", "Industry Map", "Digital & AI", "Subscribe"]);
   await expect(navigation.getByRole("link", { name: "Briefing" })).toHaveAttribute("href", "/");
   await expect(navigation.getByRole("link", { name: "Search" })).toHaveCount(0);
   await expect(navigation.getByRole("link", { name: "Subscribe" })).toHaveAttribute("href", "/subscribe");
@@ -346,7 +348,7 @@ test("briefing navigation exposes six primary sections, footer utilities and key
     .toEqual(["/projects", "/companies", "/industry", "/digital-ai"]);
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await page.getByRole("button", { name: "菜单", exact: true }).click();
-  await expect(page.getByRole("navigation", { name: "主导航" }).getByRole("link")).toHaveText(["简报", "项目", "企业", "产业", "数字化与 AI", "订阅"]);
+  await expect(page.getByRole("navigation", { name: "主导航" }).getByRole("link")).toHaveText(["简报", "项目", "企业", "产业图谱", "数字化与 AI", "订阅"]);
   await expect(page.getByRole("heading", { name: "探索浮式风电" })).toBeVisible();
   await expect(page.getByRole("region", { name: "探索浮式风电" }).getByRole("link")).toHaveText(["项目", "企业", "产业", "数字化与 AI"]);
   await selectDarkTheme(page);
@@ -360,7 +362,7 @@ test("desktop sidebar reflects route families and the shell fits either side of 
   const primary = page.getByRole("navigation", { name: "Primary navigation" });
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   await expect(menu).toHaveCount(0);
-  await expect(primary.getByRole("link")).toHaveText(["Briefing", "Projects", "Companies", "Industry", "Digital & AI", "Subscribe"]);
+  await expect(primary.getByRole("link")).toHaveText(["Briefing", "Projects", "Companies", "Industry Map", "Digital & AI", "Subscribe"]);
   await expect(primary.getByRole("link", { name: "Briefing" })).toHaveAttribute("aria-current", "page");
   const banner = page.getByRole("banner");
   await expect(banner.getByRole("link")).toHaveCount(1);
@@ -389,7 +391,7 @@ test("desktop sidebar reflects route families and the shell fits either side of 
   await expect(page.getByRole("main")).toHaveCSS("background-color", "rgb(15, 23, 42)");
   await expect(page.locator(".app-shell")).toHaveCSS("color", "rgb(241, 245, 249)");
 
-  for (const [path, name] of [["/archive", "Briefing"], ["/projects/hywind-tampen", "Projects"], ["/subscribe", "Subscribe"]]) {
+  for (const [path, name] of [["/archive", "Briefing"], ["/projects/hywind-tampen", "Projects"], ["/industry/learn/technology", "Industry Map"], ["/subscribe", "Subscribe"]]) {
     await page.goto(path);
     await expect(primary.getByRole("link", { name })).toHaveAttribute("data-active", "true");
   }

@@ -104,13 +104,12 @@ async function expectFocusRing(surface: Locator) {
 test("Industry uses shared title roles and reserves rainbow for country links", async ({ page }) => {
   await page.goto("/industry/learn/country-ecosystems");
   await expect(page.locator("#compare-industry")).toHaveCSS("font-size", "24px");
-  const country = page.locator(".country-card").first();
+  const country = page.locator("#country-guides").getByRole("link").first();
   await expect(country.getByRole("heading")).toHaveCSS("font-size", "20px");
   await expect(country).toHaveCSS("background-image", "none");
 
-  const guideLink = country.getByRole("link");
-  await focusWithKeyboard(page, guideLink);
-  await expectFocusRing(guideLink);
+  await focusWithKeyboard(page, country);
+  await expectFocusRing(country);
   await expect(country).toHaveCSS("background-image", /linear-gradient/);
 
   const staticPanel = page.locator("section[aria-labelledby='reading-rule-heading'] .country-overview-card").first();

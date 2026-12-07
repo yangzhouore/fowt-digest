@@ -14,7 +14,7 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
   await expect(page.getByRole("main").getByRole("navigation")).toHaveCount(0);
   await expect(page.locator("#country-comparison > :first-child").getByRole("heading", { level: 2 })).toHaveText("Industry and project activity");
-  const overviewCards = page.locator("a.country-overview-card:not(.country-evidence-card)");
+  const overviewCards = page.locator("section[aria-labelledby='country-overview-heading'] a.country-overview-card");
   await expect(page.locator(".country-landing > :first-child + .country-collage img")).toHaveCount(1);
   await expect(overviewCards).toHaveCount(4);
   for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
@@ -32,10 +32,16 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(overviewCards.first()).toBeFocused();
   await expect(overviewCards.first()).toHaveCSS("background-image", /linear-gradient/);
   await expect(overviewCards.first()).toHaveCSS("outline-style", "solid");
-  await expect(page.locator(".country-card")).toHaveCount(4);
-  await expect(page.locator(".country-card .country-locator")).toHaveCount(4);
+  const guides = page.getByRole("region", { name: "Country guides", exact: true });
+  const guideCards = guides.getByRole("link");
+  await expect(guideCards).toHaveCount(4);
+  await expect(guides.locator("svg")).toHaveCount(0);
+  await expect(guides.locator('img[src^="/flags/"]')).toHaveCount(4);
+  for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
+    await expect(guideCards.nth(index)).toHaveAttribute("href", `/industry/${country}`);
+  }
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
-  await page.getByRole("link", { name: /Read the Germany guide/ }).click();
+  await guides.getByRole("link", { name: "Germany", exact: true }).click();
   await expect(page).toHaveURL("/industry/germany");
   await expect(page.locator('.country-nav a[aria-current="page"]')).toHaveText("Germany");
   await page.getByRole("link", { name: "Compare countries", exact: true }).click();
@@ -113,7 +119,7 @@ for (const country of ["germany", "norway", "china"]) {
     for (const comparison of await comparisons.all()) {
       const rows = comparison.locator(".country-row");
       await expect(rows).toHaveCount(4);
-      await expect(rows.locator(".country-locator")).toHaveCount(0);
+      await expect(rows.locator("svg")).toHaveCount(0);
       await expect(rows.locator('.country-name img[src^="/flags/"]')).toHaveCount(4);
       for (const row of await rows.all()) {
         const tops = await row.locator("dl > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));

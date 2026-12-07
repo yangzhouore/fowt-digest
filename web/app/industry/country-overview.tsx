@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { countries as countryGeometry } from "../../data/industry/country-map-geometry.json";
 import { countryGuides, countrySources } from "../../data/industry/country-guides";
 import { bilingual as b } from "../../data/industry/learning-modules";
 import ukData from "../../data/industry/uk-system-guide.json";
@@ -60,13 +59,6 @@ function CountryFlag({ country }: { country: Country }) {
   return <Image src={`/flags/${countryFlagCodes[country]}.svg`} alt="" width={24} height={18} />;
 }
 
-function CountryMap({ country }: { country: Country }) {
-  const { viewBox, path } = countryGeometry[country];
-  return <svg className="country-locator" viewBox={viewBox} aria-hidden="true">
-    <image href="/editorial/maps/world-land.svg" width="360" height="150" />
-    <path d={path} fill="var(--accent)" fillRule="evenodd" />
-  </svg>;
-}
 function CountryComparison({ id, title, headings, cells }: {
   id: string;
   title: ReturnType<typeof b>;
@@ -194,12 +186,20 @@ export function CountryOverview() {
         </li>)}
       </ul>
     </section>
-    <section className="uk-chapter" id="country-guides" aria-label="Country guides / 国家指南">
-      <div className="country-cards">{countries.map(country => <article className="country-card" key={country.slug}>
-        <CountryMap country={country.slug} />
-        <h3 className="country-name"><Copy {...country.name} /><CountryFlag country={country.slug} /></h3>
-        <Link href={`/industry/${country.slug}`}><Copy en={`Read the ${country.name.en} guide`} zh={`阅读${country.name.zh}指南`} /> →</Link>
-      </article>)}</div>
+    <section className="uk-chapter" id="country-guides" aria-labelledby="country-guides-heading">
+      <header className="uk-section-intro">
+        <h2 id="country-guides-heading"><Copy en="Country guides" zh="国家指南" /></h2>
+      </header>
+      <ul className="country-overview-list" role="list">
+        {countries.map(country => <li key={country.slug}>
+          <Link className="country-overview-card" href={`/industry/${country.slug}`}>
+            <h3 className="country-name">
+              <Copy {...country.name} /><CountryFlag country={country.slug} />
+              <span className="country-guide-arrow" aria-hidden="true">→</span>
+            </h3>
+          </Link>
+        </li>)}
+      </ul>
     </section>
     <ComparisonEvidence />
   </div>);

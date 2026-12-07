@@ -7,10 +7,6 @@ export function engineeringItemHref(editionSlug: string, itemId: string) {
   return `/engineering/${editionSlug}#${engineeringItemAnchor(itemId)}`;
 }
 
-export function industryCompanyAnchor(companyId: string) {
-  return `company-${companyId}`;
-}
-
 export function companyEventAnchor(eventId: string) {
   return `event-${eventId}`;
 }

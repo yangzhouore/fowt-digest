@@ -1,10 +1,16 @@
 import { localizeServerContent } from "../i18n/server-content";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { countryEcosystemsPath } from "../../data/industry/learning-modules";
 import guideData from "../../data/industry/uk-system-guide.json";
 import { assertUKGuide, type GuideBlock, type GuideTopic } from "../../data/industry/uk-guide-validator";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
+import { CountryGuideNavigation } from "./country-navigation";
+import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
+import { IndustryChapterFigure } from "./industry-chapter-figure";
 import { guideStyles } from "./uk-guide-styles";
+import { internationalStyles } from "./international-styles";
+import { CountryChapterCrossLinks, CountryGuideSection, CountryReadingIndex, countrySections, defaultCountryTopics, questionId } from "./country-reading-index";
 
 const candidate: unknown = guideData;
 assertUKGuide(candidate);
@@ -106,9 +112,9 @@ function Evidence({ topic }: { topic: GuideTopic }) {
   </details>);
 }
 
-function Topic({ topic, displayNumber }: { topic: GuideTopic; displayNumber: string }) {
-  return localizeServerContent(<details className="uk-topic" id={topic.id}>
-    <summary><span className="uk-topic-number">{displayNumber}</span><span><h3><Copy {...topic.title} /></h3><span className="uk-topic-summary"><Copy {...summaries[topic.number]} /></span></span><span className="uk-expand" aria-hidden="true">+</span></summary>
+function Topic({ topic }: { topic: GuideTopic }) {
+  return localizeServerContent(<details className="uk-topic" id={topic.id} open={defaultCountryTopics.has(topic.number)}>
+    <summary><span className="uk-topic-number">{String(topic.number).padStart(2, "0")}</span><span><h3><Copy {...topic.title} /></h3><span className="uk-topic-summary"><Copy {...summaries[topic.number]} /></span></span><span className="uk-expand" aria-hidden="true">+</span></summary>
     <div className="uk-topic-body"><div className="uk-kinds">{topic.kinds.map((kind) => <span key={kind}><Copy {...labels[kind]} /></span>)}</div>
       <div className="uk-en" lang="en"><Blocks blocks={topic.content.en} title={topic.title.en} organisationCards={topic.number === 19} /></div>
       <div className="uk-zh" lang="zh-CN"><Blocks blocks={topic.content.zh} title={topic.title.zh} organisationCards={topic.number === 19} /></div>
@@ -117,35 +123,14 @@ function Topic({ topic, displayNumber }: { topic: GuideTopic; displayNumber: str
   </details>);
 }
 
-function MachineDiagram() {
-  return localizeServerContent(<figure className="uk-machine"><div className="uk-machine-scroll" tabIndex={0} role="region" aria-label="Floating system schematic"><svg viewBox="0 0 820 440" role="img" aria-labelledby="uk-machine-title uk-machine-desc">
-    <title id="uk-machine-title">Turbine, floater, mooring and cable interfaces / 风机、浮体、系泊和海缆接口</title>
-    <desc id="uk-machine-desc"><Copy en="Schematic, not to scale. The turbine transfers load to the floater; separate mooring lines lead to anchors and a lazy-wave power cable reaches the seabed network." zh="不按比例的示意图。风机把载荷传到浮体；独立系泊线连接锚，懒波形电缆连接海床网络。" /></desc>
-    <path className="uk-water" d="M20 237 H800" /><path className="uk-seabed" d="M20 400 H800" />
-    <path className="uk-structure" d="M310 210 L320 96 L330 210 Z M268 210 H372 V249 H268 Z" />
-    <circle className="uk-hub" cx="320" cy="88" r="11" /><path className="uk-blades" d="M320 80 L317 18 M328 93 L385 121 M312 94 L259 129" />
-    <path className="uk-mooring" d="M275 248 Q240 360 115 396 M360 248 Q400 350 503 396" />
-    <path className="uk-cable" d="M347 225 C400 350 440 360 466 307 S520 278 552 366 Q570 400 613 400 H790" />
-    <circle className="uk-buoy" cx="477" cy="292" r="7" /><circle className="uk-buoy" cx="490" cy="284" r="7" />
-    <path className="uk-anchor" d="M104 388 L115 401 L126 388 M492 388 L503 401 L514 388" />
-    <text x="422" y="60"><Copy en="Rotor / nacelle / tower" zh="转子／机舱／塔架" /></text><path className="uk-callout" d="M414 65 L334 104" />
-    <text x="32" y="195"><Copy en="Floater" zh="浮体" /></text><path className="uk-callout" d="M108 198 L269 220" />
-    <text x="24" y="310"><Copy en="Mooring → anchors" zh="系泊 → 锚" /></text>
-    <text x="520" y="240"><Copy en="Hang-off / bend control" zh="挂点／弯曲控制" /></text><path className="uk-callout" d="M517 244 L350 228" />
-    <text x="540" y="294"><Copy en="Buoyancy modules" zh="浮力模块" /></text><path className="uk-callout" d="M535 290 L495 286" />
-    <text x="580" y="355"><Copy en="Touchdown zone" zh="触地区域" /></text><path className="uk-callout" d="M584 360 L570 387" />
-    <text x="25" y="427"><Copy en="Seabed / soil" zh="海床／土体" /></text><text x="580" y="427"><Copy en="Cable → array network" zh="海缆 → 阵列网络" /></text>
-  </svg></div><figcaption><span className="uk-diagram-hint"><Copy en="Scroll the schematic horizontally; keyboard users can focus it and use arrow keys." zh="示意图可横向滚动；键盘用户可聚焦图示后使用方向键。" /></span><Copy en="An interface schematic, not a project design. Moorings carry station-keeping loads; the cable carries electricity and must tolerate motion." zh="这是接口示意，不是项目设计。系泊承担定位载荷；海缆输送电力并承受运动。" /></figcaption></figure>);
-}
-
 function IndustrialChain() {
   const topic = guide.topics[0];
   const en = topic.content.en.find((block) => block.type === "table");
   const zh = topic.content.zh.find((block) => block.type === "table");
   if (en?.type !== "table" || zh?.type !== "table") return null;
   return localizeServerContent(<section className="uk-chain" id="uk-chain" aria-labelledby="uk-chain-heading">
-    <div className="uk-section-intro"><p className="uk-eyebrow"><Copy en="Start here · four connected maps" zh="从这里开始 · 四种关联图" /></p>
-      <h2 id="uk-chain-heading"><Copy en="Build from the bottom up." zh="从产业链底层逐级理解。" /></h2>
+    <div className="uk-section-intro" id={questionId("uk", 1)}><p className="uk-eyebrow"><Copy en="Start here · four connected maps" zh="从这里开始 · 四种关联图" /></p>
+      <h3 id="uk-chain-heading"><Copy {...topic.title} /></h3>
       <p><Copy en="First follow what gets delivered. Open a level to see its customer, payment relationship, risks and examples. Network operation and public coordination are different layers." zh="先看交付物。展开每层查看客户、付款关系、风险与例子。网络运行和公共协调属于不同层面。" /></p></div>
     <div className="uk-chain-lanes">{[
       { en: "Industrial delivery", zh: "工业交付", rows: [0, 1, 2, 3, 4, 5] },
@@ -161,31 +146,64 @@ function IndustrialChain() {
 }
 
 export function UKSystemGuide() {
-  return localizeServerContent(<div className="uk-guide"><style>{guideStyles}</style>
+  return localizeServerContent(<div className="uk-guide industry-international country-field-guide"><style>{guideStyles + internationalStyles}</style>
+    <CountryGuideNavigation active="uk" />
     <header className="uk-hero"><p className="uk-eyebrow"><Copy en="Industry Map / UK field guide" zh="产业图谱／英国系统指南" /></p>
       <h1><Copy en="From materials to megawatt-hours." zh="从材料到兆瓦时。" /></h1>
       <p className="uk-lead"><Copy en="A floating wind farm is a machine, a development project and an electricity business. See how the UK system fits together—and who is responsible at each interface." zh="浮式风电场既是一套机器，也是一个开发项目和电力业务。了解英国体系如何衔接，以及每个接口由谁负责。" /></p>
       <div className="uk-hero-bottom"><p><Copy en="UK supply chain · GB electricity system and market" zh="英国供应链 · GB 电力系统与市场" /><br /><Copy en="Evidence reviewed" zh="证据复核" /> <time dateTime={guide.reviewedOn}>{guide.reviewedOn}</time></p><a href="#uk-chain"><Copy en="Start with the complete chain" zh="从完整产业链开始" /> ↓</a></div>
     </header>
-    <nav className="uk-chapter-nav" aria-label="UK floating wind guide"><a href="#uk-chain"><Copy en="The complete chain" zh="完整产业链" /></a>{chapters.map((chapter) => <a href={`#uk-${chapter.id}`} key={chapter.id}><span>{chapter.number}</span> <Copy en={chapter.en} zh={chapter.zh} /></a>)}<Link href="/industry#industry-catalogue"><Copy en="Company reference" zh="企业参考目录" /></Link></nav>
-    <div className="uk-lenses">{[
-      ["01", "Equipment", "设备", "Who supplies what?", "谁交付什么？"],
-      ["02", "Development", "开发", "What must be ready?", "哪些条件须就绪？"],
-      ["03", "Permissions", "许可", "Who can authorise it?", "谁有权批准？"],
-      ["04", "Power & money", "电力与资金", "Where does each flow go?", "两种流向各去哪里？"],
-    ].map(([number, en, zh, question, questionZh]) => <div key={number}><span>{number}</span><h2><Copy en={en} zh={zh} /></h2><p><Copy en={question} zh={questionZh} /></p></div>)}</div>
-    <IndustrialChain />
-    {chapters.map((chapter) => <section className="uk-chapter" key={chapter.id} id={`uk-${chapter.id}`} aria-labelledby={`uk-${chapter.id}-heading`}>
-      <header className="uk-section-intro"><p className="uk-eyebrow"><Copy en={`Chapter ${chapter.number}`} zh={`第 ${chapter.number} 章`} /></p><h2 id={`uk-${chapter.id}-heading`}><Copy en={chapter.en} zh={chapter.zh} /></h2><p><Copy {...chapter.intro} /></p></header>
-      {chapter.id === "machine" && <MachineDiagram />}
-      {chapter.id === "develop" && <div className="uk-decision-map"><p><Copy en="Parallel development workstreams" zh="并行开发工作线" /></p><div><span><Copy en="Rights + consent" zh="权利＋许可" /></span><span><Copy en="Design + supply chain" zh="设计＋供应链" /></span><span><Copy en="Grid + revenue + finance" zh="电网＋收入＋资金" /></span></div><strong>↓ <Copy en="Investment decision → construction → operation" zh="投资决定 → 建造 → 运行" /></strong><p className="uk-note"><Copy en="FID is an investor decision, not a universal regulatory certificate. Workstreams overlap; unresolved conditions still need owners and closure plans." zh="FID 是投资者决定，不是统一监管证书。工作相互重叠，未解决条件仍须有人负责并有落实计划。" /></p></div>}
-      {chapter.id === "power" && <div className="uk-power-lanes"><div><p className="uk-eyebrow"><Copy en="Physical path" zh="物理路径" /></p><p><Copy en="Wind → rotor → generator → converter / transformer → array → export → grid → demand" zh="风 → 转子 → 发电机 → 变流／变压 → 阵列 → 送出 → 电网 → 需求" /></p></div><div><p className="uk-eyebrow"><Copy en="Commercial path" zh="商业路径" /></p><p><Copy en="Power buyer → generator · LCCC ↔ generator · imbalance settlement and network charges separately" zh="购电方 → 发电商 · LCCC ↔ 发电商 · 偏差结算及网络费用分开" /></p></div><p className="uk-note"><Copy en="The walkthrough is illustrative: it does not trace individual electrons or assume that 1 MWh reaches the customer without losses." zh="这是解释性示例，不追踪单个电子，也不假设 1 MWh 无损耗到达用户。" /></p></div>}
-      {guide.topics.filter((topic) => topic.chapter === chapter.id).map((topic, index) => <Topic key={topic.id} topic={topic} displayNumber={`${chapter.number}.${index + 1}`} />)}
+    <CountryReadingIndex country="uk" topics={guide.topics} shortcuts={<IndustryChapterShortcuts
+      label="Country guide sections / 国家指南章节"
+      chapters={countrySections.map(({ id, title }) => ({ id: `uk-${id}`, title }))} />} />
+    <CountryGuideSection country="uk" section={countrySections[0]}>
+      <p className="country-essential"><Copy en="Seabed rights, construction consent, revenue support and the investment decision are separate. The electricity-market guide covers Great Britain. Northern Ireland has separate arrangements." zh="海床权利、建设许可、收入支持和投资决定相互独立。电力市场指南覆盖大不列颠，北爱尔兰另有安排。" /></p>
+      <ul className="country-overview-list" role="list">{[
+        ["uk-actors", "Equipment", "设备", "Who supplies what?", "谁交付什么？"],
+        ["uk-develop", "Development", "开发", "What must be ready?", "哪些条件须就绪？"],
+        ["uk-topic-04", "Permissions", "许可", "Who can authorise it?", "谁有权批准？"],
+        ["uk-power", "Power & money", "电力与资金", "Where does each flow go?", "两种流向各去哪里？"],
+      ].map(([id, en, zh, question, questionZh]) => <li key={id}><a className="country-overview-card" href={`#${id}`}>
+        <h3><Copy en={en} zh={zh} /></h3><p><Copy en={question} zh={questionZh} /></p>
+      </a></li>)}</ul>
+      <p><a href="#uk-topic-18"><Copy en="See dated examples of activity" zh="查看有日期的活动案例" /></a></p>
+      <p className="uk-note"><Link href="/companies"><Copy en="Company reference" zh="企业参考目录" /></Link></p>
+    </CountryGuideSection>
+    {countrySections.slice(1).map(section => <CountryGuideSection country="uk" section={section} key={section.id}>
+      <p className="country-essential"><Copy {...chapters.find(chapter => chapter.id === section.id)!.intro} /></p>
+      {section.id === "machine" && <IndustrialChain />}
+      {section.id === "machine" && <IndustryChapterFigure
+        title={{ en: "Turbine, floater, mooring and cable interfaces", zh: "风机、浮体、系泊和海缆接口" }}
+        illustration={{
+          file: "uk-turbine-floater-mooring-cable",
+          width: 1448,
+          height: 1086,
+          alt: {
+            en: "Turbine on a semi-submersible floater. Mooring lines lead to seabed anchors. A separate dynamic power cable leaves the floater at a bend stiffener, forms a lazy wave supported by buoyancy modules, then touches down and continues to the array.",
+            zh: "风机安装在半潜式浮体上，系泊线连接海床锚。独立的动态电缆从浮体的弯曲加强器处引出，由浮力模块支撑形成懒波段，触及海床后继续接入阵列。",
+          },
+        }}
+        note={{
+          en: "Conceptual interface schematic. Moorings carry station-keeping loads. The cable carries electricity and must tolerate motion.",
+          zh: "接口概念示意图。系泊承担定位载荷，海缆输送电力并承受运动。",
+        }} />}
+      {section.id === "develop" && <div className="uk-decision-map"><p><Copy en="Parallel development workstreams" zh="并行开发工作线" /></p><div><span><Copy en="Rights + consent" zh="权利＋许可" /></span><span><Copy en="Design + supply chain" zh="设计＋供应链" /></span><span><Copy en="Grid + revenue + finance" zh="电网＋收入＋资金" /></span></div><strong>↓ <Copy en="Investment decision → construction → operation" zh="投资决定 → 建造 → 运行" /></strong><p className="uk-note"><Copy en="FID is an investor decision, not a universal regulatory certificate. Workstreams overlap; unresolved conditions still need owners and closure plans." zh="FID 是投资者决定，不是统一监管证书。工作相互重叠，未解决条件仍须有人负责并有落实计划。" /></p></div>}
+      {section.id === "power" && <div className="uk-power-lanes"><div><p className="uk-eyebrow"><Copy en="Physical path" zh="物理路径" /></p><p><Copy en="Wind → rotor → generator → converter / transformer → array → export → grid → demand" zh="风 → 转子 → 发电机 → 变流／变压 → 阵列 → 送出 → 电网 → 需求" /></p></div><div><p className="uk-eyebrow"><Copy en="Commercial path" zh="商业路径" /></p><p><Copy en="Power buyer → generator · LCCC ↔ generator · imbalance settlement and network charges separately" zh="购电方 → 发电商 · LCCC ↔ 发电商 · 偏差结算及网络费用分开" /></p></div><p className="uk-note"><Copy en="The walkthrough is illustrative: it does not trace individual electrons or assume that 1 MWh reaches the customer without losses." zh="这是解释性示例，不追踪单个电子，也不假设 1 MWh 无损耗到达用户。" /></p></div>}
+      {section.id === "power" && <ul className="country-essential country-key-points">
+        <li><Copy {...summaries[10]} /></li>
+        <li><Copy {...summaries[13]} /></li>
+      </ul>}
+      <CountryChapterCrossLinks country="uk" section={section.id} />
+      {section.numbers.filter(n => n !== 1).map(n => <Topic key={n} topic={guide.topics.find(t => t.number === n)!} />)}
       <a className="uk-back" href="#uk-chain"><Copy en="Back to the complete chain" zh="返回完整产业链" /> ↑</a>
-    </section>)}
+    </CountryGuideSection>)}
     <aside className="uk-boundary"><h2><Copy en="How to read the evidence" zh="如何理解证据" /></h2><div className="uk-kinds">{Object.entries(labels).map(([id, label]) => <span key={id}><Copy {...label} /></span>)}</div>
       <p><Copy en="Sources and dates sit inside each topic. An example is not a claim about every project. Plans, contracts and operating assets are different states. Our engineering interpretations explain dependencies; they do not update project assessments." zh="各主题内提供来源和日期。个别例子不代表所有项目。计划、合同和运行资产属于不同状态。工程解读解释依赖关系，不更新项目评估。" /></p>
       <p><Copy en="The market guide covers Great Britain; Northern Ireland has separate arrangements. This representative map is not a complete supplier register. Source titles and proper names remain in their original language." zh="市场说明覆盖大不列颠，北爱尔兰另有安排。代表性图谱不是完整供应商名录。来源标题与专有名称保留原文。" /></p>
+      <div className="country-links">
+        <Link href="/industry"><Copy en="Industry Map" zh="产业图谱" /></Link>
+        <Link href={`${countryEcosystemsPath}#country-comparison`}><Copy en="Compare countries" zh="国家比较" /></Link>
+      </div>
     </aside>
   </div>);
 }

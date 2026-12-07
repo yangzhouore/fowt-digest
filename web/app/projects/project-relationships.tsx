@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { IndustryEntryLink } from "../connected-project-context";
+import { CompanyProfileLink } from "../connected-project-context";
 import { LocalizedCopy } from "../i18n/localized-copy";
 import { industryCompanies, resolveProjectCompanyId } from "../../data/industry/industry-map";
 import { formatRole, relationshipContextLabel, type ProjectCompanyRelationship } from "../../data/project-adapter";
@@ -41,7 +41,7 @@ export function ProjectRelationships({ groups }: { groups: [string, ProjectCompa
                 {relationships.map((relationship) => (
                   <li key={relationship.id}>
                     <CompanyName relationship={relationship} />
-                    <IndustryEntryLink companyId={resolveProjectCompanyId(relationship.id, relationship.industryCompanyId)} companyName={relationship.companyName} />
+                    <CompanyProfileLink companyId={resolveProjectCompanyId(relationship.id, relationship.industryCompanyId)} companyName={relationship.companyName} />
                     <span><LocalizedCopy {...relationshipContextLabel(relationship)} /></span>
                     {relationship.sourceStatusText && <span>{relationship.sourceStatusText}</span>}
                     {relationship.roleDetail && <span>{relationship.roleDetail}</span>}

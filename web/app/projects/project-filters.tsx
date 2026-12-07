@@ -297,7 +297,7 @@ function VerifiedProjectRoles({ project, zh }: { project: ConnectedProjectIndexI
           {entry.scope && <p className="project-supply-chain-scope"><strong>{entry.scope}</strong></p>}
           {category.key !== "owner" && !group.label && <p className="project-supply-chain-stage">{zh ? labels[entry.roleLabel] ?? entry.roleLabel : entry.roleLabel}</p>}
           <p>{entry.detail ?? entry.roleLabel}</p>
-          {entry.industryHref && <Link className="context-industry-link" href={entry.industryHref}>{copy("Industry entry", "产业条目")}<span className="context-sr-only"> — {entry.companyName}</span></Link>}
+          {entry.companyHref && <Link className="context-company-link" href={entry.companyHref}>{copy("Company profile", "企业档案")}<span className="context-sr-only"> — {entry.companyName}</span></Link>}
           <span className="project-supply-chain-sources">{copy("Evidence", "证据")}: {entry.sources.map((source, index) => <a key={source.sourceId} href={source.url} title={source.title} aria-label={`${copy("Evidence", "证据")} ${index + 1}: ${entry.companyName} — ${source.title}`}>{index + 1}</a>)}</span>
         </li>)}</ul>}
       </div>)}</dd>

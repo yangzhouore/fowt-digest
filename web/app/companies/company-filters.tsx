@@ -11,15 +11,8 @@ import { useLanguage } from "../i18n/language-context";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { translateContentText } from "../i18n/render-content";
 import { MobileFilterSelect, ResponsiveFilters } from "../responsive-filters";
+import { countryFlags, getCompanyRegions } from "./company-countries";
 import styles from "./companies.module.css";
-
-const countryFlags = {
-  Australia: "au", Austria: "at", Canada: "ca", Luxembourg: "lu", Sweden: "se", "United Arab Emirates": "ae",
-  Belgium: "be", China: "cn", Denmark: "dk", France: "fr", Germany: "de",
-  Ireland: "ie", Italy: "it", Japan: "jp", Netherlands: "nl", Norway: "no",
-  Portugal: "pt", "South Korea": "kr", Spain: "es", Switzerland: "ch",
-  "United Kingdom": "gb", "United States": "us",
-};
 
 const categoryColors: Record<string, string> = {
   "developers-owners-utilities": "project",
@@ -66,10 +59,9 @@ export function CompanyDirectory({ companies, categories }: {
   const { rows, countryOptions, categoryCounts } = useMemo(() => {
     const categoryCounts = new Map<string, number>();
     const countryCounts = new Map<string, number>();
-    const flagCodes = new Map(Object.entries(countryFlags));
     const rows = companies.map((company) => {
       const categoryIds = categories.filter(({ roles }) => roles.some((role) => company.roles.includes(role))).map(({ id }) => id);
-      const recordedCountries = company.countryRegion.split("/").map((region) => flagCodes.get(region.trim())).filter((code) => code !== undefined);
+      const recordedCountries = getCompanyRegions(company.countryRegion).map(({ code }) => code).filter((code) => code !== undefined);
       const countries = recordedCountries.length ? [...new Set(recordedCountries)] : ["unknown"];
       for (const id of categoryIds) categoryCounts.set(id, (categoryCounts.get(id) ?? 0) + 1);
       for (const code of countries) countryCounts.set(code, (countryCounts.get(code) ?? 0) + 1);
@@ -147,6 +139,7 @@ export function CompanyDirectory({ companies, categories }: {
           {matching.map((company) => (
             <li key={company.id}>
               <h2 className={styles.directoryCompany}>
+                <Link href={`/companies/${company.id}`} translate="no">{company.name}</Link>
                 {company.logo
                   ? <Image className={styles.directoryLogo} src={`/editorial/company-logos/${company.logo.file}`} alt=""
                       width={company.logo.width} height={company.logo.height} unoptimized
@@ -154,7 +147,6 @@ export function CompanyDirectory({ companies, categories }: {
                         maxInlineSize: `min(7rem, 24vw, ${company.logo.width / 2}px)`,
                       }} />
                   : <span className={styles.directoryInitials} aria-hidden="true">{company.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase()}</span>}
-                <Link href={`/companies/${company.id}`} translate="no">{company.name}</Link>
               </h2>
               <p className={styles.meta}>{translateContentText(company.companyType, language)}{company.countryRegion && <> · {translateContentText(company.countryRegion, language)}</>}</p>
               {(!company.profilePending || company.updateCount > 0) && <p className={styles.meta}>

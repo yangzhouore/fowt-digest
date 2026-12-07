@@ -21,6 +21,7 @@ function loader({ language = "en", fallbackSlug } = {}) {
   function load(file) {
     if (cache.has(file)) return cache.get(file);
     if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
+    if (file.endsWith(".module.css")) return {};
     if (file.endsWith("/i18n/language-context.tsx")) return { useLanguage: () => ({ language }) };
     if (file.endsWith("/i18n/localized-copy.tsx")) return { LocalizedCopy: (props) => props[language] };
     if (file.endsWith("/site-header.tsx") || file.endsWith("/site-footer.tsx")) return { SiteHeader: () => null, SiteFooter: () => null };
@@ -135,8 +136,8 @@ test("all 92 accepted company-ID roles resolve without changing scope or history
   }
   assert.equal(roleIds.length, 92);
   assert.deepEqual(roleIds.sort(), expected.map((role) => role.id).sort());
-  assert.equal(adapter.getIndustryEntryHref(null), null);
-  assert.equal(adapter.getIndustryEntryHref("not-in-catalogue"), null);
+  assert.equal(adapter.getCompanyProfileHref(null), null);
+  assert.equal(adapter.getCompanyProfileHref("not-in-catalogue"), null);
   assert.equal(adapter.getCompanyProjectRecords("not-in-catalogue").length, 0);
 });
 
@@ -148,20 +149,43 @@ test("source-free, null or name-similar relationships do not create company back
   assert.equal(adapter.buildCompanyProjectRecords("equinor", [forged], new Set(["equinor"])).length, 0);
 });
 
-test("industry canonical targets and repeated card disclosures have unique IDs", () => {
+test("Industry links to its learning modules and project participants link to canonical profiles", () => {
   const html = renderToStaticMarkup(React.createElement(load("app/industry/page.tsx").default));
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(ids).size, ids.length);
-  const { getIndustryCompanies, getIndustryMap } = load("data/industry/industry-map.ts");
-  assert.equal(ids.filter((id) => id.startsWith("company-")).length, getIndustryCompanies().length);
-  const categoryEntries = getIndustryMap().flatMap((stage) => stage.categories.flatMap((category) => category.companies));
-  assert.equal(ids.filter((id) => id.startsWith("project-context-")).length, categoryEntries.length);
+  const { getIndustryCompanies } = load("data/industry/industry-map.ts");
+  const companyPaths = new Set(getIndustryCompanies().map(({ id }) => `/companies/${id}`));
+  const { industryModules } = load("data/industry/learning-modules.ts");
+  for (const { slug } of industryModules) {
+    assert.ok(html.includes(`href="/industry/learn/${slug}"`), slug);
+  }
+  assert.doesNotMatch(html, /industry-catalogue|industry-stage|industry-world-map/);
   const projectAdapter = load("data/project-adapter.ts");
   for (const project of projectAdapter.getProjectIndexItems()) {
     const connected = adapter.connectProjectIndexItem(project);
     for (const category of connected.supplyChain) for (const group of category.groups) for (const entry of group.entries) {
-      if (entry.industryHref) assert.ok(ids.includes(entry.industryHref.split("#")[1]));
+      if (entry.companyHref) assert.ok(companyPaths.has(entry.companyHref));
       else assert.equal(entry.industryCompanyId, null);
+    }
+  }
+});
+
+test("company profiles render each linked project once with all recorded roles and sources", async () => {
+  const companyPage = load("app/companies/[company-id]/page.tsx").default;
+  for (const { id } of load("data/company-intelligence-adapter.ts").getCompanyIndex()) {
+    const projects = adapter.getCompanyProjectRecords(id);
+    const html = renderToStaticMarkup(await companyPage({ params: Promise.resolve({ "company-id": id }) }));
+    const heading = html.indexOf('<h2 id="company-projects-heading">');
+    assert.equal(heading >= 0, projects.length > 0, id);
+    if (heading < 0) continue;
+    const timeline = html.indexOf('id="company-timeline-heading"');
+    if (timeline >= 0) assert.ok(heading < timeline, id);
+    const section = html.slice(heading, html.indexOf("</section>", heading));
+    assert.equal((section.match(/<h3><a href="\/projects\//g) ?? []).length, projects.length, id);
+    for (const project of projects) {
+      assert.ok(section.includes(`href="/projects/${project.slug}"`), project.slug);
+      for (const role of project.roles) {
+        assert.ok(section.includes(`data-context-relationship="${role.id}"`), role.id);
+        for (const source of role.sources) assert.ok(section.includes(source.url.replaceAll("&", "&amp;")), source.url);
+      }
     }
   }
 });
@@ -183,8 +207,8 @@ test("standard, Green Volt and no-intelligence detail variants expose the same r
     const html = renderToStaticMarkup(await detail({ params: Promise.resolve({ slug }) }));
     assert.match(html, /id="engineering-coverage-heading"/);
     assert.match(html, /Read Engineering item/);
-    if (slug === "green-volt") assert.match(html, /href="\/industry#company-worley"/);
-    else assert.match(html, /href="\/industry#company-bw-ideol"/);
+    if (slug === "green-volt") assert.match(html, /href="\/companies\/worley"/);
+    else assert.match(html, /href="\/companies\/bw-ideol"/);
   }
 });
 

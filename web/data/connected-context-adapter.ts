@@ -2,7 +2,7 @@ import linkDataset from "./context/project-engineering-links.json";
 import { getAllEngineeringBriefings, type EngineeringBriefing } from "./engineering-briefing-adapter";
 import { getAllProjects, getProjectWithRelations, formatRole, relationshipContextLabel, type Project, type ProjectIndexItem, type ProjectWithRelations } from "./project-adapter";
 import { getIndustryCompanies, resolveProjectCompanyId } from "./industry/industry-map";
-import { engineeringItemHref, industryCompanyAnchor } from "./context-navigation";
+import { engineeringItemHref } from "./context-navigation";
 
 export type ProjectEngineeringLink = {
   id: string; projectId: string; editionSlug: string; briefingItemId: string;
@@ -40,15 +40,15 @@ export function getEngineeringProjectContext(editionSlug: string, briefingItemId
   return links.filter((link) => link.editionSlug === editionSlug && link.briefingItemId === briefingItemId);
 }
 
-export function getIndustryEntryHref(companyId: string | null) {
-  return companyId && companyIds.has(companyId) ? `/industry#${industryCompanyAnchor(companyId)}` : null;
+export function getCompanyProfileHref(companyId: string | null) {
+  return companyId && companyIds.has(companyId) ? `/companies/${companyId}` : null;
 }
 
 // Enrich presentation props on the server; client filters do not import catalogues.
 export function connectProjectIndexItem(project: ProjectIndexItem) {
   return { ...project, supplyChain: project.supplyChain.map((category) => ({ ...category,
     groups: category.groups.map((group) => ({ ...group,
-      entries: group.entries.map((entry) => ({ ...entry, industryHref: getIndustryEntryHref(resolveProjectCompanyId(entry.id, entry.industryCompanyId)) })),
+      entries: group.entries.map((entry) => ({ ...entry, companyHref: getCompanyProfileHref(resolveProjectCompanyId(entry.id, entry.industryCompanyId)) })),
     })),
   })) };
 }

@@ -9,23 +9,53 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
   await use(); expect(errors).toEqual([]);
 }, { auto: true }] });
 
-test("overview connects four guides, comparison evidence and the unchanged company directory", async ({ page }) => {
-  await page.goto("/industry");
-  await expect(page.getByRole("heading", { level: 1, name: "One floating system. Four industry pathways." })).toBeVisible();
-  await expect(page.locator(".country-card")).toHaveCount(4);
+test("overview connects four guides, comparison evidence and company project cards", async ({ page }) => {
+  await page.goto("/industry/learn/country-ecosystems");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
+  await expect(page.getByRole("main").getByRole("navigation")).toHaveCount(0);
+  await expect(page.locator("#country-comparison > :first-child").getByRole("heading", { level: 2 })).toHaveText("Industry and project activity");
+  const guides = page.locator("#country-guides");
+  const overviewCards = guides.getByRole("link");
+  await expect(guides.getByRole("heading", { name: "Four countries at a glance" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Country guides", exact: true })).toHaveCount(0);
+  await expect(page.locator(".country-landing > :first-child + .country-collage img")).toHaveCount(1);
+  await expect(overviewCards).toHaveCount(4);
+  for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
+    const card = overviewCards.nth(index);
+    await expect(card).toHaveAttribute("href", `/industry/${country}`);
+    const artwork = card.locator("figure img");
+    await artwork.scrollIntoViewIfNeeded();
+    await expect.poll(() => artwork.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const imageBox = await artwork.boundingBox();
+    const summaryBox = await card.locator(":scope > p").first().boundingBox();
+    expect(summaryBox!.y).toBeGreaterThan(imageBox!.y + imageBox!.height);
+  }
+  await overviewCards.first().press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(overviewCards.first()).toBeFocused();
+  await expect(overviewCards.first()).toHaveCSS("background-image", /linear-gradient/);
+  await expect(overviewCards.first()).toHaveCSS("outline-style", "solid");
+  await expect(guides.locator('img[src^="/flags/"]')).toHaveCount(4);
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
-  await page.getByRole("link", { name: /Read the Germany guide/ }).click();
+  await guides.getByRole("link", { name: "Germany", exact: true }).click();
   await expect(page).toHaveURL("/industry/germany");
-  await expect(page.locator('.country-nav a[aria-current="page"]')).toHaveText("Germany");
+  await expect(page.getByRole("navigation", { name: /Industry country guides/ }).getByRole("link", { name: "Germany", exact: true })).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Compare countries", exact: true }).click();
-  const evidence = page.locator("#country-comparison .uk-evidence");
-  await evidence.locator(":scope > summary").click();
+  const evidence = page.locator(".country-landing > section:last-child#comparison-evidence");
+  await expect(evidence.getByRole("region")).toHaveCount(4);
+  const sourceCard = evidence.locator(".country-evidence-card").first();
+  await expect(sourceCard).toHaveAttribute("href", /^https:\/\//);
+  await sourceCard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(sourceCard).toBeFocused();
+  await expect(sourceCard).toHaveCSS("background-image", /linear-gradient/);
+  await expect(sourceCard).toHaveCSS("outline-width", "2px");
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
-  await page.goto("/industry#company-equinor");
-  await page.locator("#company-equinor details > summary").first().click();
-  const more = page.locator("#company-equinor summary").filter({ hasText: "Show all project records" });
-  if (await more.count()) await more.click();
-  await page.locator("#company-equinor").getByRole("link", { name: "Hywind Scotland", exact: true }).click();
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Companies", exact: true }).click();
+  await expect(page).toHaveURL("/companies");
+  await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
+  const projects = page.getByRole("region", { name: "Related Projects" });
+  await projects.getByRole("link", { name: "Hywind Scotland", exact: true }).click();
   await expect(page).toHaveURL("/projects/hywind-scotland");
 });
 
@@ -33,6 +63,19 @@ for (const country of ["germany", "norway", "china"]) {
   test(`${country}: complete routes, organisation evidence and keyboard access`, async ({ page }) => {
     await page.goto(`/industry/${country}`);
     await expect(page.locator("h1")).toBeVisible();
+    const countryCards = page.getByRole("navigation", { name: /Industry country guides/ }).getByRole("link");
+    await expect(countryCards).toHaveCount(4);
+    await expect(page.locator('.country-guide-switcher a[aria-current="page"]')).toHaveAttribute("href", `/industry/${country}`);
+    const chapters = page.getByRole("navigation", { name: /Country guide sections/ });
+    await expect(chapters.getByRole("link")).toHaveCount(6);
+    await chapters.getByRole("link", { name: "At a Glance", exact: true }).click();
+    const overview = page.locator(`#${country}-overview`);
+    await expect(overview).toBeFocused();
+    await expect(overview.locator("figure a")).toHaveAttribute("href", `/editorial/industry/country-ecosystem-${country}.png`);
+    const projects = overview.getByRole("link", { name: /Projects and demonstrations/ });
+    await projects.click();
+    await expect(page.locator(`#${country}-topic-18 > summary`)).toBeFocused();
+    await page.goto(`/industry/${country}`);
     await expect(page.locator(".uk-tier")).toHaveCount(9);
     await expect(page.locator(".country-topic")).toHaveCount(21);
     await page.screenshot({ path: `test-results/${country}-hero-desktop.png` });
@@ -76,9 +119,27 @@ for (const country of ["germany", "norway", "china"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await lifecycle.scrollIntoViewIfNeeded(); await page.screenshot({ path: `test-results/${country}-mobile-zh-dark.png` });
     await page.getByRole("link", { name: "国家比较", exact: true }).click();
-    await expect(page).toHaveURL("/industry");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("一套浮式系统，四国产业路径。");
+    await expect(page).toHaveURL("/industry/learn/country-ecosystems#country-comparison");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("国家产业生态");
     await page.screenshot({ path: "test-results/international-overview-mobile-zh-dark.png" });
+    const comparisons = page.locator("#country-comparison .country-comparison-group");
+    await expect(comparisons).toHaveCount(2);
+    for (const comparison of await comparisons.all()) {
+      const rows = comparison.locator(".country-row");
+      await expect(rows).toHaveCount(4);
+      await expect(rows.locator("svg")).toHaveCount(0);
+      await expect(rows.locator('.country-name img[src^="/flags/"]')).toHaveCount(4);
+      for (const row of await rows.all()) {
+        const tops = await row.locator("dl > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+        expect(new Set(tops).size).toBe(3);
+      }
+      await expect(rows.locator('a[href*="-topic-"]')).toHaveCount(12);
+      const positions = await rows.evaluateAll(items => items.map(item => {
+        const { left, right, top, bottom } = item.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }));
+      expect(positions.every((row, i) => row.left === positions[0].left && row.right <= 390 && (i === 0 || row.top >= positions[i - 1].bottom))).toBe(true);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }

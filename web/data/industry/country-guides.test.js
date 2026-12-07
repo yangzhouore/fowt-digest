@@ -14,6 +14,7 @@ function loader(language = "en") {
     file = file.replaceAll("\\", "/");
     if (cache.has(file)) return cache.get(file);
     if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
+    if (file.endsWith(".module.css")) return new Proxy({}, { get: (_, name) => name === "__esModule" ? false : name });
     if (file.endsWith("/i18n/localized-copy.tsx")) return { LocalizedCopy: (props) => props[language] };
     if (file.endsWith("/i18n/language-context.tsx")) return { useLanguage: () => ({ language }) };
     if (/\/site-(header|footer)\.tsx$/.test(file)) return { SiteHeader: () => null, SiteFooter: () => null };
@@ -90,7 +91,7 @@ for (const language of ["en", "zh"]) for (const g of guides) test(`${g.slug} act
   assert.equal([...html.matchAll(/class="uk-topic country-topic"/g)].length, 21);
   assert.equal([...html.matchAll(/class="uk-tier"/g)].length, 9);
   assert.equal([...html.matchAll(/class="uk-organisation-card"/g)].length, g.roles.length);
-  assert.match(html, /href="\/industry#industry-catalogue"/);
+  assert.match(html, /href="\/companies"/);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   const targets = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);

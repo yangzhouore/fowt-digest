@@ -1,0 +1,178 @@
+.chapterDetails,
+.cardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.chapterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+  .chapterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chapterCard {
+  --chapter-fill: color-mix(in srgb, var(--ink) 6%, var(--surface));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--control-height);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: 999px;
+  background-color: var(--chapter-fill);
+  color: var(--ink);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+.chapterGrid .chapterCard:is(:hover, :focus-visible, :active) {
+  border-color: transparent;
+  background: linear-gradient(var(--chapter-fill), var(--chapter-fill)) padding-box,
+    var(--interactive-surface-border) border-box;
+}
+
+.chapter {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--space-5);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-width) solid var(--border);
+  scroll-margin-block-start: var(--space-5);
+}
+
+.chapter h3 {
+  margin: 0 0 var(--space-2);
+}
+
+.chapter h3 {
+  font-size: var(--text-compact-title);
+  line-height: var(--leading-card);
+}
+
+.chapter p {
+  margin: 0;
+}
+
+.principle {
+  max-inline-size: 70ch;
+}
+
+.reference {
+  margin: 0;
+}
+
+.overview {
+  min-inline-size: 0;
+}
+
+.overview h2 {
+  margin: 0 0 var(--space-3);
+  scroll-margin-block-start: var(--space-5);
+}
+
+.diagramLink {
+  display: block;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.diagramLink:is(:hover, :focus-visible, :active) {
+  border-color: transparent;
+  background: var(--interactive-surface-border) border-box;
+}
+
+.diagramLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+.caption {
+  margin-block-start: var(--space-2);
+}
+
+.chapterDetails {
+  gap: var(--space-5);
+}
+
+.cardGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.infoCard {
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.infoCard dt,
+.infoCard dd {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.infoCard dt,
+.infoCard strong {
+  font-weight: 650;
+}
+
+.referenceList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.referenceList li::marker {
+  content: "[" counter(list-item) "]  ";
+  color: var(--muted);
+}
+.companyCard {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.companyCard strong {
+  text-decoration: underline;
+}
+
+.companyCard span {
+  color: var(--ink);
+}
+
+.companyCard:is(:hover, :focus-visible, :active) {
+  border-color: transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--interactive-surface-border) border-box;
+}

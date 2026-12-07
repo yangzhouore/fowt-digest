@@ -113,7 +113,7 @@ test("Industry uses shared title roles and reserves rainbow for country links", 
   await expectFocusRing(guideLink);
   await expect(country).toHaveCSS("background-image", /linear-gradient/);
 
-  const staticPanel = page.locator(".country-schematic > div").first();
+  const staticPanel = page.locator("section[aria-labelledby='reading-rule-heading'] .country-overview-card").first();
   await staticPanel.hover();
   await expect(staticPanel).toHaveCSS("background-image", "none");
 });

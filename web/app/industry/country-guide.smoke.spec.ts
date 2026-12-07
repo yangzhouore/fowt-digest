@@ -14,7 +14,8 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
   await expect(page.getByRole("main").getByRole("navigation")).toHaveCount(0);
   await expect(page.locator("#country-comparison > :first-child").getByRole("heading", { level: 2 })).toHaveText("Industry and project activity");
-  const overviewCards = page.locator(".country-overview-card");
+  const overviewCards = page.locator("a.country-overview-card:not(.country-evidence-card)");
+  await expect(page.locator(".country-landing > :first-child + .country-collage img")).toHaveCount(1);
   await expect(overviewCards).toHaveCount(4);
   for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
     const card = overviewCards.nth(index);
@@ -38,8 +39,15 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(page).toHaveURL("/industry/germany");
   await expect(page.locator('.country-nav a[aria-current="page"]')).toHaveText("Germany");
   await page.getByRole("link", { name: "Compare countries", exact: true }).click();
-  const evidence = page.locator("#country-comparison .uk-evidence");
-  await evidence.locator(":scope > summary").click();
+  const evidence = page.locator(".country-landing > section:last-child#comparison-evidence");
+  await expect(evidence.getByRole("region")).toHaveCount(4);
+  const sourceCard = evidence.locator(".country-evidence-card").first();
+  await expect(sourceCard).toHaveAttribute("href", /^https:\/\//);
+  await sourceCard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(sourceCard).toBeFocused();
+  await expect(sourceCard).toHaveCSS("background-image", /linear-gradient/);
+  await expect(sourceCard).toHaveCSS("outline-width", "2px");
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
   await page.goto("/industry");
   await page.getByRole("link", { name: "Company directory", exact: true }).click();

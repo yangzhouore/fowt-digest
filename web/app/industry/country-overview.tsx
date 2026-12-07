@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { countries as countryGeometry } from "../../data/industry/country-map-geometry.json";
-import { countryGuides } from "../../data/industry/country-guides";
+import { countryGuides, countrySources } from "../../data/industry/country-guides";
 import { bilingual as b } from "../../data/industry/learning-modules";
 import ukData from "../../data/industry/uk-system-guide.json";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { localizeServerContent } from "../i18n/server-content";
 import { CountryEcosystemImage } from "./industry-module-image";
 import { IndustryChapterFigure } from "./industry-chapter-figure";
-import { CountrySources } from "./country-system-guide";
 import { questionId } from "./country-reading-index";
 import { guideStyles } from "./uk-guide-styles";
 import { internationalStyles } from "./international-styles";
@@ -100,10 +99,64 @@ function CountryComparison({ id, title, headings, cells }: {
 }
 
 
-export function CountryOverview() {
+function ComparisonEvidence() {
   const ukSources = [4, 10, 13].map(n => ukData.sources.find(s => s.id === ukData.topics.find(t => t.number === n)!.sourceIds[0])!);
+  return localizeServerContent(<section className="uk-chapter" id="comparison-evidence" aria-labelledby="comparison-evidence-heading">
+    <header className="uk-section-intro">
+      <h2 id="comparison-evidence-heading"><Copy en="Comparison evidence and dates" zh="比较依据与日期" /></h2>
+    </header>
+    {countries.map(country => {
+      const sources = country.slug === "uk" ? ukSources : country.comparison.sourceIds.map(id => countrySources.find(source => source.id === id)!);
+      return <section className="country-evidence-group" key={country.slug} aria-labelledby={`evidence-${country.slug}`}>
+        <h3 className="country-name" id={`evidence-${country.slug}`}><Copy {...country.name} /><CountryFlag country={country.slug} /></h3>
+        <ul className="country-overview-list" role="list">
+          {sources.map(source => <li key={source.id}>
+            <a className="country-overview-card country-evidence-card" href={source.url} aria-labelledby={`evidence-${country.slug}-source-${source.id}`}>
+              <span className="country-evidence-title" id={`evidence-${country.slug}-source-${source.id}`} translate="no">{source.title}</span>
+              <small className="uk-note">{source.publisher}{"jurisdiction" in source && <> · {source.jurisdiction}</>}<br />
+                <Copy en="Document / update date" zh="文件／更新日期" />: {source.documentDate ?? <Copy en="Not established" zh="未确定" />} · <Copy en="Reviewed" zh="复核" />: <time dateTime={source.reviewedOn}>{source.reviewedOn}</time>
+              </small>
+              <p className="uk-note source-scope" lang="en"><Copy en="Claim scope" zh="证据范围" />: {source.claimScope}</p>
+            </a>
+          </li>)}
+        </ul>
+        {country.slug === "uk" && <p><Link href="/industry/uk#uk-topic-10"><Copy en="Read UK transmission and reform boundaries" zh="阅读英国输电与改革边界" /></Link></p>}
+      </section>;
+    })}
+  </section>);
+}
+
+const relationships = [
+  {
+    title: b("Industrial delivery", "工业交付"),
+    description: b("Materials → components → subsystems → packages → marine delivery → project", "材料 → 部件 → 子系统 → 设备包 → 海工交付 → 项目"),
+  },
+  {
+    title: b("Development and permissions", "开发与许可"),
+    description: b("Rights, design, consent, grid, revenue and finance mature together. Authorities coordinate alongside the chain.", "权利、设计、许可、电网、收入与融资共同成熟，主管机关在产业链旁协调。"),
+  },
+  {
+    title: b("Power and money", "电力与资金"),
+    description: b("Physical electricity follows equipment and networks. Sales, support, imbalance and network payments follow separate rules.", "物理电流经过设备与网络，售电、支持、偏差及网络付款分别遵循规则。"),
+  },
+  {
+    title: b("Project evidence", "项目依据"),
+    description: b("Capability, R&D, announced plans, awarded scopes and operating assets are different evidence states. Country guides add context without rewriting project records.", "能力、研发、计划、已授予范围与运行资产是不同证据状态。国家指南增加背景，不改写项目记录。"),
+  },
+];
+
+export function CountryOverview() {
   return localizeServerContent(<div className="uk-guide industry-international country-landing">
     <style>{guideStyles + internationalStyles}</style>
+    <div className="country-collage">
+      <IndustryChapterFigure title={b("Fabrication, port assembly and offshore operation", "制造、港口组装与海上运行")}
+        illustration={{
+          file: "country-ecosystems-engineering-collage",
+          width: 1536,
+          height: 1024,
+          alt: b("Floating platform fabrication, a waterfront assembly port, and floating turbines at sea.", "浮式平台制造、港口组装与海上浮式风机。"),
+        }} />
+    </div>
     <section className="uk-chapter" aria-labelledby="country-overview-heading">
       <header className="uk-section-intro"><h2 id="country-overview-heading"><Copy en="Four countries at a glance" zh="四国概览" /></h2></header>
       <ul className="country-overview-list" role="list">
@@ -129,28 +182,25 @@ export function CountryOverview() {
       <CountryComparison id="compare-institutions" title={b("Institutions and commercial arrangements", "制度与商业安排")}
         headings={[b("Regulation and permissions", "监管与许可"), b("Grid and transmission", "电网与输电"), b("Electricity markets and revenue", "电力市场与收入")]}
         cells={({ comparison }) => [[4, comparison.permissions], [10, comparison.connection], [13, comparison.revenue]]} />
-      <details className="uk-evidence"><summary><Copy en="Comparison evidence and dates" zh="比较依据与日期" /></summary><h3><Copy en="United Kingdom" zh="英国" /></h3><ul className="country-source-list">{ukSources.map((s) => <li key={s.id}><a href={s.url}>{s.title}</a><small>{s.publisher} · {s.documentDate ?? <Copy en="Document date not established" zh="文件日期未确定" />} · <Copy en="Reviewed" zh="复核" /> {s.reviewedOn}</small><small className="source-scope" lang="en">{s.claimScope}</small></li>)}</ul><p><Link href="/industry/uk#uk-topic-10"><Copy en="Read UK transmission and reform boundaries" zh="阅读英国输电与改革边界" /></Link></p>{countryGuides.map((g) => <div key={g.slug}><h3><Copy {...g.name} /></h3><CountrySources ids={g.comparison.sourceIds} /></div>)}</details>
-    <section className="uk-boundary" aria-labelledby="reading-rule-heading"><h2 id="reading-rule-heading"><Copy en="Four relationships, kept separate." zh="四种关系，分别理解。" /></h2><div className="country-schematic"><div><strong><Copy en="Industrial delivery" zh="工业交付" /></strong><Copy en="Materials → components → subsystems → packages → marine delivery → project" zh="材料 → 部件 → 子系统 → 设备包 → 海工交付 → 项目" /></div><div><strong><Copy en="Development and permissions" zh="开发与许可" /></strong><Copy en="Rights, design, consent, grid, revenue and finance mature together. Authorities coordinate alongside the chain." zh="权利、设计、许可、电网、收入与融资共同成熟，主管机关在产业链旁协调。" /></div><div><strong><Copy en="Power and money" zh="电力与资金" /></strong><Copy en="Physical electricity follows equipment and networks. Sales, support, imbalance and network payments follow separate rules." zh="物理电流经过设备与网络，售电、支持、偏差及网络付款分别遵循规则。" /></div></div><p><Copy en="Capability, R&D, announced plans, awarded scopes and operating assets are different evidence states. Country guides add context without rewriting project records." zh="能力、研发、计划、已授予范围与运行资产是不同证据状态。国家指南增加背景，不改写项目记录。" /></p></section>
     </div>
-    <section className="uk-chapter" id="country-guides" aria-labelledby="country-guides-heading">
+    <section className="uk-chapter" aria-labelledby="reading-rule-heading">
       <header className="uk-section-intro">
-        <h2 id="country-guides-heading"><Copy en="Explore country guides" zh="浏览国家指南" /></h2>
-        <p><Copy en="Each guide covers the same 22 questions. A supplier may manufacture in one country, integrate in a second and deliver a project in a third." zh="各指南回答相同的 22 类问题。供应商可能在一国制造、第二国集成、第三国交付项目。" /></p>
+        <h2 id="reading-rule-heading"><Copy en="Four relationships, kept separate." zh="四种关系，分别理解。" /></h2>
       </header>
-      <div className="country-collage">
-        <IndustryChapterFigure title={b("Fabrication, port assembly and offshore operation", "制造、港口组装与海上运行")}
-          illustration={{
-            file: "country-ecosystems-engineering-collage",
-            width: 1536,
-            height: 1024,
-            alt: b("Floating platform fabrication, a waterfront assembly port, and floating turbines at sea.", "浮式平台制造、港口组装与海上浮式风机。"),
-          }} />
-      </div>
+      <ul className="country-overview-list" role="list">
+        {relationships.map(({ title, description }) => <li className="country-overview-card" key={title.en}>
+          <h3><Copy {...title} /></h3>
+          <p><Copy {...description} /></p>
+        </li>)}
+      </ul>
+    </section>
+    <section className="uk-chapter" id="country-guides" aria-label="Country guides / 国家指南">
       <div className="country-cards">{countries.map(country => <article className="country-card" key={country.slug}>
         <CountryMap country={country.slug} />
         <h3 className="country-name"><Copy {...country.name} /><CountryFlag country={country.slug} /></h3>
         <Link href={`/industry/${country.slug}`}><Copy en={`Read the ${country.name.en} guide`} zh={`阅读${country.name.zh}指南`} /> →</Link>
       </article>)}</div>
     </section>
+    <ComparisonEvidence />
   </div>);
 }

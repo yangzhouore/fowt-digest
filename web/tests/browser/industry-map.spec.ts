@@ -8,9 +8,9 @@ test("the overview shortcuts jump to five module cards with working destinations
   const shortcuts = page.getByRole("navigation", { name: /Industry modules/ }).getByRole("link");
   await expect(shortcuts).toHaveCount(5);
   const shortcutColors = await shortcuts.evaluateAll(pills => pills.map(pill => getComputedStyle(pill).backgroundColor));
-  const titleColors = await links.evaluateAll(pills => pills.slice(3).map(pill => getComputedStyle(pill).backgroundColor));
+  const titleColors = await links.evaluateAll(pills => pills.slice(4).map(pill => getComputedStyle(pill).backgroundColor));
   expect(new Set(shortcutColors).size).toBe(5);
-  expect(titleColors).toEqual(shortcutColors.slice(3));
+  expect(titleColors).toEqual(shortcutColors.slice(4));
   for (const shortcut of await shortcuts.all()) {
     const target = await shortcut.getAttribute("href");
     await shortcut.click();
@@ -92,6 +92,15 @@ test("the overview shortcuts jump to five module cards with working destinations
   await lifecycleLinks.getByText("Engineering & Manufacturing", { exact: true }).click();
   await expect(page).toHaveURL("/industry/learn/project-lifecycle#manufacturing");
   await expect(page.getByRole("region", { name: "Engineering & Manufacturing", exact: true })).toBeInViewport();
+
+  await page.goto("/industry");
+  const powerCard = page.locator("#power-market-finance");
+  await expect(powerCard.getByRole("link", { name: "Power, Market & Finance", exact: true }).getByRole("img")).toHaveCount(1);
+  const powerLinks = powerCard.getByRole("navigation", { name: /Power, market and finance sectors/ }).getByRole("link");
+  await expect(powerLinks).toHaveCount(5);
+  await powerLinks.getByText("Revenue Support & Policy", { exact: true }).click();
+  await expect(page).toHaveURL("/industry/learn/power-market-finance#revenue-support-policy");
+  await expect(page.getByRole("region", { name: "Revenue Support & Policy", exact: true })).toBeInViewport();
 
   for (const { href, name } of destinations) {
     await page.goto(href);

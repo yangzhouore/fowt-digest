@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { countryEcosystemsPath, industryModules } from "../../data/industry/learning-modules";
 import { lifecycleSectors } from "../../data/industry/lifecycle-sectors";
+import { powerSectors } from "../../data/industry/learning-power";
 import { supplySectors } from "../../data/industry/supply-sectors";
 import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
 import { IndustryModuleImage } from "./industry-module-image";
@@ -41,7 +42,7 @@ export default function IndustryPage() {
         {industryModules.map((module) => {
           const href = `/industry/learn/${module.slug}`;
           const image = <IndustryModuleImage module={module.slug} />;
-          const hasChapterShortcuts = module.slug === "technology" || module.slug === "supply-chain" || module.slug === "project-lifecycle";
+          const hasChapterShortcuts = module.slug === "technology" || module.slug === "supply-chain" || module.slug === "project-lifecycle" || module.slug === "power-market-finance";
           return (
             <li className={styles.card} id={module.slug} tabIndex={-1} aria-labelledby={`${module.slug}-title`} key={module.slug}>
               {hasChapterShortcuts ? (
@@ -71,6 +72,11 @@ export default function IndustryPage() {
               {module.slug === "project-lifecycle" && <IndustryChapterShortcuts
                 label="Project lifecycle sectors / 项目生命周期板块"
                 chapters={lifecycleSectors}
+                pathname={href}
+              />}
+              {module.slug === "power-market-finance" && <IndustryChapterShortcuts
+                label="Power, market and finance sectors / 电力、市场与融资板块"
+                chapters={powerSectors}
                 pathname={href}
               />}
               {!hasChapterShortcuts && (

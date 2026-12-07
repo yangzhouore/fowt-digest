@@ -47,7 +47,7 @@ export default async function LearningPage({ params }: Props) {
       <h1><Copy {...entry.title} /></h1>
       <p><Copy {...entry.intro} /></p>
     </header>
-    {entry.slug !== "technology" && entry.slug !== "supply-chain" && moduleNav}
+    {entry.slug !== "technology" && entry.slug !== "supply-chain" && entry.slug !== "project-lifecycle" && moduleNav}
     <Content />
   </main>;
 }

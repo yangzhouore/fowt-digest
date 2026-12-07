@@ -88,7 +88,7 @@ test("the overview shortcuts jump to five module cards with working destinations
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     const moduleNav = page.getByRole("navigation", { name: "Industry Map", exact: true });
-    if (href.endsWith("/technology") || href.endsWith("/supply-chain")) await expect(moduleNav).toHaveCount(0);
+    if (href.endsWith("/technology") || href.endsWith("/supply-chain") || href.endsWith("/project-lifecycle")) await expect(moduleNav).toHaveCount(0);
     else await expect(moduleNav.locator("[aria-current='page']")).toHaveAttribute("href", href);
   }
 });

@@ -31,6 +31,7 @@ const lifecycleZh = lifecycleTopic.content.zh.find(block => block.type === "tabl
 
 export function Lifecycle() {
   return <>
+    <IndustryChapterShortcuts label="Project lifecycle sectors / 项目生命周期板块" chapters={lifecycleSectors} />
     <IndustryChapterFigure illustration={overviewImage} title={b("Project Lifecycle", "项目生命周期")} />
     <p className={styles.principle}>
       <Copy
@@ -38,7 +39,6 @@ export function Lifecycle() {
         zh="示意图概述了七个阶段。下方将工作归纳为五个板块，便于阅读。在实际项目中，勘测、设计、审批、采购等工作往往交叉推进。"
       />
     </p>
-    <IndustryChapterShortcuts label="Project lifecycle sectors / 项目生命周期板块" chapters={lifecycleSectors} />
     {lifecycleSectors.map(sector => (
       <section id={sector.id} className={styles.chapter} aria-labelledby={`${sector.id}-heading`} tabIndex={-1} key={sector.id}>
         <header id={legacyAnchors[sector.id]}>

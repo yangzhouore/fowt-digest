@@ -12,6 +12,21 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
 test("bottom-up chain keeps coordination alongside delivery and opens by keyboard", async ({ page }) => {
   await page.goto("/industry/uk");
   await expect(page.getByRole("heading", { level: 1, name: "From materials to megawatt-hours." })).toBeVisible();
+  const countryCards = page.getByRole("navigation", { name: /Industry country guides/ }).getByRole("link");
+  await expect(countryCards).toHaveCount(4);
+  for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
+    await expect(countryCards.nth(index)).toHaveAttribute("href", `/industry/${country}`);
+  }
+  await expect(countryCards.first()).toHaveAttribute("aria-current", "page");
+  await countryCards.nth(1).press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(countryCards.nth(1)).toBeFocused();
+  await expect(countryCards.nth(1)).toHaveCSS("background-image", /linear-gradient/);
+  const sections = page.getByRole("navigation", { name: /Country guide sections/ });
+  await expect(sections.getByRole("link")).toHaveCount(6);
+  await sections.getByRole("link", { name: "Industry & Supply Chain" }).click();
+  await expect(page.locator("#uk-machine")).toBeFocused();
+  await page.goto("/industry/uk");
   await page.screenshot({ path: "test-results/uk-industry-hero-desktop.png" });
   await expect(page.getByRole("heading", { name: "Permissions and coordination · alongside", exact: true })).toBeVisible();
   const materials = page.locator(".uk-tier").first();

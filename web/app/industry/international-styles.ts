@@ -30,8 +30,8 @@ export const internationalStyles = `
 .industry-international .country-key-points { padding-inline-start:var(--space-5); }
 .industry-international .country-cross-links { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-4); padding-inline-start:0; list-style:none; font-size:var(--text-ui); }
 .industry-international .country-overview-list { display:grid; gap:var(--space-4); margin:0; padding:0; list-style:none; }
-.industry-international .country-overview-card { display:grid; gap:var(--space-2); padding:var(--space-4); color:var(--ink); text-decoration:none; border:var(--border-width) solid var(--border); border-radius:var(--radius-panel); background:var(--surface); }
-.industry-international a.country-overview-card:is(:hover,:focus-visible,:active) { border-color:transparent; background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--interactive-surface-border) border-box; }
+.industry-international .country-overview-card { display:grid; gap:var(--space-2); padding:var(--space-4); color:var(--ink); text-decoration:none; border:var(--border-width) solid var(--border); border-radius:var(--radius-panel); background:var(--country-card-fill,var(--surface)); }
+.industry-international a.country-overview-card:is(:hover,:focus-visible,:active) { border-color:transparent; background:linear-gradient(var(--country-card-fill,var(--surface)),var(--country-card-fill,var(--surface))) padding-box,var(--interactive-surface-border) border-box; }
 .industry-international .country-overview-card :is(figure,h3,p) { margin:0; }
 .industry-international .country-overview-card h3 { font-size:var(--text-card-title); line-height:var(--leading-card); }
 .industry-international .country-overview-card figcaption { margin-top:var(--space-2); }
@@ -40,7 +40,8 @@ export const internationalStyles = `
 .industry-international .country-evidence-title { color:var(--accent); text-decoration:underline; font-weight:600; }
 .industry-international .country-reader-nav a { display:inline-flex; align-items:center; min-block-size:var(--control-height); }
 .industry-international .country-collage { max-inline-size:640px; margin-block-end:var(--space-6); }
-.country-landing .country-guide-arrow { margin-inline-start:auto; color:var(--accent); }
+.industry-international .country-guide-name { font-size:var(--text-card-title); line-height:var(--leading-card); font-weight:600; }
+.industry-international .country-guide-arrow { margin-inline-start:auto; color:var(--accent); }
 .industry-international :is(.uk-topic,.uk-chain,.uk-organisation-card,[id$="-topic-01"]) { scroll-margin-block-start:var(--space-5); }
 .industry-international .country-source-list { margin:0; padding-left:18px; }
 .industry-international .country-source-list li { padding-bottom:12px; overflow-wrap:anywhere; }

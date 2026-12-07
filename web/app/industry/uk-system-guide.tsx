@@ -1,9 +1,12 @@
 import { localizeServerContent } from "../i18n/server-content";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { countryEcosystemsPath } from "../../data/industry/learning-modules";
 import guideData from "../../data/industry/uk-system-guide.json";
 import { assertUKGuide, type GuideBlock, type GuideTopic } from "../../data/industry/uk-guide-validator";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
+import { CountryGuideCards } from "./country-navigation";
+import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
 import { MachineDiagram } from "./machine-diagram";
 import { guideStyles } from "./uk-guide-styles";
 import { internationalStyles } from "./international-styles";
@@ -143,23 +146,30 @@ function IndustrialChain() {
 }
 
 export function UKSystemGuide() {
-  return localizeServerContent(<div className="uk-guide industry-international"><style>{guideStyles + internationalStyles}</style>
+  return localizeServerContent(<div className="uk-guide industry-international uk-field-guide"><style>{guideStyles + internationalStyles}</style>
+    <nav className="uk-country-switcher" aria-label="Industry country guides / 各国行业指南">
+      <CountryGuideCards active="uk" />
+    </nav>
     <header className="uk-hero"><p className="uk-eyebrow"><Copy en="Industry Map / UK field guide" zh="产业图谱／英国系统指南" /></p>
       <h1><Copy en="From materials to megawatt-hours." zh="从材料到兆瓦时。" /></h1>
       <p className="uk-lead"><Copy en="A floating wind farm is a machine, a development project and an electricity business. See how the UK system fits together—and who is responsible at each interface." zh="浮式风电场既是一套机器，也是一个开发项目和电力业务。了解英国体系如何衔接，以及每个接口由谁负责。" /></p>
       <div className="uk-hero-bottom"><p><Copy en="UK supply chain · GB electricity system and market" zh="英国供应链 · GB 电力系统与市场" /><br /><Copy en="Evidence reviewed" zh="证据复核" /> <time dateTime={guide.reviewedOn}>{guide.reviewedOn}</time></p><a href="#uk-chain"><Copy en="Start with the complete chain" zh="从完整产业链开始" /> ↓</a></div>
     </header>
-    <CountryReadingIndex country="uk" topics={guide.topics} />
+    <CountryReadingIndex country="uk" topics={guide.topics} shortcuts={<IndustryChapterShortcuts
+      label="Country guide sections / 国家指南章节"
+      chapters={countrySections.map(({ id, title }) => ({ id: `uk-${id}`, title }))} />} />
     <CountryGuideSection country="uk" section={countrySections[0]}>
       <p className="country-essential"><Copy en="Seabed rights, construction consent, revenue support and the investment decision are separate. The electricity-market guide covers Great Britain. Northern Ireland has separate arrangements." zh="海床权利、建设许可、收入支持和投资决定相互独立。电力市场指南覆盖大不列颠，北爱尔兰另有安排。" /></p>
+      <ul className="country-overview-list" role="list">{[
+        ["uk-actors", "Equipment", "设备", "Who supplies what?", "谁交付什么？"],
+        ["uk-develop", "Development", "开发", "What must be ready?", "哪些条件须就绪？"],
+        ["uk-topic-04", "Permissions", "许可", "Who can authorise it?", "谁有权批准？"],
+        ["uk-power", "Power & money", "电力与资金", "Where does each flow go?", "两种流向各去哪里？"],
+      ].map(([id, en, zh, question, questionZh]) => <li key={id}><a className="country-overview-card" href={`#${id}`}>
+        <h3><Copy en={en} zh={zh} /></h3><p><Copy en={question} zh={questionZh} /></p>
+      </a></li>)}</ul>
       <p><a href="#uk-topic-18"><Copy en="See dated examples of activity" zh="查看有日期的活动案例" /></a></p>
-    <p className="uk-note"><Link href="/companies"><Copy en="Company reference" zh="企业参考目录" /></Link></p>
-    <div className="uk-lenses">{[
-      ["01", "Equipment", "设备", "Who supplies what?", "谁交付什么？"],
-      ["02", "Development", "开发", "What must be ready?", "哪些条件须就绪？"],
-      ["03", "Permissions", "许可", "Who can authorise it?", "谁有权批准？"],
-      ["04", "Power & money", "电力与资金", "Where does each flow go?", "两种流向各去哪里？"],
-    ].map(([number, en, zh, question, questionZh]) => <div key={number}><span>{number}</span><h2><Copy en={en} zh={zh} /></h2><p><Copy en={question} zh={questionZh} /></p></div>)}</div>
+      <p className="uk-note"><Link href="/companies"><Copy en="Company reference" zh="企业参考目录" /></Link></p>
     </CountryGuideSection>
     {countrySections.slice(1).map(section => <CountryGuideSection country="uk" section={section} key={section.id}>
       <p className="country-essential"><Copy {...chapters.find(chapter => chapter.id === section.id)!.intro} /></p>
@@ -178,6 +188,10 @@ export function UKSystemGuide() {
     <aside className="uk-boundary"><h2><Copy en="How to read the evidence" zh="如何理解证据" /></h2><div className="uk-kinds">{Object.entries(labels).map(([id, label]) => <span key={id}><Copy {...label} /></span>)}</div>
       <p><Copy en="Sources and dates sit inside each topic. An example is not a claim about every project. Plans, contracts and operating assets are different states. Our engineering interpretations explain dependencies; they do not update project assessments." zh="各主题内提供来源和日期。个别例子不代表所有项目。计划、合同和运行资产属于不同状态。工程解读解释依赖关系，不更新项目评估。" /></p>
       <p><Copy en="The market guide covers Great Britain; Northern Ireland has separate arrangements. This representative map is not a complete supplier register. Source titles and proper names remain in their original language." zh="市场说明覆盖大不列颠，北爱尔兰另有安排。代表性图谱不是完整供应商名录。来源标题与专有名称保留原文。" /></p>
+      <div className="country-links">
+        <Link href="/industry"><Copy en="Industry Map" zh="产业图谱" /></Link>
+        <Link href={`${countryEcosystemsPath}#country-comparison`}><Copy en="Compare countries" zh="国家比较" /></Link>
+      </div>
     </aside>
   </div>);
 }

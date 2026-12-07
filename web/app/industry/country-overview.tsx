@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { countryGuides, countrySources } from "../../data/industry/country-guides";
 import { bilingual as b } from "../../data/industry/learning-modules";
@@ -7,6 +6,7 @@ import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { localizeServerContent } from "../i18n/server-content";
 import { CountryEcosystemImage } from "./industry-module-image";
 import { IndustryChapterFigure } from "./industry-chapter-figure";
+import { CountryFlag, CountryGuideCards } from "./country-navigation";
 import { questionId } from "./country-reading-index";
 import { guideStyles } from "./uk-guide-styles";
 import { internationalStyles } from "./international-styles";
@@ -52,12 +52,6 @@ const industryActivity = {
     [19, b("Developers, offshore contractors, turbine makers, research institutes and cable firms appear in different roles.", "开发商、海工承包商、风机制造商、研究机构和海缆企业承担不同职责。")],
   ],
 } satisfies Record<Country, readonly Cell[]>;
-
-const countryFlagCodes = { uk: "gb", germany: "de", norway: "no", china: "cn" } satisfies Record<Country, string>;
-
-function CountryFlag({ country }: { country: Country }) {
-  return <Image src={`/flags/${countryFlagCodes[country]}.svg`} alt="" width={24} height={18} />;
-}
 
 function CountryComparison({ id, title, headings, cells }: {
   id: string;
@@ -190,16 +184,7 @@ export function CountryOverview() {
       <header className="uk-section-intro">
         <h2 id="country-guides-heading"><Copy en="Country guides" zh="国家指南" /></h2>
       </header>
-      <ul className="country-overview-list" role="list">
-        {countries.map(country => <li key={country.slug}>
-          <Link className="country-overview-card" href={`/industry/${country.slug}`}>
-            <h3 className="country-name">
-              <Copy {...country.name} /><CountryFlag country={country.slug} />
-              <span className="country-guide-arrow" aria-hidden="true">→</span>
-            </h3>
-          </Link>
-        </li>)}
-      </ul>
+      <CountryGuideCards />
     </section>
     <ComparisonEvidence />
   </div>);

@@ -17,12 +17,12 @@ export const defaultCountryTopics = new Set([4, 11, 18, 21]);
 
 type Question = { number: number; title: ReturnType<typeof b> };
 
-export function CountryReadingIndex({ country, topics }: { country: string; topics: readonly Question[] }) {
+export function CountryReadingIndex({ country, topics, shortcuts }: { country: string; topics: readonly Question[]; shortcuts?: ReactNode }) {
   return <>
     <CountryDeepLinks country={country} />
-    <nav className="uk-chapter-nav country-reader-nav" aria-label="Country guide sections / 国家指南章节">
+    {shortcuts ?? <nav className="uk-chapter-nav country-reader-nav" aria-label="Country guide sections / 国家指南章节">
       {countrySections.map(section => <a key={section.id} href={`#${country}-${section.id}`}><Copy {...section.title} /></a>)}
-    </nav>
+    </nav>}
     <details className="uk-evidence country-question-index">
       <summary><Copy en="All 22 research questions" zh="全部 22 个研究问题" /></summary>
       <ol>

@@ -7,6 +7,12 @@ const reference = (href: string, label: ReturnType<typeof b>) => ({ href, label 
 export const lifecycleSectors = [
   {
     id: "development",
+    illustration: {
+      file: "project-lifecycle-development-and-consenting",
+      width: 1672,
+      height: 941,
+      alt: b("Site selection, wind assessment, seabed surveys, environmental assessment and permitting lead to site rights, survey data and approvals.", "示意图涵盖选址、风资源评估、海床调查、环境评估及许可，主要成果包括场址权利、调查数据和审批。"),
+    },
     title: b("Development & Consenting", "开发与许可"),
     overview: b(
       "The developer checks whether a site can support a wind farm and how the project could connect to the grid. Survey results help refine the layout and explain potential effects to communities and authorities. Seabed rights and permission to build are separate decisions.",
@@ -33,6 +39,12 @@ export const lifecycleSectors = [
   },
   {
     id: "investment",
+    illustration: {
+      file: "project-lifecycle-commercial-and-investment",
+      width: 1672,
+      height: 941,
+      alt: b("Business case, revenue strategy, contracting and financing inform the final investment decision.", "示意图展示商业论证、收入策略、采购合同和项目融资如何支持最终投资决策。"),
+    },
     title: b("Commercial & Investment", "商业与投资"),
     overview: b(
       "The project team brings together expected revenue, delivery costs and risks to decide whether the project can be funded. The investment decision commits capital when sponsors judge that the project and its outstanding conditions are manageable.",
@@ -59,6 +71,12 @@ export const lifecycleSectors = [
   },
   {
     id: "manufacturing",
+    illustration: {
+      file: "project-lifecycle-engineering-and-manufacturing",
+      width: 1672,
+      height: 941,
+      alt: b("Concept selection, engineering, procurement and fabrication produce approved designs, manufactured equipment and compliance records.", "示意图涵盖概念选择、工程设计、采购和制造，成果包括获批设计、制成设备及合规记录。"),
+    },
     title: b("Engineering & Manufacturing", "工程与制造"),
     overview: b(
       "Engineers turn a preferred concept into designs that suppliers can build and inspect. They coordinate the connections between the turbine, floating platform, moorings and electrical systems so the equipment can be assembled and delivered together.",
@@ -86,6 +104,12 @@ export const lifecycleSectors = [
   },
   {
     id: "installation",
+    illustration: {
+      file: "project-lifecycle-installation-and-commissioning",
+      width: 1672,
+      height: 941,
+      alt: b("Port integration, mooring and cable installation, tow-out, hook-up and testing prepare the floating units for handover.", "示意图涵盖港口集成、系泊和海缆安装、拖航、连接及调试，最终完成机组移交检查。"),
+    },
     title: b("Installation & Commissioning", "安装与调试"),
     overview: b(
       "Teams assemble and check the floating units at port while marine contractors prepare the offshore site. After tow-out and connection, commissioning tests show whether the equipment can be energised safely and handed over for operation.",
@@ -113,6 +137,12 @@ export const lifecycleSectors = [
   },
   {
     id: "operations",
+    illustration: {
+      file: "project-lifecycle-operations-and-decommissioning",
+      width: 1672,
+      height: 941,
+      alt: b("Condition monitoring, maintenance, repairs and asset management support operation through to decommissioning, recycling and site restoration.", "示意图涵盖状态监测、维护、维修及资产管理，并延伸至退役、回收与场址恢复。"),
+    },
     title: b("Operations & Decommissioning", "运营与退役"),
     overview: b(
       "Once in service, the wind farm exports electricity while the operator keeps the turbines and offshore systems safe and available. End-of-life planning begins during development and guides eventual removal, recycling and any site obligations.",

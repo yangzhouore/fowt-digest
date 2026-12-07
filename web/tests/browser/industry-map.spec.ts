@@ -140,7 +140,12 @@ test("the lifecycle preserves its overview, five sector shortcuts and all 17 ori
 
     const sector = page.locator(`section#${id}`);
     await expect(sector).toBeFocused();
-    await expect(sector.locator("header p")).toBeVisible();
+    await expect(sector.locator(":scope > p")).toBeVisible();
+    const figure = sector.locator("header figure");
+    await expect(figure.getByRole("link")).toHaveAttribute("href", /^\/editorial\/industry\/project-lifecycle-.+\.png$/);
+    const image = figure.getByRole("img");
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(sector.getByRole("heading", { name: "Key activities" })).toBeVisible();
     await expect(sector.getByRole("heading", { name: "Key participants" })).toBeVisible();
     await expect(sector.getByRole("heading", { name: "Key deliverables" })).toBeVisible();
@@ -184,7 +189,7 @@ test("lifecycle navigation and legacy anchors remain usable in mobile Chinese", 
   for (const [legacy, current] of [["engineering", "manufacturing"], ["decommissioning", "operations"]]) {
     await page.goto(`${route}#${legacy}`);
     await expect(page.locator(`section#${current} #${legacy}`)).toHaveCount(1);
-    await expect(page.locator(`section#${current} h2`)).toBeInViewport();
+    await expect(page.locator(`section#${current} header img`)).toBeInViewport();
   }
 });
 

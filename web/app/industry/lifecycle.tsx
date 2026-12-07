@@ -41,10 +41,11 @@ export function Lifecycle() {
     <IndustryChapterShortcuts label="Project lifecycle sectors / 项目生命周期板块" chapters={lifecycleSectors} />
     {lifecycleSectors.map(sector => (
       <section id={sector.id} className={styles.chapter} aria-labelledby={`${sector.id}-heading`} tabIndex={-1} key={sector.id}>
-        <header id={legacyAnchors[sector.id]} className={styles.principle}>
-          <h2 id={`${sector.id}-heading`}><Copy {...sector.title} /></h2>
-          <p><Copy {...sector.overview} /></p>
+        <header id={legacyAnchors[sector.id]}>
+          <h2 className="context-sr-only" id={`${sector.id}-heading`}><Copy {...sector.title} /></h2>
+          <IndustryChapterFigure illustration={sector.illustration} title={sector.title} />
         </header>
+        <p className={styles.principle}><Copy {...sector.overview} /></p>
         <div>
           <h3><Copy en="Key activities" zh="主要活动" /></h3>
           <dl className={styles.cardGrid}>

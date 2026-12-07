@@ -7,7 +7,7 @@ import { assertUKGuide, type GuideBlock, type GuideTopic } from "../../data/indu
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { CountryGuideCards } from "./country-navigation";
 import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
-import { MachineDiagram } from "./machine-diagram";
+import { IndustryChapterFigure } from "./industry-chapter-figure";
 import { guideStyles } from "./uk-guide-styles";
 import { internationalStyles } from "./international-styles";
 import { CountryChapterCrossLinks, CountryGuideSection, CountryReadingIndex, countrySections, defaultCountryTopics, questionId } from "./country-reading-index";
@@ -174,7 +174,21 @@ export function UKSystemGuide() {
     {countrySections.slice(1).map(section => <CountryGuideSection country="uk" section={section} key={section.id}>
       <p className="country-essential"><Copy {...chapters.find(chapter => chapter.id === section.id)!.intro} /></p>
       {section.id === "machine" && <IndustrialChain />}
-      {section.id === "machine" && <MachineDiagram />}
+      {section.id === "machine" && <IndustryChapterFigure
+        title={{ en: "Turbine, floater, mooring and cable interfaces", zh: "风机、浮体、系泊和海缆接口" }}
+        illustration={{
+          file: "uk-turbine-floater-mooring-cable",
+          width: 1448,
+          height: 1086,
+          alt: {
+            en: "Turbine on a semi-submersible floater. Mooring lines lead to seabed anchors. A separate dynamic power cable leaves the floater at a bend stiffener, forms a lazy wave supported by buoyancy modules, then touches down and continues to the array.",
+            zh: "风机安装在半潜式浮体上，系泊线连接海床锚。独立的动态电缆从浮体的弯曲加强器处引出，由浮力模块支撑形成懒波段，触及海床后继续接入阵列。",
+          },
+        }}
+        note={{
+          en: "Conceptual interface schematic. Moorings carry station-keeping loads. The cable carries electricity and must tolerate motion.",
+          zh: "接口概念示意图。系泊承担定位载荷，海缆输送电力并承受运动。",
+        }} />}
       {section.id === "develop" && <div className="uk-decision-map"><p><Copy en="Parallel development workstreams" zh="并行开发工作线" /></p><div><span><Copy en="Rights + consent" zh="权利＋许可" /></span><span><Copy en="Design + supply chain" zh="设计＋供应链" /></span><span><Copy en="Grid + revenue + finance" zh="电网＋收入＋资金" /></span></div><strong>↓ <Copy en="Investment decision → construction → operation" zh="投资决定 → 建造 → 运行" /></strong><p className="uk-note"><Copy en="FID is an investor decision, not a universal regulatory certificate. Workstreams overlap; unresolved conditions still need owners and closure plans." zh="FID 是投资者决定，不是统一监管证书。工作相互重叠，未解决条件仍须有人负责并有落实计划。" /></p></div>}
       {section.id === "power" && <div className="uk-power-lanes"><div><p className="uk-eyebrow"><Copy en="Physical path" zh="物理路径" /></p><p><Copy en="Wind → rotor → generator → converter / transformer → array → export → grid → demand" zh="风 → 转子 → 发电机 → 变流／变压 → 阵列 → 送出 → 电网 → 需求" /></p></div><div><p className="uk-eyebrow"><Copy en="Commercial path" zh="商业路径" /></p><p><Copy en="Power buyer → generator · LCCC ↔ generator · imbalance settlement and network charges separately" zh="购电方 → 发电商 · LCCC ↔ 发电商 · 偏差结算及网络费用分开" /></p></div><p className="uk-note"><Copy en="The walkthrough is illustrative: it does not trace individual electrons or assume that 1 MWh reaches the customer without losses." zh="这是解释性示例，不追踪单个电子，也不假设 1 MWh 无损耗到达用户。" /></p></div>}
       {section.id === "power" && <ul className="country-essential country-key-points">

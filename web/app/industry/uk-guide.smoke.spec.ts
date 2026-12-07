@@ -95,16 +95,19 @@ test("Chinese mobile guide stays readable in dark theme with isolated table scro
   await expect(page).toHaveURL(/#uk-chain$/);
 });
 
-test("machine schematic has text alternatives and readable mobile scrolling", async ({ page }) => {
+test("machine illustration fits mobile and opens at full size by keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto("/industry/uk#uk-machine");
-  const diagram = page.locator(".uk-machine");
-  await expect(diagram.getByRole("img", { name: /Turbine, floater, mooring and cable interfaces/ })).toBeVisible();
+  const diagram = page.locator("#uk-machine > figure");
+  const artwork = diagram.getByRole("img", { name: /Turbine on a semi-submersible floater/ });
+  await artwork.scrollIntoViewIfNeeded();
+  await expect.poll(() => artwork.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
   await expect(diagram.getByText(/Moorings carry station-keeping loads/)).toBeVisible();
-  const viewport = diagram.locator(".uk-machine-scroll");
-  await viewport.focus(); await page.keyboard.press("ArrowRight");
-  await expect.poll(() => viewport.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   const cable = page.locator("#uk-topic-07"); await cable.locator(":scope > summary").click();
   await expect(cable.getByText(/power cable is not a substitute mooring line/)).toBeVisible();
   await diagram.scrollIntoViewIfNeeded(); await page.screenshot({ path: "test-results/uk-industry-machine-mobile.png" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const fullSize = diagram.getByRole("link", { name: /Open full-size illustration/ });
+  await fullSize.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/editorial\/industry\/uk-turbine-floater-mooring-cable\.png$/);
 });

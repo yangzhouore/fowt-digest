@@ -12,9 +12,10 @@ export type ChapterIllustration = {
   alt: { en: string; zh: string };
 };
 
-export function IndustryChapterFigure({ illustration, title }: {
+export function IndustryChapterFigure({ illustration, title, note }: {
   illustration: ChapterIllustration;
   title: ChapterIllustration["alt"];
+  note?: ChapterIllustration["alt"];
 }) {
   const { language } = useLanguage();
   const path = `/editorial/industry/${illustration.file}.png`;
@@ -29,6 +30,7 @@ export function IndustryChapterFigure({ illustration, title }: {
         alt={illustration.alt[language]} loading="lazy" />
     </a>
     <figcaption className={styles.caption}>
+      {note && <><Copy {...note} /><br /></>}
       <Copy en="User-supplied conceptual illustration. Select the image to open it at full size."
         zh="用户提供的概念示意图。选择图片可查看全尺寸。" />
     </figcaption>

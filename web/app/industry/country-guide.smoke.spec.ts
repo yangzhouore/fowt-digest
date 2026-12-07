@@ -55,8 +55,7 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(sourceCard).toHaveCSS("background-image", /linear-gradient/);
   await expect(sourceCard).toHaveCSS("outline-width", "2px");
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
-  await page.goto("/industry");
-  await page.getByRole("link", { name: "Company directory", exact: true }).click();
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Companies", exact: true }).click();
   await expect(page).toHaveURL("/companies");
   await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
   const projects = page.getByRole("region", { name: "Related Projects" });

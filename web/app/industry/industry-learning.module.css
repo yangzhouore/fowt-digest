@@ -127,28 +127,3 @@
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
 }
-
-.pathNav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  font-size: var(--text-ui);
-}
-
-.pathNav [aria-current="page"] {
-  color: var(--ink);
-  font-weight: 650;
-}
-
-.legacy {
-  color: var(--muted);
-  font-size: var(--text-ui);
-}
-
-.legacy summary {
-  cursor: pointer;
-}
-
-.legacy .pathNav {
-  margin-block-start: var(--space-2);
-}

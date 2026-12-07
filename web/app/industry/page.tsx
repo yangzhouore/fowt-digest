@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import { countryEcosystemsPath, industryModules } from "../../data/industry/learning-modules";
+import { industryModules } from "../../data/industry/learning-modules";
 import { lifecycleSectors } from "../../data/industry/lifecycle-sectors";
 import { powerSectors } from "../../data/industry/learning-power";
 import { supplySectors } from "../../data/industry/supply-sectors";
@@ -67,26 +67,10 @@ export default function IndustryPage() {
                 chapters={powerSectors}
                 pathname={href}
               />}
-              {module.slug === "country-ecosystems" && <nav className={styles.pathNav} aria-label="Country Ecosystems paths / 国家产业生态入口">
-                <Link href={`${href}#country-comparison`}><Copy en="Compare countries" zh="比较各国" /></Link>
-                <Link href={`${href}#country-guides`}><Copy en="Explore country guides" zh="浏览国家指南" /></Link>
-              </nav>}
             </li>
           );
         })}
       </ol>
-      <div className={styles.pathNav}>
-        <Link id="country-comparison" href={`${countryEcosystemsPath}#country-comparison`}><Copy en="Country comparison" zh="国家比较" /></Link>
-        <Link href="/companies"><Copy en="Company directory" zh="企业目录" /></Link>
-      </div>
-      <details className={styles.legacy}>
-        <summary><Copy en="Looking for the earlier UK chapter links?" zh="寻找原英国章节链接？" /></summary>
-        <div className={styles.pathNav}>
-          {[["chain", "Complete chain", "完整产业链"], ["machine", "Machine", "机器"], ["develop", "Development", "开发"], ["power", "Power and money", "电力与资金"], ["actors", "UK actors", "英国主体"], ["risks", "Risks", "风险"]].map(([id, en, zh]) => (
-            <Link id={`uk-${id}`} href={`/industry/uk#uk-${id}`} key={id}><Copy en={en} zh={zh} /></Link>
-          ))}
-        </div>
-      </details>
     </main>
   );
 }

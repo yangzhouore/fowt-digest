@@ -159,12 +159,12 @@ test("every company listed in the directory renders a static profile", async ({ 
   }
 });
 
-test("Industry links to the Companies directory and sparse timelines retain reviewed evidence", async ({ page, request }) => {
+test("Primary navigation connects Industry to the Companies directory and reviewed evidence remains visible", async ({ page, request }) => {
   await page.goto("/industry");
   await expect(page.locator("main h2 a[href^='/industry/learn/']")).toHaveCount(5);
-  await expect(page.getByText("Looking for the earlier UK chapter links?")).toBeVisible();
+  await expect(page.locator("main > ol:last-child > li#country-ecosystems:last-child").getByRole("link")).toHaveCount(1);
   await expect(page.locator("#industry-catalogue, .industry-stage, .industry-world-map")).toHaveCount(0);
-  await page.getByRole("link", { name: "Company directory", exact: true }).click();
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Companies", exact: true }).click();
   await expect(page).toHaveURL("/companies");
   await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();
   await expect(page).toHaveURL("/companies/equinor");

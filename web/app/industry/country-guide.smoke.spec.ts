@@ -12,6 +12,8 @@ const test = base.extend<{ errors: void }>({ errors: [async ({ page }, use) => {
 test("overview connects four guides, comparison evidence and company project cards", async ({ page }) => {
   await page.goto("/industry/learn/country-ecosystems");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
+  await expect(page.getByRole("main").getByRole("navigation")).toHaveCount(0);
+  await expect(page.locator("#country-comparison > :first-child").getByRole("heading", { level: 2 })).toHaveText("Industry and project activity");
   const overviewCards = page.locator(".country-overview-card");
   await expect(overviewCards).toHaveCount(4);
   for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
@@ -39,7 +41,7 @@ test("overview connects four guides, comparison evidence and company project car
   const evidence = page.locator("#country-comparison .uk-evidence");
   await evidence.locator(":scope > summary").click();
   await expect(evidence.getByText(/First reading and committee referral/)).toBeVisible();
-  await page.getByRole("link", { name: "Industry Map", exact: true }).last().click();
+  await page.goto("/industry");
   await page.getByRole("link", { name: "Company directory", exact: true }).click();
   await expect(page).toHaveURL("/companies");
   await page.getByRole("region", { name: "Company directory" }).getByRole("link", { name: "Equinor", exact: true }).click();

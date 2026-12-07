@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { industryModules } from "../../../../data/industry/learning-modules";
 import { LocalizedCopy as Copy } from "../../../i18n/localized-copy";
@@ -37,17 +36,12 @@ export default async function LearningPage({ params }: Props) {
   const entry = industryModules.find(({ slug }) => slug === sector);
   if (!entry) notFound();
   const Content = sections[entry.slug];
-  const moduleNav = <nav className={styles.pathNav} aria-label="Industry Map">
-    <Link href="/industry"><Copy en="Industry Map" zh="产业图谱" /></Link>
-    {industryModules.map(({ slug, title }) => <Link key={slug} href={`/industry/learn/${slug}`} aria-current={slug === sector ? "page" : undefined}><Copy {...title} /></Link>)}
-  </nav>;
 
   return <main className={styles.page}>
     <header className={styles.intro}>
       <h1><Copy {...entry.title} /></h1>
       <p><Copy {...entry.intro} /></p>
     </header>
-    {entry.slug !== "technology" && entry.slug !== "supply-chain" && entry.slug !== "project-lifecycle" && entry.slug !== "power-market-finance" && moduleNav}
     <Content />
   </main>;
 }

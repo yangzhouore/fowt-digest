@@ -20,10 +20,11 @@ export const internationalStyles = `
 .country-landing { min-inline-size:0; inline-size:100%; }
 .country-landing .uk-chapter { padding-inline:0; }
 .industry-international .country-review { display:block; margin-block-start:var(--space-1); }
-.industry-international .country-comparison-group { margin-block:var(--space-5); }
+.industry-international .country-comparison-group + :is(.country-comparison-group,.uk-evidence) { margin-block-start:var(--space-5); }
+.industry-international .country-comparison-group > h2 { margin:0; font-size:var(--text-section-title); font-weight:600; letter-spacing:normal; line-height:var(--leading-section); }
 .industry-international .country-rows { display:grid; gap:var(--space-3); list-style:none; margin:var(--space-3) 0 0; padding:0; }
 .industry-international .country-row { display:grid; gap:var(--space-3); padding:var(--space-4); background:var(--surface); border:var(--border-width) solid var(--border); border-radius:var(--radius-panel); }
-.industry-international .country-row h4 { margin:0; font-size:var(--text-card-title); line-height:var(--leading-card); }
+.industry-international .country-row h3 { margin:0; font-size:var(--text-card-title); line-height:var(--leading-card); }
 .industry-international .country-row dl { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-3); margin:0; }
 .industry-international .country-name { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); }
 .industry-international .country-name img { flex:none; object-fit:contain; }

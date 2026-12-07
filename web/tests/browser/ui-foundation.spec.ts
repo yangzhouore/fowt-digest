@@ -103,7 +103,7 @@ async function expectFocusRing(surface: Locator) {
 
 test("Industry uses shared title roles and reserves rainbow for country links", async ({ page }) => {
   await page.goto("/industry/learn/country-ecosystems");
-  await expect(page.locator("#comparison-heading")).toHaveCSS("font-size", "24px");
+  await expect(page.locator("#compare-industry")).toHaveCSS("font-size", "24px");
   const country = page.locator(".country-card").first();
   await expect(country.getByRole("heading")).toHaveCSS("font-size", "20px");
   await expect(country).toHaveCSS("background-image", "none");

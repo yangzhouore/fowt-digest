@@ -97,7 +97,7 @@ test("the overview shortcuts jump to five module cards with working destinations
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     const moduleNav = page.getByRole("navigation", { name: "Industry Map", exact: true });
-    if (href.endsWith("/technology") || href.endsWith("/supply-chain") || href.endsWith("/project-lifecycle")) await expect(moduleNav).toHaveCount(0);
+    if (href.endsWith("/technology") || href.endsWith("/supply-chain") || href.endsWith("/project-lifecycle") || href.endsWith("/power-market-finance")) await expect(moduleNav).toHaveCount(0);
     else await expect(moduleNav.locator("[aria-current='page']")).toHaveAttribute("href", href);
   }
 });
@@ -278,5 +278,35 @@ test("each country has seven guide themes", async ({ page }) => {
     await expect(themes).toHaveCount(7);
     const anchors = await themes.evaluateAll(elements => elements.map(link => link.getAttribute("href")!));
     for (const anchor of anchors) await expect(page.locator(anchor)).toHaveCount(1);
+  }
+});
+
+test("power, market and finance explains five sectors with accessible shortcuts and evidence", async ({ page }) => {
+  await page.goto("/industry/learn/power-market-finance");
+  const main = page.getByRole("main");
+  const nav = main.getByRole("navigation", { name: /Power, market and finance sectors/ });
+  const shortcuts = nav.getByRole("link");
+  await expect(shortcuts).toHaveCount(5);
+  const overview = main.getByRole("link", { name: "Open full-size illustration: Power, Market & Finance" });
+  await expect(overview).toHaveAttribute("href", "/editorial/industry/power-market-and-finance-overview.png");
+  const image = overview.getByRole("img");
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await shortcuts.first().press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(shortcuts.first()).toBeFocused();
+  await expect(shortcuts.first()).toHaveCSS("outline-style", "solid");
+  await expect(shortcuts.first()).toHaveCSS("background-image", /linear-gradient/);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#power-transmission-grid$/);
+  for (const shortcut of await shortcuts.all()) {
+    const target = await shortcut.getAttribute("href");
+    await shortcut.click();
+    const sector = main.locator(`section${target}`);
+    await expect(sector).toBeFocused();
+    await expect(sector.getByRole("heading", { name: "How it works" })).toBeVisible();
+    await expect(sector.locator("dt")).toHaveCount(5);
+    await expect(sector.locator('a[href^="/projects/"]').first()).toBeVisible();
+    await expect(sector.locator('a[href^="/industry/uk#uk-topic-"]').first()).toBeVisible();
   }
 });

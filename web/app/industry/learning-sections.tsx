@@ -1,29 +1,82 @@
 import Link from "next/link";
-import { countryEcosystemsPath } from "../../data/industry/learning-modules";
-import { powerFlows, powerGlossary, powerTopics } from "../../data/industry/learning-power";
+import { bilingual as b } from "../../data/industry/learning-modules";
+import { powerSectors } from "../../data/industry/learning-power";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import styles from "./industry-learning.module.css";
+import { IndustryChapterFigure } from "./industry-chapter-figure";
+import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
+import styles from "./industry-chapter.module.css";
 
-function UKTopic({ number }: { number: number }) {
-  return <Link href={`/industry/uk#uk-topic-${String(number).padStart(2, "0")}`}><Copy en="UK guide evidence" zh="英国指南依据" /></Link>;
-}
+const overviewImage = {
+  file: "power-market-and-finance-overview",
+  width: 1672,
+  height: 941,
+  alt: b(
+    "Conceptual overview linking floating wind generation, power sales, project revenue, investment, costs and risks.",
+    "概念示意图将浮式风电发电、售电、项目收入、投资、成本及风险联系起来。",
+  ),
+};
 
 export function Power() {
   return <>
-    {powerFlows.map(flow => <section className={styles.panel} key={flow.title.en}>
-      <h2><Copy {...flow.title} /></h2>
-      <p><Copy {...flow.note} /></p>
-      <ol className={styles.flow} role="list">{flow.steps.map(step => <li key={step.en}><Copy {...step} /></li>)}</ol>
-    </section>)}
-    <div className={styles.cards}>{powerTopics.map(topic => <section className={styles.panel} key={topic.title.en}>
-      <h2><Copy {...topic.title} /></h2><p><Copy {...topic.text} /></p><p><UKTopic number={topic.topic} /></p>
-    </section>)}</div>
-    <section className={styles.section}>
-      <h2><Copy en="Plain-language glossary" zh="术语简释" /></h2>
-      <dl className={`${styles.cards} ${styles.glossary}`}>{powerGlossary.map(entry => <div className={styles.panel} key={entry.term}>
-        <dt>{entry.term}</dt><dd><Copy {...entry.text} /></dd>
-      </div>)}</dl>
-    </section>
-    <Link href={`${countryEcosystemsPath}#country-comparison`}><Copy en="Compare country-specific ownership and revenue rules" zh="比较各国的资产所有权与收入规则" /></Link>
+    <IndustryChapterShortcuts label="Power, market and finance sectors / 电力、市场与融资板块" chapters={powerSectors} />
+    <IndustryChapterFigure illustration={overviewImage} title={b("Power, Market & Finance", "电力、市场与融资")} />
+    <p className={styles.principle}>
+      <Copy
+        en="The overview uses illustrative cost shares. The guide below explains the difference between revenue support (CfD) and a measure of lifetime cost (LCOE)."
+        zh="总览中的成本占比仅用于示意。下文将分别介绍收入支持机制（CfD）与全寿命成本指标（LCOE）。"
+      />
+    </p>
+    {powerSectors.map(sector => (
+      <section id={sector.id} className={styles.chapter} aria-labelledby={`${sector.id}-heading`} tabIndex={-1} key={sector.id}>
+        <header className={styles.principle}>
+          <h2 id={`${sector.id}-heading`}><Copy {...sector.title} /></h2>
+          <p><Copy {...sector.overview} /></p>
+        </header>
+        <div className={styles.principle}>
+          <h3><Copy en="How it works" zh="运作方式" /></h3>
+          <p><Copy {...sector.mechanism} /></p>
+        </div>
+        <div>
+          <h3><Copy en="Key concepts" zh="关键概念" /></h3>
+          <dl className={styles.cardGrid}>
+            {sector.concepts.map(([title, description]) => (
+              <div className={styles.infoCard} key={title.en}>
+                <dt><Copy {...title} /></dt>
+                <dd><Copy {...description} /></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className={styles.principle}>
+          <h3><Copy en="Key participants" zh="主要参与方" /></h3>
+          <p><Copy {...sector.participants} /></p>
+        </div>
+        <div className={styles.principle}>
+          <h3><Copy en="Key outcome" zh="主要成果" /></h3>
+          <p><Copy {...sector.outcome} /></p>
+        </div>
+        <div>
+          <h3><Copy en="Related projects and companies" zh="相关项目与企业" /></h3>
+          <ul className={styles.cardGrid} role="list">
+            {sector.projects.map(({ href, label, note }) => (
+              <li key={href}>
+                <Link className={styles.companyCard} href={href}>
+                  <strong><Copy {...label} /></strong>
+                  <span><Copy {...note} /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3><Copy en="Further reading" zh="延伸阅读" /></h3>
+          <ol className={styles.referenceList}>
+            {sector.references.map(({ href, label }) => (
+              <li key={href}><Link href={href}><Copy {...label} /></Link></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ))}
   </>;
 }

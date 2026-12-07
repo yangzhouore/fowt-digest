@@ -13,9 +13,7 @@
   margin-block-end: 0;
 }
 
-.grid,
-.cards,
-.flow {
+.grid {
   display: grid;
   gap: var(--space-4);
   margin: 0;
@@ -23,8 +21,7 @@
   list-style: none;
 }
 
-.card,
-.panel {
+.card {
   min-inline-size: 0;
   padding: var(--space-4);
   border: var(--border-width) solid var(--border);
@@ -45,9 +42,7 @@
   background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--interactive-surface-border) border-box;
 }
 
-.card h2,
-.panel h2,
-.panel h3 {
+.card h2 {
   margin: 0;
 }
 
@@ -143,47 +138,6 @@
 .pathNav [aria-current="page"] {
   color: var(--ink);
   font-weight: 650;
-}
-
-.cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-}
-
-.panel :is(p, dl, ul, details) {
-  margin-block: var(--space-2) 0;
-}
-
-.glossary dt {
-  font-weight: 650;
-}
-
-.glossary dd {
-  margin: 0 0 var(--space-2);
-}
-
-.flow li {
-  display: block;
-  border-block-start: var(--border-width) solid var(--border);
-  padding-block-start: var(--space-2);
-}
-
-.flow {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  counter-reset: flow;
-}
-
-.flow li::before {
-  counter-increment: flow;
-  content: counter(flow) ". ";
-  color: var(--muted);
-}
-
-.section {
-  scroll-margin-block-start: var(--space-5);
-}
-
-.section > h2 {
-  margin-block-end: var(--space-3);
 }
 
 .legacy {

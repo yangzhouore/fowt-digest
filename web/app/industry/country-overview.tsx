@@ -6,7 +6,7 @@ import { LocalizedCopy as Copy } from "../i18n/localized-copy";
 import { localizeServerContent } from "../i18n/server-content";
 import { CountryEcosystemImage } from "./industry-module-image";
 import { IndustryChapterFigure } from "./industry-chapter-figure";
-import { CountryFlag, CountryGuideCards } from "./country-navigation";
+import { CountryFlag } from "./country-navigation";
 import { questionId } from "./country-reading-index";
 import { guideStyles } from "./uk-guide-styles";
 import { internationalStyles } from "./international-styles";
@@ -143,7 +143,7 @@ export function CountryOverview() {
           alt: b("Floating platform fabrication, a waterfront assembly port, and floating turbines at sea.", "浮式平台制造、港口组装与海上浮式风机。"),
         }} />
     </div>
-    <section className="uk-chapter" aria-labelledby="country-overview-heading">
+    <section className="uk-chapter" id="country-guides" aria-labelledby="country-overview-heading">
       <header className="uk-section-intro"><h2 id="country-overview-heading"><Copy en="Four countries at a glance" zh="四国概览" /></h2></header>
       <ul className="country-overview-list" role="list">
         {countries.map(country => (
@@ -179,12 +179,6 @@ export function CountryOverview() {
           <p><Copy {...description} /></p>
         </li>)}
       </ul>
-    </section>
-    <section className="uk-chapter" id="country-guides" aria-labelledby="country-guides-heading">
-      <header className="uk-section-intro">
-        <h2 id="country-guides-heading"><Copy en="Country guides" zh="国家指南" /></h2>
-      </header>
-      <CountryGuideCards />
     </section>
     <ComparisonEvidence />
   </div>);

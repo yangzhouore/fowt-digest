@@ -105,7 +105,7 @@ test("Industry uses shared title roles and reserves rainbow for country links", 
   await page.goto("/industry/learn/country-ecosystems");
   await expect(page.locator("#compare-industry")).toHaveCSS("font-size", "24px");
   const country = page.locator("#country-guides").getByRole("link").first();
-  await expect(country.locator(".country-guide-name")).toHaveCSS("font-size", "20px");
+  await expect(country.getByRole("heading", { level: 3 })).toHaveCSS("font-size", "20px");
   await expect(country).toHaveCSS("background-image", "none");
 
   await focusWithKeyboard(page, country);

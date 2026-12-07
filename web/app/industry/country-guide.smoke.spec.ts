@@ -14,7 +14,10 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Country Ecosystems");
   await expect(page.getByRole("main").getByRole("navigation")).toHaveCount(0);
   await expect(page.locator("#country-comparison > :first-child").getByRole("heading", { level: 2 })).toHaveText("Industry and project activity");
-  const overviewCards = page.locator("section[aria-labelledby='country-overview-heading'] a.country-overview-card");
+  const guides = page.locator("#country-guides");
+  const overviewCards = guides.getByRole("link");
+  await expect(guides.getByRole("heading", { name: "Four countries at a glance" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Country guides", exact: true })).toHaveCount(0);
   await expect(page.locator(".country-landing > :first-child + .country-collage img")).toHaveCount(1);
   await expect(overviewCards).toHaveCount(4);
   for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
@@ -32,14 +35,7 @@ test("overview connects four guides, comparison evidence and company project car
   await expect(overviewCards.first()).toBeFocused();
   await expect(overviewCards.first()).toHaveCSS("background-image", /linear-gradient/);
   await expect(overviewCards.first()).toHaveCSS("outline-style", "solid");
-  const guides = page.getByRole("region", { name: "Country guides", exact: true });
-  const guideCards = guides.getByRole("link");
-  await expect(guideCards).toHaveCount(4);
-  await expect(guides.locator("svg")).toHaveCount(0);
   await expect(guides.locator('img[src^="/flags/"]')).toHaveCount(4);
-  for (const [index, country] of ["uk", "germany", "norway", "china"].entries()) {
-    await expect(guideCards.nth(index)).toHaveAttribute("href", `/industry/${country}`);
-  }
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
   await guides.getByRole("link", { name: "Germany", exact: true }).click();
   await expect(page).toHaveURL("/industry/germany");

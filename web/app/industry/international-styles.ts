@@ -1,14 +1,11 @@
 export const internationalStyles = `
 .industry-international { max-width:1180px; margin:0 auto; color:var(--ink); }
 .industry-international * { min-width:0; }
-.industry-international .country-nav { display:flex; flex-wrap:wrap; gap:12px 24px; padding:22px 24px; border-bottom:1px solid var(--border); font-size:var(--text-ui); line-height:var(--leading-ui); }
-.industry-international .country-nav a[aria-current=page] { color:var(--accent); font-weight:700; text-decoration-thickness:2px; text-underline-offset:6px; }
 .industry-international .country-review { color:var(--muted); font-size:var(--text-caption); line-height:var(--leading-caption); }
 .industry-international .country-links { display:flex; gap:12px 24px; flex-wrap:wrap; }
 .industry-international .country-schematic { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:26px 0; }
-.industry-international .country-schematic > div { border:1px solid var(--border); padding:20px; line-height:1.7; }
+.industry-international .country-schematic > div { border:var(--border-width) solid var(--border); border-radius:var(--radius-panel); padding:var(--space-4); background:var(--surface); line-height:var(--leading-body); }
 .industry-international .country-schematic strong { display:block; color:var(--accent); }
-.industry-international .country-flow { padding:24px; background:var(--paper); border-left:3px solid var(--accent); line-height:1.9; overflow-wrap:anywhere; }
 .industry-international .country-customer { font-size:var(--text-ui); line-height:var(--leading-ui); }
 .country-landing { min-inline-size:0; inline-size:100%; }
 .country-landing .uk-chapter { padding-inline:0; }
@@ -30,6 +27,7 @@ export const internationalStyles = `
 .industry-international .country-key-points { padding-inline-start:var(--space-5); }
 .industry-international .country-cross-links { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-4); padding-inline-start:0; list-style:none; font-size:var(--text-ui); }
 .industry-international .country-overview-list { display:grid; gap:var(--space-4); margin:0; padding:0; list-style:none; }
+.industry-international .country-guide-highlights { margin-block:var(--space-5); }
 .industry-international .country-overview-card { display:grid; gap:var(--space-2); padding:var(--space-4); color:var(--ink); text-decoration:none; border:var(--border-width) solid var(--border); border-radius:var(--radius-panel); background:var(--country-card-fill,var(--surface)); }
 .industry-international a.country-overview-card:is(:hover,:focus-visible,:active) { border-color:transparent; background:linear-gradient(var(--country-card-fill,var(--surface)),var(--country-card-fill,var(--surface))) padding-box,var(--interactive-surface-border) border-box; }
 .industry-international .country-overview-card :is(figure,h3,p) { margin:0; }
@@ -53,6 +51,5 @@ export const internationalStyles = `
 .industry-international :focus-visible { outline:var(--focus-ring); outline-offset:3px; }
 @media(max-width:760px) {
  .industry-international .country-schematic { grid-template-columns:1fr; }
- .industry-international .country-nav { padding:20px 18px; gap:14px 20px; font-size:var(--text-ui); line-height:var(--leading-ui); }
 }
 `;

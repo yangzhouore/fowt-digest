@@ -43,7 +43,7 @@ test("overview connects four guides, comparison evidence and company project car
   await page.screenshot({ path: "test-results/international-overview-desktop.png", fullPage: false });
   await guides.getByRole("link", { name: "Germany", exact: true }).click();
   await expect(page).toHaveURL("/industry/germany");
-  await expect(page.locator('.country-nav a[aria-current="page"]')).toHaveText("Germany");
+  await expect(page.getByRole("navigation", { name: /Industry country guides/ }).getByRole("link", { name: "Germany", exact: true })).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Compare countries", exact: true }).click();
   const evidence = page.locator(".country-landing > section:last-child#comparison-evidence");
   await expect(evidence.getByRole("region")).toHaveCount(4);
@@ -68,6 +68,19 @@ for (const country of ["germany", "norway", "china"]) {
   test(`${country}: complete routes, organisation evidence and keyboard access`, async ({ page }) => {
     await page.goto(`/industry/${country}`);
     await expect(page.locator("h1")).toBeVisible();
+    const countryCards = page.getByRole("navigation", { name: /Industry country guides/ }).getByRole("link");
+    await expect(countryCards).toHaveCount(4);
+    await expect(page.locator('.country-guide-switcher a[aria-current="page"]')).toHaveAttribute("href", `/industry/${country}`);
+    const chapters = page.getByRole("navigation", { name: /Country guide sections/ });
+    await expect(chapters.getByRole("link")).toHaveCount(6);
+    await chapters.getByRole("link", { name: "At a Glance", exact: true }).click();
+    const overview = page.locator(`#${country}-overview`);
+    await expect(overview).toBeFocused();
+    await expect(overview.locator("figure a")).toHaveAttribute("href", `/editorial/industry/country-ecosystem-${country}.png`);
+    const projects = overview.getByRole("link", { name: /Projects and demonstrations/ });
+    await projects.click();
+    await expect(page.locator(`#${country}-topic-18 > summary`)).toBeFocused();
+    await page.goto(`/industry/${country}`);
     await expect(page.locator(".uk-tier")).toHaveCount(9);
     await expect(page.locator(".country-topic")).toHaveCount(21);
     await page.screenshot({ path: `test-results/${country}-hero-desktop.png` });

@@ -14,6 +14,7 @@ function loader(language = "en") {
     file = file.replaceAll("\\", "/");
     if (cache.has(file)) return cache.get(file);
     if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
+    if (file.endsWith(".module.css")) return new Proxy({}, { get: (_, name) => name === "__esModule" ? false : name });
     if (file.endsWith("/i18n/localized-copy.tsx")) return { LocalizedCopy: (props) => props[language] };
     if (file.endsWith("/i18n/language-context.tsx")) return { useLanguage: () => ({ language }) };
     if (/\/site-(header|footer)\.tsx$/.test(file)) return { SiteHeader: () => null, SiteFooter: () => null };

@@ -5,7 +5,7 @@ import { countryEcosystemsPath } from "../../data/industry/learning-modules";
 import guideData from "../../data/industry/uk-system-guide.json";
 import { assertUKGuide, type GuideBlock, type GuideTopic } from "../../data/industry/uk-guide-validator";
 import { LocalizedCopy as Copy } from "../i18n/localized-copy";
-import { CountryGuideCards } from "./country-navigation";
+import { CountryGuideNavigation } from "./country-navigation";
 import { IndustryChapterShortcuts } from "./industry-chapter-shortcuts";
 import { IndustryChapterFigure } from "./industry-chapter-figure";
 import { guideStyles } from "./uk-guide-styles";
@@ -146,10 +146,8 @@ function IndustrialChain() {
 }
 
 export function UKSystemGuide() {
-  return localizeServerContent(<div className="uk-guide industry-international uk-field-guide"><style>{guideStyles + internationalStyles}</style>
-    <nav className="uk-country-switcher" aria-label="Industry country guides / 各国行业指南">
-      <CountryGuideCards active="uk" />
-    </nav>
+  return localizeServerContent(<div className="uk-guide industry-international country-field-guide"><style>{guideStyles + internationalStyles}</style>
+    <CountryGuideNavigation active="uk" />
     <header className="uk-hero"><p className="uk-eyebrow"><Copy en="Industry Map / UK field guide" zh="产业图谱／英国系统指南" /></p>
       <h1><Copy en="From materials to megawatt-hours." zh="从材料到兆瓦时。" /></h1>
       <p className="uk-lead"><Copy en="A floating wind farm is a machine, a development project and an electricity business. See how the UK system fits together—and who is responsible at each interface." zh="浮式风电场既是一套机器，也是一个开发项目和电力业务。了解英国体系如何衔接，以及每个接口由谁负责。" /></p>

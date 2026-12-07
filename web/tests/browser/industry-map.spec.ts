@@ -115,27 +115,77 @@ test("the supply chain overview links to five sectors with activities and compan
   await expect(page.getByRole("main").getByRole("navigation", { name: "Industry Map", exact: true })).toHaveCount(0);
 });
 
-test("the lifecycle groups all 17 steps and stacks its timeline in mobile Chinese", async ({ page }) => {
-  await page.goto("/industry/learn/project-lifecycle");
-  const timeline = page.locator("main section ol").first();
-  await expect(timeline.getByRole("link")).toHaveCount(7);
-  const first = timeline.getByRole("link").first();
-  const last = timeline.getByRole("link").last();
-  expect((await first.boundingBox())!.y).toBe((await last.boundingBox())!.y);
-  const steps = page.locator("main details");
-  await expect(steps).toHaveCount(7);
-  await expect(steps.locator("li")).toHaveCount(17);
+test("the lifecycle preserves its overview, five sector shortcuts and all 17 original steps", async ({ page }) => {
+  const route = "/industry/learn/project-lifecycle";
+  const sectors = ["development", "investment", "manufacturing", "installation", "operations"];
+  await page.goto(route);
+
+  const overview = page.getByRole("img", { name: /project lifecycle/i });
+  await expect(overview).toBeVisible();
+  await expect(overview.locator("..")).toHaveAttribute("href", "/editorial/industry/project-lifecycle-overview.png");
+  await expect.poll(() => overview.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+
+  const shortcuts = page.getByRole("navigation", { name: /Project lifecycle sectors/i }).getByRole("link");
+  await expect(shortcuts).toHaveCount(sectors.length);
+  for (const [index, id] of sectors.entries()) {
+    const shortcut = shortcuts.nth(index);
+    await expect(shortcut).toHaveAttribute("href", `#${id}`);
+    await shortcut.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(shortcut).toBeFocused();
+    await expect(shortcut).toHaveCSS("outline-style", "solid");
+    await expect(shortcut).toHaveCSS("background-image", /linear-gradient/);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(`${route}#${id}`);
+
+    const sector = page.locator(`section#${id}`);
+    await expect(sector).toBeFocused();
+    await expect(sector.locator("header p")).toBeVisible();
+    await expect(sector.getByRole("heading", { name: "Key activities" })).toBeVisible();
+    await expect(sector.getByRole("heading", { name: "Key participants" })).toBeVisible();
+    await expect(sector.getByRole("heading", { name: "Key deliverables" })).toBeVisible();
+    await expect(sector.getByRole("heading", { name: "Related companies & projects" })).toBeVisible();
+    await expect(sector.locator('a[href^="/companies/"]').first()).toBeVisible();
+    await expect(sector.locator('a[href^="/projects/"]').first()).toBeVisible();
+
+    const steps = sector.locator("details");
+    await steps.locator("summary").click();
+    await expect(steps).toHaveAttribute("open", "");
+    await expect(steps.getByRole("listitem").first()).toBeVisible();
+  }
+
+  const originalSteps = await page.locator("main details[open] li").allTextContents();
+  expect(originalSteps).toHaveLength(17);
+  expect(new Set(originalSteps).size).toBe(17);
+});
+
+test("lifecycle navigation and legacy anchors remain usable in mobile Chinese", async ({ page }) => {
+  const route = "/industry/learn/project-lifecycle";
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(route);
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await selectDarkTheme(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("项目全生命周期");
   await expect(page.locator(".theme-toggle")).toHaveAttribute("aria-pressed", "true");
-  expect((await first.boundingBox())!.x).toBe((await last.boundingBox())!.x);
-  expect((await last.boundingBox())!.y).toBeGreaterThan((await first.boundingBox())!.y);
-  await last.click();
-  await expect(page).toHaveURL(/#decommissioning$/);
-  await expect(page.locator("#decommissioning h2")).toHaveText("退役");
+  const links = page.getByRole("navigation", { name: /Project lifecycle sectors/i }).getByRole("link");
+  await expect(links).toHaveCount(5);
+  await expect(links.first()).toHaveText(/开发/);
+  const first = (await links.first().boundingBox())!;
+  const second = (await links.nth(1).boundingBox())!;
+  const last = (await links.last().boundingBox())!;
+  expect(first.y).toBe(second.y);
+  expect(last.y).toBeGreaterThan(first.y);
+  expect(first.height).toBeGreaterThanOrEqual(44);
+  await links.last().click();
+  await expect(page).toHaveURL(/#operations$/);
+  await expect(page.locator("#operations h2")).toHaveText(/退役/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  for (const [legacy, current] of [["engineering", "manufacturing"], ["decommissioning", "operations"]]) {
+    await page.goto(`${route}#${legacy}`);
+    await expect(page.locator(`section#${current} #${legacy}`)).toHaveCount(1);
+    await expect(page.locator(`section#${current} h2`)).toBeInViewport();
+  }
 });
 
 test("technology chapters have diagram sources, explanations and working shortcuts", async ({ page, request }) => {

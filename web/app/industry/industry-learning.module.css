@@ -15,7 +15,6 @@
 
 .grid,
 .cards,
-.timeline,
 .flow {
   display: grid;
   gap: var(--space-4);
@@ -154,31 +153,18 @@
   margin-block: var(--space-2) 0;
 }
 
-.facts dt,
 .glossary dt {
   font-weight: 650;
 }
 
-.facts dd,
 .glossary dd {
   margin: 0 0 var(--space-2);
 }
 
-.timeline {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.timeline a,
 .flow li {
   display: block;
   border-block-start: var(--border-width) solid var(--border);
   padding-block-start: var(--space-2);
-}
-
-.timeline span {
-  display: block;
-  color: var(--muted);
 }
 
 .flow {
@@ -211,21 +197,4 @@
 
 .legacy .pathNav {
   margin-block-start: var(--space-2);
-}
-
-@media (max-width: 760px) {
-  .timeline {
-    grid-template-columns: 1fr;
-  }
-
-  .timeline a {
-    border-block-start: 0;
-    border-inline-start: var(--border-width) solid var(--border);
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .timeline span {
-    display: inline;
-    margin-inline-end: var(--space-2);
-  }
 }

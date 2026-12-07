@@ -165,7 +165,7 @@ the same cross-viewport scope as feedback created at any other width.
 | Engineering and Research | Linked edition cards, quiet story and candidate rows, and the long-form paper reader |
 | Projects | Profile titles that scale from 30 to 44 px, separate facts and readiness evidence, and lifecycle visualizations |
 | Companies | Compact directory rows and timelines with visible citations |
-| [Industry guides](../../web/app/industry/uk-guide-styles.ts) | Wide display mastheads, technical diagrams, and dense, independently scrollable tables |
+| [Industry Map and guides](../fowt-industry-map/SKILL.md) | Figure-led modules, shared chapter shortcuts, and country guides with independently scrollable evidence tables |
 | [Digital & AI](../../web/app/digital-ai/signal-reader.module.css) | Guide chapters, workflow and comparison layouts, and the Signal reader |
 | Search and Subscribe | Results-list and form layouts suited to each task |
 

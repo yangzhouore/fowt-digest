@@ -149,11 +149,14 @@ test("source-free, null or name-similar relationships do not create company back
   assert.equal(adapter.buildCompanyProjectRecords("equinor", [forged], new Set(["equinor"])).length, 0);
 });
 
-test("Industry links to the Companies directory and project participants link to canonical profiles", () => {
+test("Industry links to its learning modules and project participants link to canonical profiles", () => {
   const html = renderToStaticMarkup(React.createElement(load("app/industry/page.tsx").default));
   const { getIndustryCompanies } = load("data/industry/industry-map.ts");
   const companyPaths = new Set(getIndustryCompanies().map(({ id }) => `/companies/${id}`));
-  assert.match(html, /href="\/companies"/);
+  const { industryModules } = load("data/industry/learning-modules.ts");
+  for (const { slug } of industryModules) {
+    assert.ok(html.includes(`href="/industry/learn/${slug}"`), slug);
+  }
   assert.doesNotMatch(html, /industry-catalogue|industry-stage|industry-world-map/);
   const projectAdapter = load("data/project-adapter.ts");
   for (const project of projectAdapter.getProjectIndexItems()) {

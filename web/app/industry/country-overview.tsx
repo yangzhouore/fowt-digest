@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { countries as countryGeometry } from "../../data/industry/country-map-geometry.json";
 import { countryGuides } from "../../data/industry/country-guides";
 import { bilingual as b } from "../../data/industry/learning-modules";
 import ukData from "../../data/industry/uk-system-guide.json";
@@ -52,21 +54,19 @@ const industryActivity = {
   ],
 } satisfies Record<Country, readonly Cell[]>;
 
-const countryMapFrames = {
-  uk: { view: "159 16 36 27", point: [177, 30] },
-  germany: { view: "172 20 36 27", point: [190, 34] },
-  norway: { view: "164 7 52 39", point: [190, 23] },
-  china: { view: "242 18 84 63", point: [284, 50] },
-} as const;
+const countryFlagCodes = { uk: "gb", germany: "de", norway: "no", china: "cn" } satisfies Record<Country, string>;
 
-function CountryMap({ country }: { country: (typeof countries)[number] }) {
-  const { view, point: [x, y] } = countryMapFrames[country.slug];
-  return <svg className="country-locator" viewBox={view} aria-hidden="true">
-    <image href="/editorial/maps/world-land.svg" width="360" height="150" />
-    <circle cx={x} cy={y} r="3.5%" fill="var(--accent)" stroke="var(--surface)" strokeWidth=".7" />
-  </svg>;
+function CountryFlag({ country }: { country: Country }) {
+  return <Image src={`/flags/${countryFlagCodes[country]}.svg`} alt="" width={24} height={18} />;
 }
 
+function CountryMap({ country }: { country: Country }) {
+  const { viewBox, path } = countryGeometry[country];
+  return <svg className="country-locator" viewBox={viewBox} aria-hidden="true">
+    <image href="/editorial/maps/world-land.svg" width="360" height="150" />
+    <path d={path} fill="var(--accent)" fillRule="evenodd" />
+  </svg>;
+}
 function CountryComparison({ id, title, headings, cells }: {
   id: string;
   title: ReturnType<typeof b>;
@@ -78,10 +78,10 @@ function CountryComparison({ id, title, headings, cells }: {
     <ul className="country-rows" role="list">
       {countries.map(country => <li className="country-row" key={country.slug}>
         <header>
-          <h4><Link href={`/industry/${country.slug}`}><Copy {...country.name} /></Link></h4>
+          <h4 className="country-name"><Link href={`/industry/${country.slug}`}><Copy {...country.name} /></Link><CountryFlag country={country.slug} /></h4>
           <small className="country-review"><Copy en="Reviewed" zh="复核" /> <time dateTime={country.reviewedOn}>{country.reviewedOn}</time></small>
         </header>
-        <CountryMap country={country} />
+        <CountryMap country={country.slug} />
         <dl>
           {cells(country).map(([number, copy], index) => <div key={number}>
             <dt><Copy {...headings[index]} /></dt>
@@ -146,8 +146,8 @@ export function CountryOverview() {
           }} />
       </div>
       <div className="country-cards">{countries.map(country => <article className="country-card" key={country.slug}>
-        <CountryMap country={country} />
-        <h3><Copy {...country.name} /></h3>
+        <CountryMap country={country.slug} />
+        <h3 className="country-name"><Copy {...country.name} /><CountryFlag country={country.slug} /></h3>
         <Link href={`/industry/${country.slug}`}><Copy en={`Read the ${country.name.en} guide`} zh={`阅读${country.name.zh}指南`} /> →</Link>
       </article>)}</div>
     </section>

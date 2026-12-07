@@ -24,7 +24,10 @@ export const internationalStyles = `
 .industry-international .country-rows { display:grid; gap:var(--space-3); list-style:none; margin:var(--space-3) 0 0; padding:0; }
 .industry-international .country-row { display:grid; grid-template-columns:minmax(0,1fr) clamp(96px,25%,180px); column-gap:var(--space-4); row-gap:var(--space-3); padding:var(--space-4); background:var(--surface); border:var(--border-width) solid var(--border); border-radius:var(--radius-panel); }
 .industry-international .country-row h4 { margin:0; font-size:var(--text-card-title); line-height:var(--leading-card); }
-.industry-international .country-row dl { grid-column:1 / -1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:var(--space-4); margin:0; }
+.industry-international .country-row dl { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-3); margin:0; }
+.industry-international .country-name { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); }
+.industry-international .country-name img { flex:none; object-fit:contain; }
+.industry-international .country-row dl > div + div { border-block-start:var(--border-width) solid var(--border); padding-block-start:var(--space-3); }
 .industry-international .country-row dt { font-weight:650; }
 .industry-international .country-row dd { margin:var(--space-1) 0 0; }
 .industry-international .country-locator { grid-column:2; grid-row:1; inline-size:100%; display:block; border:var(--border-width) solid var(--border); border-radius:var(--radius-control); background:var(--canvas); }

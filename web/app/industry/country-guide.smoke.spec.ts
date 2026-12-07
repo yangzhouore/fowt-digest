@@ -85,7 +85,12 @@ for (const country of ["germany", "norway", "china"]) {
     for (const comparison of await comparisons.all()) {
       const rows = comparison.locator(".country-row");
       await expect(rows).toHaveCount(4);
-      await expect(rows.locator(".country-locator")).toHaveCount(4);
+      await expect(rows.locator(".country-locator path")).toHaveCount(4);
+      await expect(rows.locator('.country-name img[src^="/flags/"]')).toHaveCount(4);
+      for (const row of await rows.all()) {
+        const tops = await row.locator("dl > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+        expect(new Set(tops).size).toBe(3);
+      }
       await expect(rows.locator('a[href*="-topic-"]')).toHaveCount(12);
       const positions = await rows.evaluateAll(items => items.map(item => {
         const { left, right, top, bottom } = item.getBoundingClientRect();

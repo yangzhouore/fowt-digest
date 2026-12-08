@@ -1,3 +1,4 @@
+import researchCandidates20261206Json from "./research-candidates/2026-12-06.json";
 import researchCandidates20261129Json from "./research-candidates/2026-11-29.json";
 import researchCandidates20261122Json from "./research-candidates/2026-11-22.json";
 import researchCandidates20261115Json from "./research-candidates/2026-11-15.json";
@@ -137,6 +138,7 @@ export type ResearchCandidate = {
 };
 
 const researchCandidateJsonFiles = [
+  researchCandidates20261206Json,
   researchCandidates20261129Json,
   researchCandidates20261122Json,
   researchCandidates20261115Json,

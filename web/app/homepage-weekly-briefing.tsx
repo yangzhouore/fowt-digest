@@ -28,6 +28,11 @@ const paperKeywords: Partial<Record<string, readonly string[]>> = {
   paper_doi_af59796d7bd51580: ["Wind farm control", "Control systems", "Review"],
   paper_doi_2d8129594aa297ae: ["Tension leg platform", "Anchorage flexibility", "Tendon load"],
   paper_doi_27e99e3acdffba2e: ["Hull structural response", "Graph-convolutional", "Physics-guided"],
+  paper_doi_4e52408be00224e9: ["Aero-hydro-elastic dynamics", "Bibliometric analysis"],
+  paper_doi_5bb0a753790258c3: ["Tank model test", "Simulation validation", "16 MW"],
+  paper_doi_3cd03d03a8d30825: ["Extreme-value distribution", "Short-term extreme response"],
+  paper_doi_75bd00e6febcb81d: ["Few-shot adaptation", "Wind farm wakes", "ConvLSTM"],
+  paper_doi_b4534b333d8dfc3e: ["OPTiMAR", "Ontology", "Operation and maintenance"],
 };
 
 type BriefingStoryProps = {

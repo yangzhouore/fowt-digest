@@ -1,3 +1,4 @@
+import briefing20261206Json from "./briefings/2026-12-06.json";
 import briefing20261129Json from "./briefings/2026-11-29.json";
 import briefing20261122Json from "./briefings/2026-11-22.json";
 import briefing20261115Json from "./briefings/2026-11-15.json";
@@ -276,6 +277,7 @@ export type EngineeringBriefing = {
 };
 
 const engineeringBriefingJsonFiles = [
+  briefing20261206Json,
   briefing20261129Json,
   briefing20261122Json,
   briefing20261115Json,

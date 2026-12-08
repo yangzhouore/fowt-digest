@@ -1,3 +1,4 @@
+import digest20261206Json from "./digests/2026-12-06.json";
 import digest20261129Json from "./digests/2026-11-29.json";
 import digest20261122Json from "./digests/2026-11-22.json";
 import digest20261115Json from "./digests/2026-11-15.json";
@@ -144,6 +145,7 @@ export type DigestPaperResult = {
 };
 
 const digestJsonFiles = [
+  digest20261206Json,
   digest20261129Json,
   digest20261122Json,
   digest20261115Json,

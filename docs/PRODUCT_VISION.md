@@ -22,7 +22,8 @@ The product follows a simple progression from **Build** to **Find** to
   infrastructure, policy, supply chains, and operations.
 - **Research** makes curated papers, metadata, and available candidate
   evidence easy to inspect.
-- **Industry** defines companies and their roles in the offshore-wind value chain.
+- **Industry** explains how floating-wind systems and projects work, how country
+  ecosystems differ, and where companies fit in the value chain.
 - **Projects** documents project facts, status, participants, timelines, and
   evidence. Readers can distinguish confirmed facts from editorial assessments.
 - **Company Intelligence** treats the company as a core intelligence entity.

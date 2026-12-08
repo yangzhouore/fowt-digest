@@ -19,10 +19,10 @@ For product state and operational follow-up, use Project Status.
 
 | Area | Route groups | Main code and records |
 | --- | --- | --- |
-| Home and presentation | `/`, `/about`, `/methodology` | [Homepage](web/app/page.tsx), [header](web/app/site-header.tsx), [language and copies](web/app/i18n/), [global styles](web/app/globals.css) |
+| Home and presentation | `/`, `/briefings`, `/explore`, `/about`, `/methodology` | [Root layout](web/app/layout.tsx), [app shell](web/app/app-shell.tsx), [header](web/app/site-header.tsx), [briefing week projection](web/app/briefing-weeks.ts), [localisation](web/app/i18n/) |
 | Engineering | `/engineering`, `/engineering/[slug]`, `/engineering/[slug]/candidates` | [Pages and filters](web/app/engineering/), [briefing adapter](web/data/engineering-briefing-adapter.ts), [editions](web/data/briefings/), [source registry](web/data/engineering-source-registry.json) |
 | Research | `/archive`, `/weekly/[slug]`, `/weekly/[slug]/candidates`, `/papers/[slug]` | [Archive](web/app/archive/), [digest adapter](web/data/digest-adapter.ts), [editions](web/data/digests/), [candidate adapter](web/data/research-candidate-adapter.ts), [candidate pools](web/data/research-candidates/) |
-| Industry | `/industry`, `/industry/uk`, `/industry/[country]` | [Pages](web/app/industry/), [canonical Industry map](web/data/industry/industry-map.ts), [country guide registry](web/data/industry/country-guides.ts) |
+| Industry Map | `/industry`, `/industry/learn/[sector]`, `/industry/uk`, `/industry/[country]` | [Pages](web/app/industry/), [learning modules](web/data/industry/learning-modules.ts), [company and role registry](web/data/industry/industry-map.ts), [country guide registry](web/data/industry/country-guides.ts) |
 | Projects | `/projects`, `/projects/[slug]` | [Pages](web/app/projects/), [project data](web/data/projects/), [project adapter](web/data/project-adapter.ts), [public evidence adapter](web/data/project-public-evidence-adapter.ts) |
 | Company Intelligence | `/companies`, `/companies/[company-id]` | [Pages and filters](web/app/companies/), [event catalogue](web/data/context/company-events.json), [company adapter](web/data/company-intelligence-adapter.ts), [category labels](web/data/company-news-categories.ts) |
 | Digital & AI | `/digital-ai`, `/digital-ai/signals/[slug]` | [Pages and guide components](web/app/digital-ai/), [committed context and Signals](web/data/digital-ai/), [Digital & AI adapter](web/data/digital-ai-adapter.ts) |
@@ -33,7 +33,9 @@ The [connected-context adapter](web/data/connected-context-adapter.ts) and
 [context navigation helpers](web/data/context-navigation.ts) join committed
 project, company, and Engineering records. [Project–Engineering
 links](web/data/context/project-engineering-links.json) are maintained as
-reviewed references.
+reviewed references. [Project company entries](web/data/industry/project-company-entries.json)
+map reviewed relationship IDs to profiles or reference entries when an existing
+project role lacks a direct company ID.
 
 Global Search builds browser search documents from existing adapters.
 Company Intelligence, Search, and Subscribe use the canonical Industry company
@@ -78,9 +80,10 @@ of current identity.
   [Playwright configuration](web/playwright.config.ts). The
   [Subscribe test fixture](web/tests/browser/fixtures/subscribe-services.cjs)
   provides isolated persistence and mail interception.
-- Country-guide tests live under [web/data/industry/](web/data/industry/).
-  Their separate local browser configuration is in
-  [web/app/industry/](web/app/industry/).
+- [Industry Map smoke](web/tests/browser/industry-map.spec.ts) runs in the shared
+  suite. [Country-guide Node tests](web/data/industry/) and their [separate local
+  Chromium configuration](web/app/industry/browser.playwright.config.ts) cover
+  the guide detail pages.
 - Hosted validation is defined in [the GitHub Actions workflow](.github/workflows/ci.yml).
 
 ## Repository skills
@@ -89,5 +92,7 @@ of current identity.
 | --- | --- |
 | Weekly Research collection and selection | [fowt-paper](skills/fowt-paper/SKILL.md) |
 | Weekly Engineering source discovery and review | [fowt-news](skills/fowt-news/SKILL.md) |
+| Frontend design, implementation, and visual review | [fowt-digest-ui](skills/fowt-digest-ui/SKILL.md) |
+| Industry Map layout, content, and evidence | [fowt-industry-map](skills/fowt-industry-map/SKILL.md) |
 | Project records and evidence review | [fowt-project-intelligence](skills/fowt-project-intelligence/SKILL.md) |
 | Company Intelligence research and event maintenance | [company-intelligence](skills/company-intelligence/SKILL.md) |

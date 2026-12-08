@@ -1,5 +1,8 @@
 # Connected Project Context implementation and acceptance
 
+> Historical implementation and acceptance record. For current module locations
+> and project-company resolution, see the [handover](../PROJECT_HANDOVER.md#routes-and-owning-modules).
+
 Date: 2026-10-22.
 Branch: `feat/connected-project-context-mvp`.
 Base: `e88d325e5ed8fad6088b0cb287c8ad574d5ea102` (merged PR #41).

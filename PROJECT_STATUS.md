@@ -13,8 +13,9 @@ unverified.
   navigation, and candidate and scoring transparency where available.
 - **Research** provides a searchable archive, weekly selections, paper details,
   and candidate provenance where a supporting pool is available.
-- **Industry** maps 47 canonical companies to supply-chain roles and provides
-  guides for the UK, Germany, Norway, and China.
+- **Industry Map** provides five learning modules and country guides for the UK,
+  Germany, Norway, and China. The modules connect supply-chain roles, technology,
+  lifecycle, and power and finance context to existing evidence and profiles.
 - **Projects** provides structured project facts, participants, public evidence,
   and timelines. Project Intelligence distinguishes sourced facts from editorial
   inferences and records FID status, readiness, and watchpoints.
@@ -22,13 +23,15 @@ unverified.
   shared event catalogue. One real-world development has one canonical event.
   Events use canonical `companyIds[]` and `projectIds[]`, retain original
   citations, and preserve historical attribution separately from current company
-  identity.
+  identity. The Company Intelligence directory includes curated company profiles
+  and reference entries for explicitly linked project participants. A reference
+  entry does not imply a researched company timeline.
 - **Digital & AI** connects practical wind-industry workflows with energy
   pathways, dated developments, conditional futures, and source-backed Signals.
 - **Global Search** searches Companies, Projects, Company Intelligence Events,
-  Engineering, Research, and Digital & AI at `/search`. It ranks entities before
-  text, uses recorded relationships, and keeps original section search and
-  filters available.
+  Engineering, Research, and Digital & AI. The header search opens `/search`
+  with the query. Global Search ranks entities before text and uses recorded
+  relationships. Section search and filters remain available.
 - **Subscribe** offers Weekly News Digest, Weekly Research Digest, and Company
   Brief. Readers confirm by email, select canonical companies, manage
   preferences without an account, and unsubscribe.
@@ -112,6 +115,7 @@ Subscribe production acceptance is a separate operational check.
 | Code, data, tests, and skills | [Project Handover](PROJECT_HANDOVER.md) |
 | Research architecture and contracts | [Pipeline architecture](docs/PIPELINE_ARCHITECTURE.md), [data model](docs/PIPELINE_DATA_MODEL.md) |
 | Research publication and selection | [Publishing workflow](docs/WEBSITE_PUBLISHING_WORKFLOW.md), [selection transparency](docs/SELECTION_TRANSPARENCY.md) |
+| Industry Map and country guides | [Industry Map modules](docs/INDUSTRY_MAP_V1.md), [country guide registry](web/data/industry/country-guides.ts) |
 | Engineering evidence and data | [Source policy](docs/ENGINEERING_SOURCE_POLICY.md), [briefing data model](docs/ENGINEERING_BRIEFING_DATA_MODEL.md) |
 | Project relationships and public evidence | [Connected context](docs/CONNECTED_PROJECT_CONTEXT_IMPLEMENTATION.md), [public evidence](docs/PROJECTS_PUBLIC_EVIDENCE_IMPLEMENTATION.md) |
 | Company Intelligence sources and coverage | [Full-history audit](docs/COMPANY_INTELLIGENCE_FULL_HISTORY_AUDIT.md) |

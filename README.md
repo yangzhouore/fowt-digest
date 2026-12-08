@@ -13,16 +13,18 @@ intelligence they need.
 - **Engineering and Research** pair source-backed industry briefings with
   selected research papers. Candidate pools and selection details are available
   where supporting records are retained.
-- **Industry and Projects** explain the supply chain, country context,
-  participants, status, and project evidence.
+- **Industry Map** uses five learning modules to explain floating-wind systems,
+  supply chains, project lifecycle, power markets and finance, and country
+  ecosystems.
+- **Projects** documents participants, status, timelines, and public evidence.
 - **Company Intelligence** provides source-backed timelines. A shared catalogue
   records each development once and uses canonical company and project IDs
   to link related records.
 - **Digital & AI** connects practical wind-industry workflows and energy
   pathways with supporting evidence.
 - **Global Search** finds companies, projects, company events, Engineering,
-  Research, and Digital & AI. It derives its index from committed records and
-  uses deterministic, entity-first ranking.
+  Research, and Digital & AI from the shared header. It derives its index from
+  committed records and uses deterministic, entity-first ranking.
 - **Subscribe** offers Weekly News Digest, Weekly Research Digest, and Company
   Brief. Readers confirm by email and can manage preferences or unsubscribe
   without an account.
@@ -34,10 +36,11 @@ provenance are preserved. Coverage reflects selected and reviewed material.
 
 | Area | Routes |
 | --- | --- |
-| Weekly overview | `/` |
+| Weekly briefing and past editions | `/`, `/briefings` |
+| Specialist directory | `/explore` |
 | Engineering | `/engineering`, `/engineering/[slug]`, `/engineering/[slug]/candidates` |
 | Research | `/archive`, `/weekly/[slug]`, `/weekly/[slug]/candidates`, `/papers/[slug]` |
-| Industry | `/industry` and its UK, Germany, Norway, and China guides |
+| Industry Map | `/industry`, `/industry/learn/[sector]`, `/industry/uk`, `/industry/[country]` (Germany, Norway, China) |
 | Projects | `/projects`, `/projects/[slug]` |
 | Company Intelligence | `/companies`, `/companies/[company-id]` |
 | Digital & AI | `/digital-ai`, `/digital-ai/signals/[slug]` |
@@ -77,7 +80,8 @@ CI uses Python 3.14 and Node 24.
 - From `web/`, run `npm.cmd ci`, then `npm.cmd run dev`. Open `http://localhost:3000`.
 - For the full validation baseline, follow [AGENTS.md](AGENTS.md#validation-baseline).
   [Project Status](PROJECT_STATUS.md#current-validation-baseline) describes the
-  test suites, including Chromium and the Subscribe fixture.
+  test suites, including Chromium and the Subscribe fixture. For setup and
+  focused browser checks, see the [browser guide](web/tests/browser/README.md).
 
 ## Repository map
 

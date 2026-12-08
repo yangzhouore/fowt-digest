@@ -3,12 +3,9 @@
 ## Purpose
 
 The local publisher connects deterministic pipeline output to the
-existing static website data structure. It does not add website features,
-backend services, databases, CMS
-integration, schedulers, APIs, or deployment automation.
-
-The pipeline remains the source of truth. The website remains a static
-presentation layer over committed JSON files.
+static Research dataset that the website reads. The pipeline owns Research
+production, and committed editions are the site’s source of truth. This local
+workflow is separate from [Subscribe delivery](SUBSCRIBE_MVP.md).
 
 ## Data Flow
 
@@ -100,13 +97,14 @@ git status
 ```
 
 `validate:data` runs the Research Digest, Engineering Briefing, Projects,
-Digital & AI, Project public evidence and Connected Project Context validators.
+Digital & AI, Project public evidence, Connected Project Context, and Company
+Intelligence validators.
 Industry guide assertions run when their modules are imported during the build;
 their focused Node and browser suites are additional local acceptance checks.
-See `WEBSITE_MAINTENANCE.md` and `../web/tests/browser/README.md` for coverage.
-For Research, validation verifies that every
-committed digest JSON file is registered by the static adapter and satisfies the
-digest guardrails.
+See [Project Status](../PROJECT_STATUS.md#current-validation-baseline) and the
+[browser guide](../web/tests/browser/README.md) for coverage. Research validation
+checks that every committed digest JSON file is registered by the static adapter
+and satisfies the digest guardrails.
 
 ## Weekly Content and Project Workflows
 
@@ -149,7 +147,7 @@ The publishing tool is deterministic repository tooling. It does not:
 - generate editorial text;
 - add reader-facing behavior.
 
-The digest adapter sorts newest first. The homepage includes only weeks with
-both a registered Research digest and Engineering briefing, defaults to the
-newest paired week, and retains the multi-week timeline. Publishing Research
-alone does not guarantee a new homepage week.
+The homepage week picker uses the union of registered Engineering and Research
+week-end dates, newest first. The latest registered date opens by default. A
+week with one track still appears and links to the other track’s archive from
+its missing-edition message. `/briefings` also lists the registered dates.

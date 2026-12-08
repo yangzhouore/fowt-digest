@@ -81,8 +81,9 @@ themes. Verify normal-text WCAG AA contrast on Canvas and Surface.
 ## Shell and navigation
 
 - Keep the wordmark, floating-wind mark, site-wide Search field, language
-  controls and theme toggle in the top bar. Search submits to `/search`.
-  Theme changes apply to the complete shell and content.
+  controls and theme toggle in the top bar. Search sends the query to `/search`.
+  `Ctrl+K` or `Cmd+K` focuses the field. At narrow widths the search field wraps
+  to a second row. Theme changes apply to the complete shell and content.
 - Keep Briefing, Projects, Companies, Industry, Digital & AI, and Subscribe
   in the primary navigation. Explore remains available at `/explore`.
 - At wide widths use the sidebar. Below 960px use one non-modal navigation
@@ -116,8 +117,8 @@ original headlines, metadata, and citations when localizing surrounding UI.
 ## Editorial images
 
 The homepage shows the week picker above the Engineering and Research tracks
-and retains a screen-reader heading. Verified editorial imagery belongs within
-the Engineering Lead Story.
+and retains a screen-reader heading. Any verified briefing image belongs inside
+the first displayed Engineering story.
 
 Images require reviewed provenance. Attach an approved image to an exact
 canonical item or entity. Record what it depicts, the original source, credit,
@@ -130,5 +131,6 @@ Without a verified image, use a complete text-first presentation. Exclude
 scraped images, AI depictions of actual events, and unsourced stock used as
 evidence. The homepage registry lives in `web/app/editorial-images.ts` and
 keys each record by edition slug and briefing item ID. Commit approved
-derivatives under `web/public/editorial/`. The first selected Engineering item
-remains the lead regardless of image availability.
+derivatives under `web/public/editorial/`. Image availability never changes
+which Engineering story is shown first. Industry Map illustrations follow the
+separate [Industry Map guidance](INDUSTRY_MAP_V1.md).

@@ -1,28 +1,18 @@
 # Browser smoke tests
 
-Thirty-five Chromium tests protect homepage / latest-edition navigation, Projects
-filtering and expansion, project-detail navigation, language switching, public
-evidence navigation, honest review states, connected Project / Engineering / Industry
-journeys, unique company anchors, and mobile Chinese / dark presentation.
-They also cover all ten Digital & AI application cards, evidence filters,
-four pathways and comparison scrolling, internal evidence readers and exact
-return contexts, Engineering date/year search and region filters, Research
-search/paper/edition/candidate navigation, and Methodology/About mobile reading.
-Chinese content checks additionally cover Project narrative and filter-state
-preservation, About and Digital evidence translations, original news/paper
-exclusions, candidate-page labels and all section entry pages in mobile dark mode.
-The broader AI × Energy guide adds seven-field reader/developer selection,
-related wind-example navigation, dated developments, conditional future pathways
-and English/Chinese desktop/mobile presentation.
-The unified guide additionally checks one ordered chapter navigation, contextual
-workflow selection without stale cards, both evidence collections, all ten task
-deep links, related development links and browser back/forward. Existing workflow
-journeys select the parent topic before its task; the separate lifecycle map is removed.
-Four language-storage regressions cover normal persistence/reload, denied storage
-access, denied reads and failed writes while keeping navigation and toggles usable.
-They use visible reader-facing content, not dataset counts or fixed edition dates.
-Uncaught browser errors and console errors fail the tests. Decorative Google
-company favicons are stubbed so third-party availability cannot affect acceptance.
+The shared Chromium suite covers the homepage week picker and edition links,
+desktop and mobile navigation, Engineering and Research archives, Projects
+and public evidence, Company Intelligence, Industry Map, Digital & AI, Global
+Search, Subscribe, and the explanatory pages. It exercises keyboard operation,
+deep links, responsive layouts, and English/Simplified Chinese in both themes.
+Language-storage tests cover persistence, blocked access, failed reads, and
+failed writes.
+
+Subscribe uses an isolated server fixture with in-memory PostgreSQL and
+intercepted mail. Live Neon and Resend credentials are unnecessary. Shared
+smoke helpers fail on unexpected browser runtime and console errors and stub
+decorative Google company favicons where needed so third-party availability
+does not determine the result.
 
 From `web/`, run:
 
@@ -49,7 +39,8 @@ depending on a third-party website being available during CI.
 
 ## Industry guide acceptance
 
-The shared suite checks the company directory and connected project journeys.
+The shared suite checks the Industry Map modules, company directory, and
+connected project journeys.
 The four country guides have a separate local suite; CI does not run this
 additional browser command. Run it sequentially after the shared suite because
 both configurations own port 3100:
@@ -59,7 +50,7 @@ node --test data/industry/country-guides.test.js data/industry/uk-guide.test.js
 npx.cmd playwright test --config=app/industry/browser.playwright.config.ts
 ```
 
-This adds 62 Node checks and 12 Chromium journeys for the overview and
+These focused checks cover the overview and
 UK/Germany/Norway/China guides, keyboard disclosures, source scopes, country
 navigation and 390px Chinese/dark table scrolling. Both suites fail on runtime
 and console errors. Screenshots are local review artifacts, not golden-image
@@ -75,9 +66,10 @@ stored separately from canonical records. Engineering news and Research paper
 content, proper names and original citation titles retain their source language.
 See [the translation audit](../../../docs/CHINESE_TRANSLATION_AUDIT.md) for scope,
 coverage and fallback behaviour.
-Theme uses CSS and the shared shell's radio inputs. It survives client-side
+Theme uses the shared header’s toggle button and CSS. It survives client-side
 navigation while the shell stays mounted and resets on a full reload. Exercise
 English/Chinese and light/dark independently. Original sources and identifiers
 remain unchanged.
 See [the maintenance review](../../../docs/WEBSITE_MAINTENANCE.md)
-for the section map, validation evidence and remaining limits.
+for the historical acceptance record. [Project Status](../../../PROJECT_STATUS.md#current-validation-baseline)
+describes the current baseline.

@@ -1,7 +1,9 @@
-# Industry Map V1 migration
+# Industry Map
 
-The overview introduces five modules. Each linked module has a short reading
-path and points back to existing evidence or canonical profiles.
+The overview at `/industry` leads to five bilingual learning modules. Each module
+has a short reading path and points to existing evidence or canonical profiles.
+The [module registry](../web/data/industry/learning-modules.ts) owns the slugs and
+reference links. The module pages use `/industry/learn/[sector]`.
 
 | Module | Material reused | Presentation |
 | --- | --- | --- |

@@ -34,8 +34,8 @@ descending, then stable paper ID. Selection excludes Not Relevant records and
 respects the configured limit; the weekly skill uses up to five. There is no
 journal-impact-factor input, LLM score, or Research diversity balancing.
 
-See `PIPELINE_DATA_MODEL.md` for stage shapes and
-`SELECTION_TRANSPARENCY.md` for scoring and reconstruction rules.
+See the [pipeline data model](PIPELINE_DATA_MODEL.md) for stage shapes and
+[selection transparency](SELECTION_TRANSPARENCY.md) for scoring and reconstruction rules.
 
 ## Failure Handling
 
@@ -89,18 +89,19 @@ pushes, schedules, or deploys. Approval is a repository review process, not an
 implemented per-record approval state machine.
 
 Research candidate pools and their adapter registration are separate reviewed
-static artifacts. The publisher does not export them. See
-`WEBSITE_PUBLISHING_WORKFLOW.md` for the operational workflow.
+static artifacts. The publisher leaves these artifacts to the separate review
+workflow. See the [publishing guide](WEBSITE_PUBLISHING_WORKFLOW.md).
 
 ## Repository Responsibilities
 
 - `pipeline/`: deterministic Research data production and tests.
 - `tools/`: local publication/validation helper.
-- `web/`: static Next.js presentation, committed data, adapters, and validators.
-- `skills/`: operational Research, Engineering news, and Project Intelligence
-  instructions; these do not add website automation.
-- `.github/workflows/ci.yml`: Python tests and website data tests, lint, build,
-  and whitespace validation for PRs/pushes to main; manual dispatch is supported.
+- `web/`: committed intelligence, adapters, validators, Next.js presentation,
+  and the isolated Subscribe subsystem.
+- `skills/`: repository procedures, indexed in the [handover](../PROJECT_HANDOVER.md#repository-skills).
+- [CI](../.github/workflows/ci.yml): pipeline tests, website validation and build,
+  Chromium smoke, and whitespace checks for PRs and pushes to `main`. Manual
+  dispatch is supported.
 
 Engineering Briefing, Industry, Projects/Project Intelligence, and Digital & AI
 are independent curated website datasets. Engineering has its own deterministic
@@ -110,7 +111,11 @@ FID status, qualitative readiness gates, and watchpoints. Methodology explains
 these distinctions. English/Simplified Chinese interface state and Light/Dark
 theme remain local presentation concerns; source records are not rewritten.
 
-Vercel Git integration deploys committed main. No backend, database, CMS, API
-routes, scheduled collection/publication, semantic search, runtime translation,
-or runtime AI writing is implemented. AI editorial records in the data-model
-document are unimplemented design references requiring separately accepted scope.
+Vercel Git integration deploys committed `main`. Global Search derives its
+index from committed intelligence and ranks in the browser. Subscribe alone uses
+server-side persistence, email, and scheduling. Its Vercel Cron invokes delivery
+from committed data. Research collection and publication remain local. See the
+[Subscribe runbook](SUBSCRIBE_MVP.md) for setup and production acceptance.
+
+AI editorial records in the data model are design references. Runtime writing,
+translation, and semantic search are outside the implemented pipeline.

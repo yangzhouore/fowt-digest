@@ -11,15 +11,17 @@ English and Simplified Chinese.
 | --- | --- | --- |
 | Engineering | `/engineering` | Read weekly briefings and inspect the evidence and selection behind them. |
 | Research | `/archive` | Browse weekly digests, paper details and available candidate pools. |
-| Industry | `/industry` | Explore the value chain, company roles and country guides. |
+| Industry Map | `/industry` | Learn about technology, supply chains, project lifecycle, power and finance, and four country ecosystems. |
 | Projects | `/projects` | Find documented projects and inspect their status, participants and evidence. |
 | Company Intelligence | `/companies` | Follow source-backed company timelines and their recorded project relationships. |
 | Digital & AI | `/digital-ai` | Explore practical workflows, energy pathways and supporting Signals. |
 | Global Search | `/search` | Find companies, projects and source-backed content using deterministic entity-first search. |
 | Subscribe | `/subscribe` | Choose a weekly digest or Company Brief, confirm by email, and manage or cancel without an account. |
 
-The homepage brings Engineering and Research into a shared weekly view. See
-[Project Status](PROJECT_STATUS.md) for current capabilities and limitations.
+The homepage opens on the latest registered week and lets readers select earlier
+weeks. Engineering and Research publish independently, so a week can have either
+track or both. See [Project Status](PROJECT_STATUS.md) for current capabilities
+and limitations.
 
 ## What to read
 

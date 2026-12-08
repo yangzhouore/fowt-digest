@@ -1,5 +1,9 @@
 # Website Maintenance and Code Review
 
+> Historical review. For current routes and ownership, see the
+> [handover](../PROJECT_HANDOVER.md). For current validation commands and status,
+> see [Project Status](../PROJECT_STATUS.md#current-validation-baseline).
+
 Reviewed 2026-10-26 against `main` at `580a83e` (merged weekly PR #48).
 Branch: `chore/codebase-review-documentation`.
 
@@ -57,6 +61,8 @@ Paths below are relative to the repository root.
    acceptance suite. Historical milestone/design docs remain historical records.
 
 ## Running and Maintaining the Website
+
+These instructions document the workflow at the time of the review.
 
 Install pytest and website dependencies as described in `../README.md`.
 Use the committed `web/package-lock.json` with `npm.cmd ci`; CI uses Python 3.14

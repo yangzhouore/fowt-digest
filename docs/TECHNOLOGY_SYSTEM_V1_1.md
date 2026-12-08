@@ -4,8 +4,8 @@ The overview uses the AI-generated illustration supplied by the user. The
 original 1448 × 1086 PNG is stored in
 `web/public/editorial/industry/floating-offshore-wind-turbine-system-components.png`.
 The caption identifies it as conceptual and provides a full-size view via the
-image link. The [FOWT Digest schematic](/industry/uk#uk-machine) remains in the
-UK guide.
+image link. The [UK guide renderer](../web/app/industry/country-system-guide.tsx)
+provides the FOWT Digest schematic at `/industry/uk#uk-machine`.
 
 The six chapter references use text frames with visible publisher credits.
 The links open the original figure at its native size where the direct asset

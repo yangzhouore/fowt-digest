@@ -642,14 +642,14 @@ test("project evidence links navigate to bounded sources and preserve review dat
   await expect(page.getByText("After", { exact: true }).first()).toBeVisible();
 });
 
-test("legacy profiles show unrecorded reviews and stored evidence, with explicit empty areas", async ({ page }) => {
-  await page.goto("/projects/hywind-scotland");
+test("a partial review preserves the unrecorded completion date and shows public evidence boundaries", async ({ page }) => {
+  await page.goto("/projects/haiyou-guanlan");
   await expect(page.getByText("Assessment review: not recorded", { exact: true })).toBeVisible();
-  await expect(page.getByText("No assessment review history recorded", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Partial public-source review/ })).toBeVisible();
   await page.locator("#evidence-permitting summary").click();
   await expect(page.locator("#evidence-permitting").getByText("No linked evidence recorded", { exact: true })).toBeVisible();
   await page.locator("#evidence-engineering summary").click();
-  await expect(page.locator("#evidence-engineering").getByText("Stored source-backed record", { exact: true }).first()).toBeVisible();
+  await expect(page.locator("#evidence-engineering").getByText("Public webpage inspected", { exact: false }).first()).toBeVisible();
 });
 
 test("public evidence stays accessible on mobile in Chinese and dark theme", async ({ page }) => {

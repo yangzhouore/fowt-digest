@@ -8,7 +8,7 @@ const ts = require("typescript");
 const { validateEvidenceDataset, AREAS } = require("./validate-project-public-evidence");
 const factual = require("../data/projects/projects.json");
 const evidence = require("../data/projects/public-evidence.json");
-const validate = (data = evidence, facts = factual) => validateEvidenceDataset(data, facts, { today: "2026-10-21" });
+const validate = (data = evidence, facts = factual) => validateEvidenceDataset(data, facts);
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const pilot = (data) => data.projects.find((project) => project.projectId === "green-volt");
 
@@ -56,7 +56,7 @@ for (const [name, mutate, pattern] of [
   ["unresolved watchpoint", (d) => d.projects[0].areas[0].watchpointRefs.push("unrecorded signal"), /watchpoint/],
   ["invented review date", (d) => d.projects[0].reviewedOn = "2026-10-21", /unexpected field reviewedOn/],
   ["malformed date", (d) => pilot(d).reviews[0].date = "2026-02-30", /valid YYYY/],
-  ["future date", (d) => pilot(d).reviews[0].date = "2027-01-01", /future/],
+  ["future date", (d) => pilot(d).reviews[0].date = "9999-01-01", /future/],
   ["access after review", (d) => pilot(d).reviews[0].sources[0].accessedDate = "2026-10-22", /access date follows/],
   ["unreviewed finding source", (d) => pilot(d).reviews[0].sources[0].material = "unavailable", /not actually inspected/],
   ["incomplete review scope", (d) => pilot(d).reviews[0].scope.pop(), /all six areas/],
@@ -84,17 +84,21 @@ test("resolves source provenance per item without inheriting unrelated project s
   const revenue = resolved.areas.find((area) => area.area === "Revenue");
   assert.deepEqual(copy(revenue.items[0].sources.map((source) => source.sourceId)), ["src-green-volt-cfd-ar6-govuk"]);
   assert.equal(revenue.items[0].sources[0].accessedDate, "2026-09-02");
-  assert.equal(revenue.items[0].sources[0].inspection.accessedDate, "2026-10-21");
+  const latestInspection = pilot(evidence).reviews.flatMap((review) => review.sources)
+    .filter((source) => source.sourceId === "src-green-volt-cfd-ar6-govuk" && source.material === "public_webpage")
+    .sort((a, b) => b.accessedDate.localeCompare(a.accessedDate))[0];
+  assert.equal(revenue.items[0].sources[0].inspection.accessedDate, latestInspection.accessedDate);
+  assert.notEqual(revenue.items[0].sources[0].accessedDate, latestInspection.accessedDate);
 });
 
 test("completed review dates exclude later partial reviews and never use source/event dates", () => {
   const data = copy(evidence);
   const record = pilot(data);
   const partial = { ...copy(record.reviews[0]), id: "partial", outcome: "partial", date: "2026-10-22" };
-  record.reviews.push(partial);
+  record.reviews = [record.reviews[0], partial];
   const adapter = loadAdapter(data);
   assert.equal(adapter.getProjectReviewSummary("green-volt").reviewedOn, "2026-10-21");
-  assert.equal(adapter.getProjectReviewSummary("hywind-scotland").reviewedOn, null);
+  assert.equal(adapter.getProjectReviewSummary("haiyou-guanlan").reviewedOn, null);
   record.reviews = [partial];
   assert.equal(loadAdapter(data).getProjectReviewSummary("green-volt").reviewedOn, null);
 });
@@ -123,10 +127,24 @@ test("timeline and relationship references retain event precision and historical
 });
 
 test("unreviewed stored records never acquire newly inspected labels", () => {
-  const resolved = loadAdapter().getProjectPublicEvidence(projectWithRelations("hywind-scotland"));
-  assert.ok(resolved.areas.flatMap((area) => area.items).flatMap((item) => item.sources).every((source) => source.inspection === null));
+  const data = copy(evidence);
+  data.projects.find((project) => project.projectId === "hywind-scotland").reviews = [];
+  const resolved = loadAdapter(data).getProjectPublicEvidence(projectWithRelations("hywind-scotland"));
+  const sources = resolved.areas.flatMap((area) => area.items).flatMap((item) => item.sources);
+  assert.ok(sources.length > 0);
+  assert.ok(sources.every((source) => source.inspection === null));
 });
 
-test("only three approved pilots contain completed substantive review records", () => {
-  assert.deepEqual(evidence.projects.filter((project) => project.reviews.some((review) => review.outcome === "completed")).map((project) => project.projectId).sort(), ["campionwind", "green-volt", "hywind-tampen"]);
+test("the public audit covers the full inventory and preserves the three original pilot reviews", () => {
+  const pilotIds = evidence.projects.filter((project) => project.reviews.some((review) =>
+    review.outcome === "completed" && review.date === "2026-10-21")).map((project) => project.projectId).sort();
+  assert.deepEqual(pilotIds, ["campionwind", "green-volt", "hywind-tampen"]);
+  for (const project of evidence.projects) {
+    const review = project.reviews.find((entry) => entry.id === project.projectId + "-review-2026-12-09");
+    assert.ok(review, project.projectId);
+    assert.deepEqual(review.findings.map((finding) => finding.area), AREAS);
+    assert.ok(review.sources.some((source) => ["public_document", "public_webpage"].includes(source.material)), project.projectId);
+  }
+  assert.equal(loadAdapter().getProjectReviewSummary("hywind-scotland").reviewedOn, "2026-12-09");
+  assert.equal(loadAdapter().getProjectReviewSummary("green-volt").reviewedOn, "2026-10-21");
 });

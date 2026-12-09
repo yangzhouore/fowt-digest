@@ -117,7 +117,7 @@ test("coverage orders original source dates, not assessment dates or scores", ()
   for (const link of links) assert.equal(link.href, `/engineering/${link.editionSlug}#item-${link.briefingItemId}`);
 });
 
-test("all 92 accepted company-ID roles resolve without changing scope or history", () => {
+test("all accepted company-ID roles resolve without changing scope or history", () => {
   const expected = factual.projectCompanyRelationships.filter((relationship) => relationship.industryCompanyId);
   const roleIds = [];
   for (const id of new Set(expected.map((relationship) => relationship.industryCompanyId))) {
@@ -134,7 +134,7 @@ test("all 92 accepted company-ID roles resolve without changing scope or history
       assert.deepEqual(clone(role.sources.map((source) => source.sourceId)), original.sourceIds);
     }
   }
-  assert.equal(roleIds.length, 92);
+  assert.equal(roleIds.length, new Set(roleIds).size);
   assert.deepEqual(roleIds.sort(), expected.map((role) => role.id).sort());
   assert.equal(adapter.getCompanyProfileHref(null), null);
   assert.equal(adapter.getCompanyProfileHref("not-in-catalogue"), null);
@@ -143,7 +143,8 @@ test("all 92 accepted company-ID roles resolve without changing scope or history
 
 test("source-free, null or name-similar relationships do not create company backlinks", () => {
   const project = load("data/project-adapter.ts").getProjectBySlug("green-volt");
-  assert.ok(project.relationships.every((relationship) => relationship.industryCompanyId === null));
+  assert.ok(project.relationships.some((relationship) => relationship.industryCompanyId === null));
+  assert.ok(project.relationships.some((relationship) => relationship.industryCompanyId === "siemens-gamesa" && relationship.status === "announced"));
   assert.equal(adapter.buildCompanyProjectRecords("equinor", [project], new Set(["equinor"])).length, 0);
   const forged = { ...project, relationships: [{ ...project.relationships[0], industryCompanyId: "equinor", sourceIds: ["missing"] }] };
   assert.equal(adapter.buildCompanyProjectRecords("equinor", [forged], new Set(["equinor"])).length, 0);

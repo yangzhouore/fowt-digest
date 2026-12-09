@@ -358,7 +358,7 @@ function buildOverviewIntelligence(project: Project) {
       ["SECURED", "Onshore and offshore consent granted."],
       ["SECURED", "400 MW AR6 CfD secured; oil-and-gas offtake is unresolved."],
       ["ACTIVE", "Worley FEED and 2026 survey work support detailed design."],
-      ["UNKNOWN", "Major supply and EPCI awards are not verified."],
+      ["ACTIVE", "Turbine manufacturing capacity reserved; Aberdeen marshalling letter of intent signed. Firm supply and EPCI awards remain unverified."],
       ["NOT VERIFIED", "No public FID or financial close announcement verified."],
       ["NOT STARTED", "No fabrication, construction, or installation start verified."],
     ];

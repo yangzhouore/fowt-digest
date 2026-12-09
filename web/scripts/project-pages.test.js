@@ -120,7 +120,10 @@ test("overview preserves every project and its original assessment, watchpoints 
 test("overview keeps explicit FID evidence independent of operational or pre-construction lifecycle", () => {
   const items = overviewAdapter.getProjectIndexItems();
   assert.equal(items.find((p) => p.id === "hywind-tampen").fid, "confirmed");
-  assert.equal(items.find((p) => p.id === "hywind-scotland").fid, "not_verified");
+  assert.equal(items.find((p) => p.id === "hywind-scotland").fid, "confirmed");
+  assert.equal(items.find((p) => p.id === "windfloat-atlantic").fid, "not_verified");
+  assert.equal(items.find((p) => p.id === "ossian").fid, "not_verified");
+  assert.equal(items.find((p) => p.id === "muir-mhor").fid, "not_verified");
   assert.equal(items.find((p) => p.id === "green-volt").fid, "not_verified");
   assert.equal(items.find((p) => p.id === "campionwind").fid, "not_reached");
 });
@@ -138,7 +141,8 @@ test("overview readiness covers six gates without changing recorded qualitative 
     }
   }
   const greenVolt = overviewAdapter.getProjectIndexItems().find((p) => p.id === "green-volt");
-  assert.equal(greenVolt.readiness.find((g) => g.area === "Procurement").state, "UNKNOWN");
+  assert.equal(greenVolt.readiness.find((g) => g.area === "Procurement").state, "ACTIVE");
+  assert.match(greenVolt.readiness.find((g) => g.area === "Procurement").evidence, /capacity reserved.*awards remain unverified/);
   assert.match(greenVolt.readiness.find((g) => g.area === "Revenue").evidence, /offtake is unresolved/);
   assert.equal(JSON.stringify(greenVolt.unstructuredGates), JSON.stringify(projectDataset.projects.find((p) => p.id === "green-volt").intelligence.currentGates));
 });

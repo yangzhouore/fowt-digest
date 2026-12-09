@@ -645,7 +645,10 @@ test("project evidence links navigate to bounded sources and preserve review dat
 test("a partial review preserves the unrecorded completion date and shows public evidence boundaries", async ({ page }) => {
   await page.goto("/projects/haiyou-guanlan");
   await expect(page.getByText("Assessment review: not recorded", { exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Partial public-source review/ })).toBeVisible();
+  const history = page.getByRole("region", { name: "Review history & changes" });
+  await expect(history.getByRole("heading", { name: /Partial public-source review/ })).toHaveCount(2);
+  await expect(history.getByText(/^CNOOC and its contractor corroborate/)).toBeVisible();
+  await expect(history.getByText(/^Targeted follow-up to the existing public-source review/)).toBeVisible();
   await page.locator("#evidence-permitting summary").click();
   await expect(page.locator("#evidence-permitting").getByText("No linked evidence recorded", { exact: true })).toBeVisible();
   await page.locator("#evidence-engineering summary").click();

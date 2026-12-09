@@ -745,6 +745,43 @@
           ],
           "summary": "Principle Power identifies the operating 50 MW Scottish wind farm; the Vestas release covers the five larger turbines, separately from the early unit.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Procurement"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-supply-bourbon-kincardine-first",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the procurement finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-supply-kincardine-navantia",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the procurement finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Procurement",
+              "note": "The contractors document initial turbine installation and fabrication, not the complete contract or acceptance chain for the commercial array.",
+              "sourceIds": [
+                "src-supply-bourbon-kincardine-first",
+                "src-supply-kincardine-navantia"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The contractors document initial turbine installation and fabrication, not the complete contract or acceptance chain for the commercial array.",
+          "limitations": "Obtain the complete operational acceptance record and any standalone FID or financing record."
         }
       ],
       "changes": []
@@ -794,7 +831,12 @@
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "windfloat-atlantic-eib-loan-2018"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -906,9 +948,108 @@
           ],
           "summary": "The project and platform supplier confirm an operating Portuguese floating farm; 25 MW is the stated project figure.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Financing / FID"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-wa",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the financing / fid finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-windfloat-atlantic-official",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the financing / fid finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Financing / FID",
+              "note": "The EIB records a €60 million loan signature on 18 October 2018. The operator’s chronology places financial close in October 2018.",
+              "sourceIds": [
+                "src-project-phase2-wa",
+                "src-windfloat-atlantic-official"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The EIB records a €60 million loan signature on 18 October 2018. The operator’s chronology places financial close in October 2018.",
+          "limitations": "An exact financial-close day, standalone FID, and operating revenue terms were not established."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "windfloat-atlantic-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "windfloat-atlantic-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID not verified. The dataset verifies turbine procurement, first generation, and full operation, but not a standalone FID or financial-close date.",
+          "after": "FID not verified. The EIB signed a €60 million loan on 18 October 2018 and the operator reports financial close in October 2018. A standalone FID record was not found.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-wa",
+            "src-windfloat-atlantic-official"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "windfloat-atlantic-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - SECURED: The operator reports October 2018 financial close, and the EIB records its loan signature on 18 October. A standalone FID is not verified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-wa",
+            "src-windfloat-atlantic-official"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "windfloat-atlantic-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Timeline: EIB loan agreement signed",
+          "before": "No milestone recorded",
+          "after": "2018-10-18 — EIB loan agreement signed. The European Investment Bank signed a €60 million loan agreement. The operator’s chronology separately places financial close in October 2018.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-wa"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-09-phase-2-change-4",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "windfloat-atlantic-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Current evidence boundary",
+          "before": "Standalone FID or financial-close date is UNKNOWN.",
+          "after": "A standalone FID record and the precise financial-close day are unknown.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-wa",
+            "src-windfloat-atlantic-official"
+          ]
+        }
+      ]
     },
     {
       "projectId": "provence-grand-large",
@@ -951,7 +1092,12 @@
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "pgl-fid-2021"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -1066,9 +1212,98 @@
           ],
           "summary": "Project pages corroborate the 25 MW, three-turbine Gulf of Fos floating pilot and its stakeholder roles.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Financing / FID"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-pgl",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The project company reports FID on 18 November 2021 and secured financing by EDF Renewables and Maple Power."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Financing / FID",
+              "note": "The project company reports FID on 18 November 2021 and secured financing by EDF Renewables and Maple Power.",
+              "sourceIds": [
+                "src-project-phase2-pgl"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The project company reports FID on 18 November 2021 and secured financing by EDF Renewables and Maple Power.",
+          "limitations": "Obtain a financial-close instrument or date, current tariff terms and the disposition of individual consent conditions."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "provence-grand-large-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID not verified. The project is commissioned, but the dataset does not include a standalone FID or financial-close source.",
+          "after": "FID confirmed on 18 November 2021 by the project company. The announcement reports secured financing but does not state a separate financial-close date.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-pgl"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - SECURED: The project company confirms its November 2021 FID and secured financing. A separate financial-close date is not verified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-pgl"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "provence-grand-large-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Timeline: Provence Grand Large announced final investment decision",
+          "before": "No milestone recorded",
+          "after": "2021-11-18 — Provence Grand Large announced final investment decision. The project company announced FID and said EDF Renewables and Maple Power secured financing.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-pgl"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-09-phase-2-change-4",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Current evidence boundary",
+          "before": "Standalone FID or financial-close date is UNKNOWN.",
+          "after": "A separate financial-close date and operating revenue terms are not verified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-pgl"
+          ]
+        }
+      ]
     },
     {
       "projectId": "eolmed",
@@ -1108,6 +1343,10 @@
             {
               "kind": "confirmed_fact",
               "key": "BW Ideol records a May 2022 final investment decision and 2022 construction start."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "eolmed-financial-close-2022"
             }
           ],
           "boundary": null,
@@ -1123,6 +1362,10 @@
             {
               "kind": "confirmed_fact",
               "key": "BW Ideol records first power in April 2026 and full capacity in May 2026."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "eolmed-construction-start"
             }
           ],
           "boundary": null,
@@ -1235,9 +1478,84 @@
           ],
           "summary": "Qair and BW Ideol confirm the floating Mediterranean pilot is operating; 30 MW remains supported.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "eolmed-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Financing / FID"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-eol",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Qair’s May 2026 press kit places financing completion in April 2022 and the start of construction on 1 May 2022. These are distinct from the existing May FID record."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Financing / FID",
+              "note": "Qair’s May 2026 press kit places financing completion in April 2022 and the start of construction on 1 May 2022. These are distinct from the existing May FID record.",
+              "sourceIds": [
+                "src-project-phase2-eol"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Qair’s May 2026 press kit places financing completion in April 2022 and the start of construction on 1 May 2022. These are distinct from the existing May FID record.",
+          "limitations": "The exact FID day, financing terms and electricity sale terms were not established."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "eolmed-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "eolmed-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - SECURED: May 2022 FID is source-backed.",
+          "after": "Financing / FID - SECURED: Qair reports financing completion in April 2022. BW Ideol reports FID in May 2022.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-eol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Timeline: Qair records Eolmed financing completion",
+          "before": "No milestone recorded",
+          "after": "2022-04 — Qair records Eolmed financing completion. Qair’s May 2026 press kit records financing completion in April 2022.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-eol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Timeline: Eolmed construction began",
+          "before": "2022 — Construction period started. Eolmed construction phase began.",
+          "after": "2022-05-01 — Eolmed construction began. Qair’s May 2026 press kit places construction start on 1 May 2022.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-eol"
+          ]
+        }
+      ]
     },
     {
       "projectId": "demosath",
@@ -1298,6 +1616,10 @@
             {
               "kind": "timeline_event",
               "key": "demosath-phase-two-2026"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "demosath-installation-completed-2023"
             }
           ],
           "boundary": null,
@@ -1399,6 +1721,44 @@
           ],
           "summary": "RWE and Saitec corroborate the 2 MW operational demonstrator at BiMEP and the single-point-moored SATH platform.",
           "limitations": "The former installation link returned unrelated content. The new project page names phase-two participants without documenting a transfer of equity or a precise day."
+        },
+        {
+          "id": "demosath-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-demo",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the execution finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-demo-rwe",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the execution finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Execution",
+              "note": "Windstaller describes tow-out, hook-up and dynamic cable installation completed by its August 2023 announcement. RWE reported grid supply on 18 September 2023.",
+              "sourceIds": [
+                "src-project-phase2-demo",
+                "src-project-phase2-demo-rwe"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Windstaller describes tow-out, hook-up and dynamic cable installation completed by its August 2023 announcement. RWE reported grid supply on 18 September 2023.",
+          "limitations": "Post-demonstration disposition, energy sale terms and detailed investment records remain unverified."
         }
       ],
       "changes": [
@@ -1428,6 +1788,20 @@
           "rationale": "Current assessment updated within the inspected public-source scope.",
           "sourceIds": [
             "src-saitec-demosath-phase-two-2026"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Timeline: Windstaller announced DemoSATH installation complete",
+          "before": "No milestone recorded",
+          "after": "2023-08-18 — Windstaller announced DemoSATH installation complete. Windstaller reported completion of tow-out, offshore hook-up and dynamic cable installation by 18 August 2023.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-demo"
           ]
         }
       ]
@@ -1480,7 +1854,12 @@
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "pentland-development-capital-2025"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": [
             "FID or financial close: Would convert Pentland from pre-FID into a committed construction case."
@@ -1582,9 +1961,70 @@
           ],
           "summary": "Pentland’s project site identifies a floating project off Dounreay, with consent and AR7 support; construction commitment is unverified.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Financing / FID"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-pent",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The National Wealth Fund confirms public investment in development with Great British Energy and the Scottish National Investment Bank. This does not establish a construction financing close or FID."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Financing / FID",
+              "note": "The National Wealth Fund confirms public investment in development with Great British Energy and the Scottish National Investment Bank. This does not establish a construction financing close or FID.",
+              "sourceIds": [
+                "src-project-phase2-pent"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The National Wealth Fund confirms public investment in development with Great British Energy and the Scottish National Investment Bank. This does not establish a construction financing close or FID.",
+          "limitations": "Verify advancement from development investment to construction funding, firm contracts and notices to proceed."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT VERIFIED: No public FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - ACTIVE: UK public institutions confirmed development-stage investment in November 2025. Construction financial close and FID are unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-pent"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Timeline: Public institutions announced Pentland development investment",
+          "before": "No milestone recorded",
+          "after": "2025-11-19 — Public institutions announced Pentland development investment. The National Wealth Fund reported development-stage investment with Great British Energy and the Scottish National Investment Bank. This does not constitute construction FID.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-pent"
+          ]
+        }
+      ]
     },
     {
       "projectId": "erebus-floating-wind-farm",
@@ -1740,6 +2180,36 @@
           ],
           "summary": "Welsh consent and Principle Power’s 100 MW project account corroborate the floating demonstration project and its pre-construction status.",
           "limitations": "The government award and Welsh consent are separate instruments. The project still needs an original firm supply award and FID evidence."
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-ere",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Blue Gem identifies the February 2023 marine licence and the March 2023 Section 36 consent as separate steps."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "Blue Gem identifies the February 2023 marine licence and the March 2023 Section 36 consent as separate steps.",
+              "sourceIds": [
+                "src-project-phase2-ere"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Blue Gem identifies the February 2023 marine licence and the March 2023 Section 36 consent as separate steps.",
+          "limitations": "Obtain the operative conditions and latest discharge records. Verify FID and firm construction procurement."
         }
       ],
       "changes": [
@@ -1791,7 +2261,12 @@
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "maine-puc-contract-negotiation-suspension-2025"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": [
             "Funding, offtake, or power-sale agreement: Would clarify whether the research array has a bankable revenue or cost-recovery route."
@@ -1914,9 +2389,69 @@
           ],
           "summary": "BOEM documents the Maine research lease and Pine Tree operator designation. The proposal is distinct from Gulf of Maine commercial leases.",
           "limitations": "The original Maine agency hostname was unavailable, but the alternate official hostname supplied the state policy. An executed electricity purchase agreement remains unverified."
+        },
+        {
+          "id": "gulf-of-maine-research-array-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Revenue"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-maine",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Maine PUC’s 28 March 2025 procedural order approved a temporary suspension of negotiations until Pine Tree Offshore Wind requests resumption. The action concerns the proposed power contract, separate from the federal research lease."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Revenue",
+              "note": "Maine PUC’s 28 March 2025 procedural order approved a temporary suspension of negotiations until Pine Tree Offshore Wind requests resumption. The action concerns the proposed power contract, separate from the federal research lease.",
+              "sourceIds": [
+                "src-project-phase2-maine"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Maine PUC’s 28 March 2025 procedural order approved a temporary suspension of negotiations until Pine Tree Offshore Wind requests resumption. The action concerns the proposed power contract, separate from the federal research lease.",
+          "limitations": "Check the live PUC docket and federal lease file for restart, termination or construction approvals."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "gulf-of-maine-research-array-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "gulf-of-maine-research-array-review-2026-12-09-phase-2",
+          "area": "Revenue",
+          "target": "Revenue readiness",
+          "before": "Revenue - UNKNOWN: Funding, offtake, or power-sale arrangements are not verified.",
+          "after": "Revenue - NOT VERIFIED: A March 2025 Maine PUC procedural order temporarily suspended proposed power contract negotiations. Resumption and a signed contract are unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-maine"
+          ]
+        },
+        {
+          "id": "gulf-of-maine-research-array-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "gulf-of-maine-research-array-review-2026-12-09-phase-2",
+          "area": "Revenue",
+          "target": "Timeline: Maine PUC temporarily suspended power contract negotiations",
+          "before": "No milestone recorded",
+          "after": "2025-03-28 — Maine PUC temporarily suspended power contract negotiations. PUC presiding officers approved suspension of negotiations until Pine Tree Offshore Wind requests resumption. The order concerns the proposed contract rather than the federal research lease.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-maine"
+          ]
+        }
+      ]
     },
     {
       "projectId": "goto-offshore-wind-farm",
@@ -2076,6 +2611,36 @@
           ],
           "summary": "INPEX and Chubu corroborate commercial operation since 5 January 2026 and 16.8 MW floating capacity in Goto City.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "goto-offshore-wind-farm-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-goto",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The Goto consortium documents ministerial certification of its public offering plan on 26 April 2022 and specifies eight 2.1 MW turbines."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Goto consortium documents ministerial certification of its public offering plan on 26 April 2022 and specifies eight 2.1 MW turbines.",
+              "sourceIds": [
+                "src-project-phase2-goto"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The Goto consortium documents ministerial certification of its public offering plan on 26 April 2022 and specifies eight 2.1 MW turbines.",
+          "limitations": "The certification does not close gaps on final financing, offtake terms or full installation acceptance."
         }
       ],
       "changes": []
@@ -2235,6 +2800,52 @@
           ],
           "summary": "CNOOC and its contractor corroborate the Wenchang oilfield demonstrator, 7.25 MW and 120 m water depth. Grid connection and contractor completion describe different milestones.",
           "limitations": "The ESG PDF could not be reopened. A later financial-close statement and continuous operating or availability figures were not verified. June completion is not the first grid date."
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Execution",
+            "Engineering"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-guan",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the execution finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-cnooc-guanlan-grid",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The owner’s 20 May 2023 announcement confirms grid connection, the 7.25 MW semi-submersible and the offshore setting."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Execution",
+              "note": "COOEC distinguishes offshore construction completion on 6 May from grid connection and describes the dynamic cable and installation scope. The migrated page does not clearly establish the event year on its own.",
+              "sourceIds": [
+                "src-project-phase2-guan",
+                "src-cnooc-guanlan-grid"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "CNOOC confirms the installed 7.25 MW semi-submersible, while COOEC specifies the dynamic cable scope.",
+              "sourceIds": [
+                "src-project-phase2-guan",
+                "src-cnooc-guanlan-grid"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. COOEC distinguishes offshore construction completion on 6 May from grid connection and describes the dynamic cable and installation scope. The migrated page does not clearly establish the event year on its own.",
+          "limitations": "Obtain platform operating data and a standalone investment or financing record if published."
         }
       ],
       "changes": []
@@ -2449,11 +3060,20 @@
         },
         {
           "area": "Execution",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "culzean-offshore-commissioning-2026"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "Archer reported major deliveries and tow-out complete with offshore commissioning underway on 21 October 2026."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": [
-            "Commissioning or first-power confirmation: Would move the pilot from consented/launched to operational.",
-            "Verified construction or installation milestone: Would strengthen the execution assessment if operation remains unconfirmed.",
+            "First-power confirmation: Would establish initial electricity delivery to the Culzean platform, separately from stable operation.",
+            "Commissioning completion: Would confirm the finish of offshore commissioning beyond the progress reported in October 2026.",
             "Operating data from Culzean power supply: Would show whether the hybrid offshore-platform power concept is working."
           ]
         }
@@ -2554,9 +3174,204 @@
           ],
           "summary": "TotalEnergies announced the oilfield power pilot and a future operating target. The launch date does not establish installation or operation.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Execution",
+            "Procurement"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Watchpoints",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-cul",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Archer’s 21 October 2026 trading update says main deliveries and tow-out were complete and offshore commissioning was ongoing."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Execution",
+              "note": "Archer’s 21 October 2026 trading update says main deliveries and tow-out were complete and offshore commissioning was ongoing.",
+              "sourceIds": [
+                "src-project-phase2-cul"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Archer reports completion of its main deliveries and tow-out. This does not identify all suppliers or confirm first power.",
+              "sourceIds": [
+                "src-project-phase2-cul"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Archer’s 21 October 2026 trading update says main deliveries and tow-out were complete and offshore commissioning was ongoing.",
+          "limitations": "First power, full operations, final installed turbine OEM, complete contracting chain and standalone financial close are not verified."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "normalizedStatus",
+          "before": "consented",
+          "after": "commissioning",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "sourceStatus",
+          "before": "Launched / operation not verified",
+          "after": "Offshore commissioning ongoing as reported in October 2026",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Current assessment",
+          "before": "Consented oil-and-gas electrification pilot, but operation is not verified. TotalEnergies launched a 3 MW floating wind pilot near Culzean in 2024 with expected operation by end-2025; the current dataset has consent and launch evidence, but no source confirming commissioning or commercial operation.",
+          "after": "Offshore commissioning is verified for the 3 MW Culzean platform power pilot. Archer reported main deliveries and tow-out complete on 21 October 2026, with offshore commissioning ongoing. First power and operation are not verified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-4",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Execution readiness",
+          "before": "Execution - ACTIVE: The project was launched, but operation or first power is not verified.",
+          "after": "Execution - ACTIVE: Main deliveries and tow-out were complete, with offshore commissioning ongoing as of 21 October 2026. First power and operation are unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-5",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Procurement",
+          "target": "Procurement readiness",
+          "before": "Procurement - ACTIVE: The launch announcement identifies Ocergy technology but full delivery chain and commissioning evidence are not complete.",
+          "after": "Procurement - ACTIVE: Archer confirmed completion of main project deliveries. The final installed turbine OEM and complete contracting chain remain unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-6",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Editorial inference: 2",
+          "before": "Until commissioning or power-delivery evidence is found, the project should remain consented rather than operational.",
+          "after": "Commissioning is underway. Confirmation of first power or stable operation is needed to move the project to operational.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-7",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Editorial inference: 1",
+          "before": "The material open question is not whether the pilot was launched, but whether the expected end-2025 operation milestone has actually been achieved.",
+          "after": "The original end-2025 operation target is not an observed milestone. The latest inspected primary record confirms offshore commissioning in October 2026.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-8",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Watchpoint: 2",
+          "before": "Verified construction or installation milestone: Would strengthen the execution assessment if operation remains unconfirmed.",
+          "after": "Commissioning completion: Would confirm the finish of offshore commissioning beyond the progress reported in October 2026.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-9",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Watchpoint: 1",
+          "before": "Commissioning or first-power confirmation: Would move the pilot from consented/launched to operational.",
+          "after": "First-power confirmation: Would establish initial electricity delivery to the Culzean platform, separately from stable operation.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-10",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Timeline: Archer reported Culzean offshore commissioning ongoing",
+          "before": "No milestone recorded",
+          "after": "2026-10-21 — Archer reported Culzean offshore commissioning ongoing. Archer confirmed main deliveries and tow-out complete and offshore commissioning ongoing. The date is the report date, not the commissioning start or first power.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-09-phase-2-change-11",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Publicly documented project fact",
+          "before": "No equivalent scoped fact was recorded",
+          "after": "Archer reported major deliveries and tow-out complete with offshore commissioning underway on 21 October 2026.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cul"
+          ]
+        }
+      ]
     },
     {
       "projectId": "green-volt",
@@ -2892,6 +3707,43 @@
           ],
           "summary": "The project overview and consent page corroborate the 560 MW consent envelope. The November reservation advances procurement without establishing a firm order, FID or construction.",
           "limitations": "The 400 MW award does not cover the whole consent envelope. Private purchase, port and offtake terms, FID and export consent condition discharge were not established."
+        },
+        {
+          "id": "green-volt-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Procurement"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-green-volt-turbine-reservation-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the procurement finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-ofgem-green-volt-land-access-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the procurement finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Procurement",
+              "note": "The published reservation and the Ofgem land-access record cover separate preparatory activities. Neither evidences a firm turbine purchase, construction notice, or project financial close.",
+              "sourceIds": [
+                "src-green-volt-turbine-reservation-2026",
+                "src-ofgem-green-volt-land-access-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The published reservation and the Ofgem land-access record cover separate preparatory activities. Neither evidences a firm turbine purchase, construction notice, or project financial close.",
+          "limitations": "Seek an executed supply contract, operative permit condition discharge and construction financing announcement."
         }
       ],
       "changes": [
@@ -3137,6 +3989,37 @@
           ],
           "summary": "The formal Salamander decision notice supersedes the project homepage’s older awaiting-consent wording. Offshore consent is supported; FID and firm supply remain unverified.",
           "limitations": "The developer homepage still says awaiting consent. Its formal EIA notice establishes a grant. Individual condition discharge and exact effective date were not verified in the notice."
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-sal",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The official environmental notification gives 24 July 2025 for the Scottish Ministers’ Section 36 consent and marine licences. The disclosed materials discuss compensatory measures for seabirds."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The official environmental notification gives 24 July 2025 for the Scottish Ministers’ Section 36 consent and marine licences. The disclosed materials discuss compensatory measures for seabirds.",
+              "sourceIds": [
+                "src-project-phase2-sal"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The official environmental notification gives 24 July 2025 for the Scottish Ministers’ Section 36 consent and marine licences. The disclosed materials discuss compensatory measures for seabirds.",
+          "limitations": "The grant is not evidence that conditions are discharged, contracts are signed or FID is reached."
         }
       ],
       "changes": [
@@ -3152,6 +4035,34 @@
           "rationale": "The formal notice supersedes the awaiting-consent text still visible on the developer homepage.",
           "sourceIds": [
             "src-salamander-notice-offshore-decision-2025"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - SECURED: Scottish Government lists Salamander as consented.",
+          "after": "Permitting - SECURED: The Scottish Ministers granted Section 36 consent and marine licences on 24 July 2025. Individual condition discharge is unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-sal"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: Scottish Ministers granted Salamander offshore consent",
+          "before": "2025 — Offshore Section 36 consent and marine licences granted. The formal notice confirms the Scottish Ministers’ grant for the floating wind farm. The notice inspected does not establish an exact date or discharge of individual conditions.",
+          "after": "2025-07-24 — Scottish Ministers granted Salamander offshore consent. The official environmental notification dates Section 36 consent and associated marine licences to 24 July 2025. Individual condition discharge was not verified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-sal"
           ]
         }
       ]
@@ -3289,6 +4200,36 @@
           ],
           "summary": "Qair identifies itself as sole owner of the 1 GW-class ScotWind project and confirms onshore consent. The onshore decision does not grant offshore consent.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "ayre-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-ayre",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The applicant’s Habitat Regulations Appraisal is material submitted for regulator review, not a decision or licence."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The applicant’s Habitat Regulations Appraisal is material submitted for regulator review, not a decision or licence.",
+              "sourceIds": [
+                "src-project-phase2-ayre"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The applicant’s Habitat Regulations Appraisal is material submitted for regulator review, not a decision or licence.",
+          "limitations": "Check for a Scottish Ministers’ decision and associated conditions, followed by project-level revenue and procurement."
         }
       ],
       "changes": []
@@ -3448,6 +4389,36 @@
           ],
           "summary": "Buchan confirms the up-to-960 MW floating plan, planned BW Ideol platforms and Owner’s Engineer appointment. Major delivery awards and FID remain separate.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "buchan-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-buchan-consent",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The developer distinguishes the August 2025 offshore filing, July 2026 additional environmental information and a May 2026 onshore planning grant."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The developer distinguishes the August 2025 offshore filing, July 2026 additional environmental information and a May 2026 onshore planning grant.",
+              "sourceIds": [
+                "src-buchan-consent"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The developer distinguishes the August 2025 offshore filing, July 2026 additional environmental information and a May 2026 onshore planning grant.",
+          "limitations": "The onshore grant and offshore submission do not establish an offshore consent, revenue award or FID."
         }
       ],
       "changes": []
@@ -3465,6 +4436,10 @@
             {
               "kind": "confirmed_fact",
               "key": "The developer page records earlier EIA scoping submitted in January 2023."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "marramwind-consent-application-2026"
             }
           ],
           "boundary": null,
@@ -3591,9 +4566,55 @@
           ],
           "summary": "ScottishPower confirms the floating up-to-3 GW project and the submitted offshore application, reported after the ownership restructuring.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "marramwind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-marr",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The signed application cover letter dated 5 January 2026 identifies the applicant, the up-to-3 GW scope and both Section 36 and marine licence applications. January reporting is a separate publication event."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The signed application cover letter dated 5 January 2026 identifies the applicant, the up-to-3 GW scope and both Section 36 and marine licence applications. January reporting is a separate publication event.",
+              "sourceIds": [
+                "src-project-phase2-marr"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The signed application cover letter dated 5 January 2026 identifies the applicant, the up-to-3 GW scope and both Section 36 and marine licence applications. January reporting is a separate publication event.",
+          "limitations": "Verify the recorded regulator receipt date if published, the determination and any condition discharge or contracts."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "marramwind-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "marramwind-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: MarramWind dated its offshore consent application cover letter",
+          "before": "2026-01-23 — Section 36 planning application submitted. Offshore Wind Scotland reported ScottishPower Renewables submitted the MarramWind Section 36 planning application.",
+          "after": "2026-01-05 — MarramWind dated its offshore consent application cover letter. MarramWind’s signed cover letter for the Section 36 and marine licence applications is dated 5 January 2026. The date is that of the application letter, not a separately verified regulator receipt date.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-marr"
+          ]
+        }
+      ]
     },
     {
       "projectId": "muir-mhor",
@@ -3750,6 +4771,36 @@
           ],
           "summary": "The Scottish Government announced conditional offshore consent for Muir Mhòr on 19 November 2026. Revenue, firm major awards and FID remain unverified.",
           "limitations": "The government announcement verifies offshore consent and identifies condition categories. Detailed discharge records, offshore procurement and FID were not verified."
+        },
+        {
+          "id": "muir-mhor-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-scotgov-muir-mhor-consent-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The Scottish Government describes the permitted array envelope and mitigation for seabirds and fisheries."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Scottish Government describes the permitted array envelope and mitigation for seabirds and fisheries.",
+              "sourceIds": [
+                "src-scotgov-muir-mhor-consent-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The Scottish Government describes the permitted array envelope and mitigation for seabirds and fisheries.",
+          "limitations": "Check the operative licence conditions, discharge, offshore transmission approvals and investment decision."
         }
       ],
       "changes": [
@@ -3983,6 +5034,42 @@
           ],
           "summary": "Scottish Ministers announced conditional offshore array consent on 3 December 2026. The separately consented transmission scope and FID remain open.",
           "limitations": "The original decision PDF did not open, so detailed conditions and any exact capacity discrepancy remain for follow-up. Government and developer confirmed conditional consent. Export infrastructure is separate."
+        },
+        {
+          "id": "ossian-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-ossian-array-decision-news-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The array decision is supported by the published decision announcement. The linked operative decision PDF could not be independently retrieved for condition-level re-verification."
+            },
+            {
+              "sourceId": "src-ossian-array-decision-pdf-2026",
+              "accessedDate": "2026-12-09",
+              "material": "unavailable",
+              "finding": "The linked array decision PDF did not return inspectable primary text."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The array decision is supported by the published decision announcement. The linked operative decision PDF could not be independently retrieved for condition-level re-verification.",
+              "sourceIds": [
+                "src-ossian-array-decision-news-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The array decision is supported by the published decision announcement. The linked operative decision PDF could not be independently retrieved for condition-level re-verification.",
+          "limitations": "Obtain the signed decision and conditions schedule, and assess separate transmission approvals."
         }
       ],
       "changes": [
@@ -4201,6 +5288,36 @@
           ],
           "summary": "The developers describe Arven as two ScotWind sites with a combined 2.3 GW plan east of Shetland; keep the two site envelopes distinct.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "arven-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-arven-project-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The project page documents the 2024 offshore scoping step and describes distinct 1.8 GW and 0.5 GW envelopes."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The project page documents the 2024 offshore scoping step and describes distinct 1.8 GW and 0.5 GW envelopes.",
+              "sourceIds": [
+                "src-arven-project-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The project page documents the 2024 offshore scoping step and describes distinct 1.8 GW and 0.5 GW envelopes.",
+          "limitations": "Verify post-scoping application or decision and obtain a dated primary statement before changing the recorded partner structure."
         }
       ],
       "changes": []
@@ -4218,6 +5335,14 @@
             {
               "kind": "confirmed_fact",
               "key": "The consent application covers up to 132 floating turbines plus substructures, moorings, anchors, inter-array cables, and supporting offshore infrastructure."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "bellrock-consent-application-2026"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "bellrock-offshore-transmission-scoping-2026"
             }
           ],
           "boundary": null,
@@ -4364,9 +5489,83 @@
           ],
           "summary": "Nadara’s project company filed a floating array application of up to 1.8 GW. The application does not establish offshore consent.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "bellrock-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-bell",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The applicant’s October 2026 onshore scoping report dates the offshore array application to 2 April 2026 and offshore transmission scoping filing to 14 August 2026."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The applicant’s October 2026 onshore scoping report dates the offshore array application to 2 April 2026 and offshore transmission scoping filing to 14 August 2026.",
+              "sourceIds": [
+                "src-project-phase2-bell"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The applicant’s October 2026 onshore scoping report dates the offshore array application to 2 April 2026 and offshore transmission scoping filing to 14 August 2026.",
+          "limitations": "Check for separate array and transmission outcomes, and distinguish electrical studies from construction procurement."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "bellrock-offshore-wind-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "bellrock-offshore-wind-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - ACTIVE: Wind Farm Development Area consent application is submitted; transmission consents remain future work.",
+          "after": "Permitting - ACTIVE: Array consent applications were submitted on 2 April 2026 and offshore transmission scoping was filed on 14 August. Neither is a consent decision.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-bell"
+          ]
+        },
+        {
+          "id": "bellrock-offshore-wind-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "bellrock-offshore-wind-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: Bellrock submitted offshore wind farm area applications",
+          "before": "2026-04-21 — Wind Farm Development Area consent application submitted. Bellrock submitted Section 36 and Marine Licence applications for the 1.8 GW Wind Farm Development Area.",
+          "after": "2026-04-02 — Bellrock submitted offshore wind farm area applications. Bellrock’s October 2026 scoping report records submission of the 1.8 GW Wind Farm Development Area Section 36 and marine licence applications on 2 April 2026.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-bell"
+          ]
+        },
+        {
+          "id": "bellrock-offshore-wind-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "bellrock-offshore-wind-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: Bellrock submitted offshore transmission scoping",
+          "before": "No milestone recorded",
+          "after": "2026-08-14 — Bellrock submitted offshore transmission scoping. The applicant reports a separate offshore transmission scoping submission on 14 August 2026. This is not a determination.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-bell"
+          ]
+        }
+      ]
     },
     {
       "projectId": "broadshore-offshore-wind",
@@ -4512,6 +5711,36 @@
           ],
           "summary": "Nadara’s Broadshore project page supports the up-to-900 MW floating proposal north of Fraserburgh; early works do not establish construction.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "broadshore-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-broad",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The Marine Directorate’s May 2024 scoping opinion concerns the Broadshore wind farm development areas. Scoping and hub-area design descriptions do not establish a consent."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Marine Directorate’s May 2024 scoping opinion concerns the Broadshore wind farm development areas. Scoping and hub-area design descriptions do not establish a consent.",
+              "sourceIds": [
+                "src-project-phase2-broad"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The Marine Directorate’s May 2024 scoping opinion concerns the Broadshore wind farm development areas. Scoping and hub-area design descriptions do not establish a consent.",
+          "limitations": "Seek a signed site-specific determination or a dated post-scoping filing, plus a project revenue or financing decision."
         }
       ],
       "changes": []
@@ -4651,6 +5880,36 @@
           ],
           "summary": "Northland’s project page gives the Havbredey joint-venture ownership and forward consenting programme. Forecast dates are not milestones.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "havbredey-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-hav",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "A developer EIAR’s cumulative commercial fisheries assessment identifies a Havbredey scoping report. The EIAR is for Spiorad na Mara and cannot serve as a Havbredey consent."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "A developer EIAR’s cumulative commercial fisheries assessment identifies a Havbredey scoping report. The EIAR is for Spiorad na Mara and cannot serve as a Havbredey consent.",
+              "sourceIds": [
+                "src-project-phase2-hav"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. A developer EIAR’s cumulative commercial fisheries assessment identifies a Havbredey scoping report. The EIAR is for Spiorad na Mara and cannot serve as a Havbredey consent.",
+          "limitations": "Locate the Havbredey-specific application, determination and operative conditions."
         }
       ],
       "changes": []
@@ -4795,6 +6054,36 @@
           ],
           "summary": "ESB’s project account records the ScotWind seabed rights and floating development east of Shetland.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "stoura-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Engineering"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-stou",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "ESB’s project materials describe preliminary survey and consultation work. Indicative technical parameters are not a final equipment selection."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Engineering",
+              "note": "ESB’s project materials describe preliminary survey and consultation work. Indicative technical parameters are not a final equipment selection.",
+              "sourceIds": [
+                "src-project-phase2-stou"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. ESB’s project materials describe preliminary survey and consultation work. Indicative technical parameters are not a final equipment selection.",
+          "limitations": "Check the latest regulator filing, project boundary and any final equipment or route selections."
         }
       ],
       "changes": []
@@ -4943,6 +6232,36 @@
           ],
           "summary": "Nadara’s current project pages describe Stromar as an up-to-1.5 GW proposal. Earlier option capacity and the current development envelope need to remain distinct.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "stromar-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-stromar-project-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The developer’s project material supports development and surveys, with no operative consent or FID disclosed there."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The developer’s project material supports development and surveys, with no operative consent or FID disclosed there.",
+              "sourceIds": [
+                "src-stromar-project-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The developer’s project material supports development and surveys, with no operative consent or FID disclosed there.",
+          "limitations": "Confirm the current project-level shareholder structure and any submitted consent application from primary filings."
         }
       ],
       "changes": []
@@ -5088,9 +6407,55 @@
           ],
           "summary": "Magnora’s project site confirms the 495 MW Talisk proposal and its ScotWind origin. Corporate expenditure updates do not establish a change to lease status.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "talisk-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Financing / FID"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-tal",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Magnora’s Q3 2026 notes describe NOK 50.2 million of partner loan funding for the Talisk licence fee, rather than funding for construction."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Financing / FID",
+              "note": "Magnora’s Q3 2026 notes describe NOK 50.2 million of partner loan funding for the Talisk licence fee, rather than funding for construction.",
+              "sourceIds": [
+                "src-project-phase2-tal"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Magnora’s Q3 2026 notes describe NOK 50.2 million of partner loan funding for the Talisk licence fee, rather than funding for construction.",
+          "limitations": "Seek an operative consent and any documented route-to-market or construction finance."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "talisk-offshore-wind-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "talisk-offshore-wind-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "after": "Financing / FID - ACTIVE: Magnora reports partner loan funding for the Talisk licence fee. Project construction financing and FID are unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-tal"
+          ]
+        }
+      ]
     },
     {
       "projectId": "campionwind",
@@ -5514,6 +6879,36 @@
           ],
           "summary": "The project company reports an offshore consent application for the 1,350 MW floating Cenos project. Published first-power dates are targets.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "cenos-offshore-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-cenos-documents-2025",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The January 2025 applicant file set includes the project application materials. An applicant filing is not a regulator’s grant."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The January 2025 applicant file set includes the project application materials. An applicant filing is not a regulator’s grant.",
+              "sourceIds": [
+                "src-cenos-documents-2025"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The January 2025 applicant file set includes the project application materials. An applicant filing is not a regulator’s grant.",
+          "limitations": "Verify the project and transmission determinations separately, and check revenue and financial close."
         }
       ],
       "changes": []
@@ -5652,6 +7047,36 @@
           ],
           "summary": "The Crown Estate records Equinor’s agreement for lease for the 1.5 GW Celtic Sea area. This is a separate project area from the other Round 5 sites.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "celtic-sea-round5-equinor-pda-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Procurement"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-eqc",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Equinor’s October 2026 page identifies ERM for environmental work and CMS for legal services. This establishes advisory scopes, not supply or installation contracts."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Procurement",
+              "note": "Equinor’s October 2026 page identifies ERM for environmental work and CMS for legal services. This establishes advisory scopes, not supply or installation contracts.",
+              "sourceIds": [
+                "src-project-phase2-eqc"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Equinor’s October 2026 page identifies ERM for environmental work and CMS for legal services. This establishes advisory scopes, not supply or installation contracts.",
+          "limitations": "Check marine and development consent filings, supplier awards, revenue support and FID."
         }
       ],
       "changes": []
@@ -5687,6 +7112,14 @@
             {
               "kind": "confirmed_fact",
               "key": "Each Round 5 PDA has up to 1.5 GW potential capacity."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "gwynt-glas-sumitomo-partner-2026"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The project company identifies EDF power solutions, ESB and Sumitomo Corporation as equal partners and DP Energy as a development support provider."
             }
           ],
           "boundary": null,
@@ -5786,9 +7219,145 @@
           ],
           "summary": "The Crown Estate records a 1.5 GW Gwynt Glas agreement for lease and identifies the EDF/ESB partnership.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Engineering",
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Roles",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-gown",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the engineering finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-gsc",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the engineering finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Engineering",
+              "note": "The project company announced EDF, ESB and Sumitomo as equal partners, with DP Energy providing development support. It separately reports submission of the EIA scoping report.",
+              "sourceIds": [
+                "src-project-phase2-gown",
+                "src-project-phase2-gsc"
+              ]
+            },
+            {
+              "area": "Permitting",
+              "note": "The developer reports submitting EIA scoping material, with no determination established.",
+              "sourceIds": [
+                "src-project-phase2-gown",
+                "src-project-phase2-gsc"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The project company announced EDF, ESB and Sumitomo as equal partners, with DP Energy providing development support. It separately reports submission of the EIA scoping report.",
+          "limitations": "Obtain regulator determination, current legal register details as needed, and project-level revenue arrangements and FID."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "area": "Project",
+          "target": "developerOwnerText",
+          "before": "Gwynt Glas (EDF power solutions / ESB)",
+          "after": "Gwynt Glas (EDF power solutions / ESB / Sumitomo Corporation)",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gown",
+            "src-project-phase2-gsc"
+          ]
+        },
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "area": "Engineering",
+          "target": "Current assessment",
+          "before": "Early development under a Celtic Sea Round 5 agreement for lease. Gwynt Glas, the EDF power solutions and ESB joint venture, has secured a 1.5 GW floating wind PDA, with planning, revenue, procurement, FID, and execution still ahead.",
+          "after": "Early development under a Celtic Sea Round 5 agreement for lease. EDF power solutions, ESB and Sumitomo Corporation are equal partners in Gwynt Glas, with development support from DP Energy. The developer reported EIA scoping submission; planning consent, revenue support, procurement, FID and construction are unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gown",
+            "src-project-phase2-gsc"
+          ]
+        },
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - ACTIVE: Agreement for lease is secured, but planning consent is not verified.",
+          "after": "Permitting - ACTIVE: An agreement for lease and EIA scoping submission are reported. Planning approval remains unverified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gown",
+            "src-project-phase2-gsc"
+          ]
+        },
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2-change-4",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "area": "Engineering",
+          "target": "Timeline: Gwynt Glas announced Sumitomo as an equal partner",
+          "before": "No milestone recorded",
+          "after": "2026-08-10 — Gwynt Glas announced Sumitomo as an equal partner. The project company announced equal shares for EDF power solutions, ESB and Sumitomo Corporation, with DP Energy providing development support.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gown"
+          ]
+        },
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2-change-5",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "area": "Engineering",
+          "target": "Publicly documented project fact",
+          "before": "No equivalent scoped fact was recorded",
+          "after": "The project company identifies EDF power solutions, ESB and Sumitomo Corporation as equal partners and DP Energy as a development support provider.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gown"
+          ]
+        },
+        {
+          "id": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2-change-6",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "celtic-sea-round5-gwynt-glas-pda-review-2026-12-09-phase-2",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "Gwynt Glas is identified as a joint venture between EDF power solutions and ESB.",
+          "after": "The Crown Estate described Gwynt Glas as the EDF power solutions and ESB joint venture at the 2025 award. The developer announced a third equal partner in August 2026.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gown"
+          ]
+        }
+      ]
     },
     {
       "projectId": "celtic-sea-round5-ocean-winds-pda",
@@ -5920,6 +7489,43 @@
           ],
           "summary": "Ocean Winds’ 1.5 GW Celtic Sea agreement for lease was announced in March 2026. It is not consent or construction commitment.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "celtic-sea-round5-ocean-winds-pda-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-round",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-crown-estate-round5-ocean-winds-afl-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The UK’s Round 5 environmental document defines programme requirements. The Crown Estate agreement for lease is site-specific but does not establish planning approval.",
+              "sourceIds": [
+                "src-project-phase2-round",
+                "src-crown-estate-round5-ocean-winds-afl-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The UK’s Round 5 environmental document defines programme requirements. The Crown Estate agreement for lease is site-specific but does not establish planning approval.",
+          "limitations": "Seek project-specific post-lease scoping or consent documentation, contracts and financial close."
         }
       ],
       "changes": []
@@ -5949,6 +7555,14 @@
             {
               "kind": "confirmed_fact",
               "key": "BOEM has cancelled OCS-P 0561 and processed its relinquishment."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "canopy-ocs-p-0561-title-assignment-2024"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "evt-canopy-cancellation-letter-2026"
             }
           ],
           "boundary": null,
@@ -6070,9 +7684,100 @@
           ],
           "summary": "BOEM records RWE’s September relinquishment of the Canopy lease. One California overview bullet mistakenly attributes the Invenergy settlement to Canopy; use the lease-specific entry.",
           "limitations": "The BOEM overview contains a project-name inconsistency in a summary bullet. The project-specific BOEM relinquishment instrument is preferred."
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-cantitle",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-supply-canopy-cancelled",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "BOEM dates title assignment to 4 September 2024 and confirms processed relinquishment of the California lease. Other leases in the same letter are separate.",
+              "sourceIds": [
+                "src-project-phase2-cantitle",
+                "src-supply-canopy-cancelled"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The authority’s signed letter confirms cancellation and processed relinquishment of this specific lease.",
+              "sourceIds": [
+                "src-project-phase2-cantitle",
+                "src-supply-canopy-cancelled"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. BOEM dates title assignment to 4 September 2024 and confirms processed relinquishment of the California lease. Other leases in the same letter are separate.",
+          "limitations": "Any post-termination obligations and spend already incurred were outside the records located."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Current assessment",
+          "before": "Cancelled California floating wind lease. BOEM confirms cancellation of OCS-P 0561 and processing of Canopy relinquishment after the August 2026 settlement; this supersedes the earlier conditional exit path.",
+          "after": "Cancelled California floating lease. BOEM's 20 August 2026 signed letter confirms cancellation and processed relinquishment of OCS-P 0561. Reported lease closure does not resolve any residual obligations.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cantitle",
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: BOEM made Canopy record-title assignment effective",
+          "before": "No milestone recorded",
+          "after": "2024-09-04 — BOEM made Canopy record-title assignment effective. BOEM approved assignment of record title in OCS-P 0561 to Canopy Offshore Wind LLC effective 4 September 2024.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-cantitle"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: DOI issued Canopy cancellation and relinquishment letter",
+          "before": "2026-09-03 — BOEM lists processed lease cancellation and relinquishment. BOEM lists the RWE / Canopy letter confirming cancellation and processed relinquishment. This is the document listing date, not an inferred legal effective date.",
+          "after": "2026-08-20 — DOI issued Canopy cancellation and relinquishment letter. DOI’s signed 20 August 2026 letter cancels OCS-P 0561 and confirms the processing of Canopy’s relinquishment. The other leases mentioned in the letter are separate.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-supply-canopy-cancelled"
+          ]
+        }
+      ]
     },
     {
       "projectId": "california-north-floating-ocs-p-0562",
@@ -6091,6 +7796,10 @@
             {
               "kind": "confirmed_fact",
               "key": "BOEM lists OCS-P 0562 as California North Floating LLC and active."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "BOEM's amended and restated lease gives OCS-P 0562 an effective date of 1 June 2023 and a lease area of 69,031 acres."
             }
           ],
           "boundary": null,
@@ -6213,9 +7922,54 @@
           ],
           "summary": "BOEM identifies the California North floating lease OCS-P 0562. The similarly numbered Atlantic OCS-A 0562 is a different lease and its cancellation must not be applied here.",
           "limitations": "The archive included results for Atlantic OCS-A 0562. Those documents do not apply to Pacific OCS-P 0562. The legacy developer reference PDF did not open."
+        },
+        {
+          "id": "california-north-floating-ocs-p-0562-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-ca56",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "BOEM’s restated OCS-P 0562 lease documents an effective date of 1 June 2023 and a 69,031-acre lease area. The instrument is not construction approval."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "BOEM’s restated OCS-P 0562 lease documents an effective date of 1 June 2023 and a 69,031-acre lease area. The instrument is not construction approval.",
+              "sourceIds": [
+                "src-project-phase2-ca56"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. BOEM’s restated OCS-P 0562 lease documents an effective date of 1 June 2023 and a 69,031-acre lease area. The instrument is not construction approval.",
+          "limitations": "Check for a current BOEM project-level application or decision and separate procurement and revenue records."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "california-north-floating-ocs-p-0562-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "california-north-floating-ocs-p-0562-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Publicly documented project fact",
+          "before": "No equivalent scoped fact was recorded",
+          "after": "BOEM's amended and restated lease gives OCS-P 0562 an effective date of 1 June 2023 and a lease area of 69,031 acres.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-ca56"
+          ]
+        }
+      ]
     },
     {
       "projectId": "atlas-offshore-wind-ocs-p-0563",
@@ -6238,6 +7992,10 @@
             {
               "kind": "confirmed_fact",
               "key": "BOEM says Atlas was originally Equinor Wind US LLC before record title changed."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "atlas-ocs-p-0563-title-assignment-2024"
             }
           ],
           "boundary": null,
@@ -6360,9 +8118,62 @@
           ],
           "summary": "BOEM names Atlas Offshore Wind LLC on OCS-P 0563 following the original Equinor Wind US entry; that title change does not establish a project sale to an unrelated developer.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "atlas-offshore-wind-ocs-p-0563-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-atlast",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-atlasl",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The restated OCS-P 0563 lease took effect on 1 June 2023. BOEM’s 27 June 2024 letter approved 100% record-title assignment to Atlas Offshore Wind LLC.",
+              "sourceIds": [
+                "src-project-phase2-atlast",
+                "src-project-phase2-atlasl"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The restated OCS-P 0563 lease took effect on 1 June 2023. BOEM’s 27 June 2024 letter approved 100% record-title assignment to Atlas Offshore Wind LLC.",
+          "limitations": "The administrative title transfer does not establish a parent-level sale, a construction approval or investment decision."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "atlas-offshore-wind-ocs-p-0563-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "atlas-offshore-wind-ocs-p-0563-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: BOEM approved Atlas record-title assignment",
+          "before": "No milestone recorded",
+          "after": "2024-06-27 — BOEM approved Atlas record-title assignment. BOEM’s 27 June 2024 letter approved assignment of 100% of the record-title interest in OCS-P 0563 to Atlas Offshore Wind LLC.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-atlast"
+          ]
+        }
+      ]
     },
     {
       "projectId": "golden-state-wind-ocs-p-0564",
@@ -6416,7 +8227,12 @@
         },
         {
           "area": "Execution",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "The Golden State Wind settlement conditions cancellation on the agreement requirements and written DOI confirmation."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         }
@@ -6505,9 +8321,54 @@
           ],
           "summary": "BOEM describes Golden State Wind’s April settlement as a conditional future rescission. No completed cancellation instrument was found in the pages checked.",
           "limitations": "A subsequent cancellation instrument was not found. The agency’s use of future conditional wording is the basis for retaining paused status."
+        },
+        {
+          "id": "golden-state-wind-ocs-p-0564-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-gold",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The signed 27 April 2026 settlement makes the move to cancellation dependent on the agreement’s conditions and written confirmation by DOI. The agreement itself is not a final cancellation instrument."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Execution",
+              "note": "The signed 27 April 2026 settlement makes the move to cancellation dependent on the agreement’s conditions and written confirmation by DOI. The agreement itself is not a final cancellation instrument.",
+              "sourceIds": [
+                "src-project-phase2-gold"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The signed 27 April 2026 settlement makes the move to cancellation dependent on the agreement’s conditions and written confirmation by DOI. The agreement itself is not a final cancellation instrument.",
+          "limitations": "Find any later signed written confirmation or cancellation and retain the conditional status until then."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "golden-state-wind-ocs-p-0564-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "golden-state-wind-ocs-p-0564-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Publicly documented project fact",
+          "before": "No equivalent scoped fact was recorded",
+          "after": "The Golden State Wind settlement conditions cancellation on the agreement requirements and written DOI confirmation.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-gold"
+          ]
+        }
+      ]
     },
     {
       "projectId": "invenergy-california-offshore-ocs-p-0565",
@@ -6517,7 +8378,7 @@
           "recordRefs": [
             {
               "kind": "confirmed_fact",
-              "key": "BOEM states DOI cancelled and rescinded Lease OCS-P 0565 on 12 June 2026."
+              "key": "The Invenergy settlement was signed on 12 June 2026, became effective on 6 July, and BOEM issued written cancellation and rescission of OCS-P 0565 on 10 July."
             },
             {
               "kind": "confirmed_fact",
@@ -6556,7 +8417,12 @@
         },
         {
           "area": "Execution",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "invenergy-california-offshore-ocs-p-0565-project-cancellation-2026-06-12"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         }
@@ -6636,9 +8502,92 @@
           ],
           "summary": "BOEM identifies OCS-P 0565 as cancelled and rescinded. The 12 June settlement and 10 July letter are distinct dates.",
           "limitations": "BOEM’s 12 June settlement and July cancellation letter are distinct; the existing June event records the agency-stated settlement/effect, not the letter date."
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-invcan",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the execution finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-invset",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the execution finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Execution",
+              "note": "The settlement is dated 12 June 2026, the agreement’s effective date is 6 July, and BOEM’s written cancellation and rescission is dated 10 July. The signed materials identify OCS-P 0565.",
+              "sourceIds": [
+                "src-project-phase2-invcan",
+                "src-project-phase2-invset"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The settlement is dated 12 June 2026, the agreement’s effective date is 6 July, and BOEM’s written cancellation and rescission is dated 10 July. The signed materials identify OCS-P 0565.",
+          "limitations": "The closure is documented. Public evidence does not establish the complete pre-cancellation spend, contracting or technical design."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Current assessment",
+          "before": "Cancelled California floating lease. BOEM states DOI cancelled and rescinded OCS-P 0565 on 12 June 2026 under a settlement with Invenergy California Offshore; no active project path remains in the dataset.",
+          "after": "Cancelled California floating lease. The Invenergy agreement was signed on 12 June 2026 and became effective on 6 July. BOEM issued written cancellation and rescission of OCS-P 0565 on 10 July 2026.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-invcan",
+            "src-project-phase2-invset"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Timeline: DOI issued written cancellation and rescission of OCS-P 0565",
+          "before": "2026-06-12 — DOI cancelled and rescinded the lease. DOI cancelled and rescinded the lease",
+          "after": "2026-07-10 — DOI issued written cancellation and rescission of OCS-P 0565. The Invenergy settlement was signed on 12 June 2026 and its effective date was 6 July. DOI issued written cancellation and rescission on 10 July.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-invcan",
+            "src-project-phase2-invset"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-09-phase-2",
+          "area": "Execution",
+          "target": "Confirmed fact",
+          "before": "BOEM states DOI cancelled and rescinded Lease OCS-P 0565 on 12 June 2026.",
+          "after": "The Invenergy settlement was signed on 12 June 2026, became effective on 6 July, and BOEM issued written cancellation and rescission of OCS-P 0565 on 10 July.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-invcan"
+          ]
+        }
+      ]
     },
     {
       "projectId": "utsira-nord-equinor-vargronn-area-3",
@@ -6776,6 +8725,43 @@
           ],
           "summary": "Norway’s ministry and Equinor distinguish an area award from future subsidy competition, licences and project commitment.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "utsira-nord-equinor-vargronn-area-3-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-u3",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-nve-utsira-nord-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "Area 3 notification and a proposed assessment programme entered public consultation. An indicative 500 MW and consultation are not a licence, programme adoption or support award.",
+              "sourceIds": [
+                "src-project-phase2-u3",
+                "src-nve-utsira-nord-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Area 3 notification and a proposed assessment programme entered public consultation. An indicative 500 MW and consultation are not a licence, programme adoption or support award.",
+          "limitations": "Check the separate NVE programme determination, licence application and actual subsidy award."
         }
       ],
       "changes": []
@@ -6920,6 +8906,43 @@
           ],
           "summary": "NVE identifies the Harald Hårfagre notification in Utsira Nord. A notification remains separate from licence and investment approval.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "utsira-nord-harald-harfagre-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-u2",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-nve-utsira-nord-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the permitting finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The NVE case records notification and hearing for project area 2. This is separate from project area 3 and does not establish a permit or subsidy.",
+              "sourceIds": [
+                "src-project-phase2-u2",
+                "src-nve-utsira-nord-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The NVE case records notification and hearing for project area 2. This is separate from project area 3 and does not establish a permit or subsidy.",
+          "limitations": "Check programme adoption, licence application and selection under the separate public support process."
         }
       ],
       "changes": []
@@ -6964,7 +8987,16 @@
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "efgl-fid-2022"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "efgl-financial-close-2022"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -7081,9 +9113,149 @@
           ],
           "summary": "The project reports full operation of the 30 MW floating pilot; ENGIE’s earlier first-power account reflects a separate milestone.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "efgl-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Financing / FID"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-efid",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the financing / fid finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-eclose",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the financing / fid finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-ebank",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the financing / fid finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Financing / FID",
+              "note": "Ocean Winds announced FID on 27 January 2022. The project company and a financing bank independently confirm a June 2022 project financing close.",
+              "sourceIds": [
+                "src-project-phase2-efid",
+                "src-project-phase2-eclose",
+                "src-project-phase2-ebank"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. Ocean Winds announced FID on 27 January 2022. The project company and a financing bank independently confirm a June 2022 project financing close.",
+          "limitations": "Retain any uncertainty on the exact close day and contract economics. Verify operational acceptance and performance separately from first power."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "efgl-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID not verified. Construction and operation are verified, but the dataset does not include a standalone FID or financial-close source.",
+          "after": "FID confirmed on 27 January 2022 by Ocean Winds. The project company and Mizuho confirm financial close in June 2022.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-efid",
+            "src-project-phase2-eclose",
+            "src-project-phase2-ebank"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - SECURED: Ocean Winds announced FID on 27 January 2022. The project company and Mizuho confirm June 2022 financial close.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-efid",
+            "src-project-phase2-eclose",
+            "src-project-phase2-ebank"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "efgl-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Timeline: Ocean Winds announced final investment decision for EFGL",
+          "before": "No milestone recorded",
+          "after": "2022-01-27 — Ocean Winds announced final investment decision for EFGL. Ocean Winds announced FID for the EFGL floating wind pilot on 27 January 2022.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-efid"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-09-phase-2-change-4",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "efgl-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Timeline: EFGL confirmed project financial close",
+          "before": "No milestone recorded",
+          "after": "2022-06 — EFGL confirmed project financial close. The project company and financing bank confirm financing closed in June 2022.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-eclose",
+            "src-project-phase2-ebank"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-09-phase-2-change-5",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Current evidence boundary",
+          "before": "Standalone FID or financial-close date is UNKNOWN.",
+          "after": "The exact financial-close day and detailed financing terms are not verified.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-efid",
+            "src-project-phase2-eclose",
+            "src-project-phase2-ebank"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-09-phase-2-change-6",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-09-phase-2",
+          "area": "Financing / FID",
+          "target": "Editorial inference",
+          "before": "The absence of a standalone FID date should not be backfilled from first power or operation.",
+          "after": "The distinct FID and financial-close records establish investment commitment separately from first power and operation.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-efid",
+            "src-project-phase2-eclose",
+            "src-project-phase2-ebank"
+          ]
+        }
+      ]
     },
     {
       "projectId": "eflo-narbonnaise",
@@ -7227,6 +9399,36 @@
           ],
           "summary": "Ocean Winds documents the 250 MW AO6 award to its consortium for the Narbonnaise commercial project, separate from the operating EFGL pilot.",
           "limitations": "The maritime prefecture page failed to open. RTE and the award release establish the projects and grid scope but do not replace the original consultation record."
+        },
+        {
+          "id": "eflo-narbonnaise-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-cn",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The national public debate commission’s third interim report covers continuing consultation for the Narbonnaise site. Consultation and the initial award do not evidence final authorisation."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The national public debate commission’s third interim report covers continuing consultation for the Narbonnaise site. Consultation and the initial award do not evidence final authorisation.",
+              "sourceIds": [
+                "src-project-phase2-cn"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The national public debate commission’s third interim report covers continuing consultation for the Narbonnaise site. Consultation and the initial award do not evidence final authorisation.",
+          "limitations": "Verify any subsequent single authorisation, grid scope and project-level investment decision."
         }
       ],
       "changes": []
@@ -7376,6 +9578,36 @@
           ],
           "summary": "CRE confirms the AO6 award for the Fos-area 250 MW floating project. The former RTE page redirects to a 404 and requires separate provenance treatment.",
           "limitations": "The old project-specific RTE URL returned its 404 page. The new combined AO6 project document does not reproduce every historical consultation detail."
+        },
+        {
+          "id": "mediterranee-grand-large-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-cn",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The national public debate commission’s third interim report distinguishes the Gulf of Fos project from Narbonnaise and tracks ongoing consultation."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The national public debate commission’s third interim report distinguishes the Gulf of Fos project from Narbonnaise and tracks ongoing consultation.",
+              "sourceIds": [
+                "src-project-phase2-cn"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The national public debate commission’s third interim report distinguishes the Gulf of Fos project from Narbonnaise and tracks ongoing consultation.",
+          "limitations": "Obtain project-level authorisation and verified contracts and finance separate from the auction award."
         }
       ],
       "changes": [
@@ -7532,6 +9764,36 @@
           ],
           "summary": "Divento’s project page supports the Sicily Channel floating proposal. Its environmental approval is distinct from Italy’s single authorisation.",
           "limitations": "The Italian ministry portal did not reopen. The developer’s descriptions of environmental approval do not prove final single authorisation."
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-seven",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "A Trapani authority submission names the 23 July 2026 services conference in the environmental procedure. The conference is a procedural step, not a final single authorisation."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "A Trapani authority submission names the 23 July 2026 services conference in the environmental procedure. The conference is a procedural step, not a final single authorisation.",
+              "sourceIds": [
+                "src-project-phase2-seven"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. A Trapani authority submission names the 23 July 2026 services conference in the environmental procedure. The conference is a procedural step, not a final single authorisation.",
+          "limitations": "Obtain the final decision if issued and reconcile the preliminary 250 MW description with the developer’s 252 MW design."
         }
       ],
       "changes": []
@@ -7674,6 +9936,36 @@
           ],
           "summary": "Med Wind and Renexia describe a proposed phased floating wind development off Sicily and an engineering programme, not an operating project.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "med-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Engineering"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-med",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "The Grecale environmental document gives 698.25 MW for one section. The section figure is not the capacity of the full multi-section Med Wind proposal."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Engineering",
+              "note": "The Grecale environmental document gives 698.25 MW for one section. The section figure is not the capacity of the full multi-section Med Wind proposal.",
+              "sourceIds": [
+                "src-project-phase2-med"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The Grecale environmental document gives 698.25 MW for one section. The section figure is not the capacity of the full multi-section Med Wind proposal.",
+          "limitations": "Confirm the chosen design envelope across all sections and whether the environmental and other authorisations have advanced."
         }
       ],
       "changes": []
@@ -7686,11 +9978,15 @@
           "recordRefs": [
             {
               "kind": "confirmed_fact",
-              "key": "The MunmuBaram Korean project page states final EIA approval was completed in August 2024 and a transmission-facility use contract with KEPCO was completed."
+              "key": "The project company reports final EIA approval in August 2024 and a separate transmission-use contract with KEPCO in September 2024."
             },
             {
               "kind": "confirmed_fact",
               "key": "The existing project source records regulatory approval procedures and development status."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "munmubaram-grid-use-2024"
             }
           ],
           "boundary": null,
@@ -7814,9 +10110,91 @@
           ],
           "summary": "The project and developer pages support the South Korean floating development. Preferred-supplier status is distinct from a firm installation order.",
           "limitations": "Public-source spot checks establish the findings above. Remaining approvals, ownership detail, contract scopes, financing and current execution records were not comprehensively reverified."
+        },
+        {
+          "id": "munmubaram-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Procurement"
+          ],
+          "coverage": [
+            "Current assessment",
+            "Timeline"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-munmubaram-project",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "The project company dates the KEPCO transmission-use agreement to September 2024, after the August EIA milestone. Its supplier MoUs do not establish firm awards."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The project company dates the KEPCO transmission-use agreement to September 2024, after the August EIA milestone. Its supplier MoUs do not establish firm awards.",
+              "sourceIds": [
+                "src-munmubaram-project"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "The developer describes supplier memoranda of understanding; they do not evidence firm awards.",
+              "sourceIds": [
+                "src-munmubaram-project"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. The project company dates the KEPCO transmission-use agreement to September 2024, after the August EIA milestone. Its supplier MoUs do not establish firm awards.",
+          "limitations": "Verify treatment of the remaining electricity licence, signed supply commitments, revenue and FID."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "munmubaram-review-2026-12-09-phase-2-change-1",
+          "date": "2026-12-09",
+          "kind": "assessment",
+          "reviewId": "munmubaram-review-2026-12-09-phase-2",
+          "area": "Procurement",
+          "target": "Procurement readiness",
+          "before": "Procurement - NOT VERIFIED: SK Oceanplant collaboration is reported by Hexicon, but full supplier/EPCI chain is not verified in the dataset.",
+          "after": "Procurement - NOT VERIFIED: The developer describes supplier memoranda of understanding. These do not establish firm awards or a complete EPCI chain.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-munmubaram-project"
+          ]
+        },
+        {
+          "id": "munmubaram-review-2026-12-09-phase-2-change-2",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "munmubaram-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Timeline: MunmuBaram reported KEPCO transmission-use agreement",
+          "before": "2024-08 — EIA approval and KEPCO grid-use agreement completed. MunmuBaram states final EIA approval and a transmission-facility use contract with KEPCO were completed.",
+          "after": "2024-09 — MunmuBaram reported KEPCO transmission-use agreement. The developer separates the September 2024 KEPCO transmission-use agreement from the August 2024 EIA approval.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-munmubaram-project"
+          ]
+        },
+        {
+          "id": "munmubaram-review-2026-12-09-phase-2-change-3",
+          "date": "2026-12-09",
+          "kind": "fact",
+          "reviewId": "munmubaram-review-2026-12-09-phase-2",
+          "area": "Permitting",
+          "target": "Confirmed fact",
+          "before": "The MunmuBaram Korean project page states final EIA approval was completed in August 2024 and a transmission-facility use contract with KEPCO was completed.",
+          "after": "The project company reports final EIA approval in August 2024 and a separate transmission-use contract with KEPCO in September 2024.",
+          "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-munmubaram-project"
+          ]
+        }
+      ]
     },
     {
       "projectId": "firefly-floating-wind",
@@ -7972,6 +10350,48 @@
           ],
           "summary": "Equinor’s original project-specific URLs redirect to a general country page. Secondary coverage supports a halt; the original cancellation evidence needs a stable archived or replacement source.",
           "limitations": "Original stop notice and holding statement redirect to Equinor’s generic country page. The Norwegian government-hosted report corroborates the May stop and refers to 750 MW rather than the earlier 800 MW FEED concept. The exact decision date and final licensed capacity remain unverified."
+        },
+        {
+          "id": "firefly-floating-wind-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Engineering"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-norway-firefly-sector-review-2026",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "A Norwegian Ministry of Energy–commissioned supplier survey describes a 750 MW concept, different from the retained configuration figure. It is not a Korean licence amendment. The retained operator statement URLs now redirect to an undated country overview."
+            },
+            {
+              "sourceId": "src-equinor-bandibuli-stop-2026",
+              "accessedDate": "2026-12-09",
+              "material": "unavailable",
+              "finding": "The project notice URL redirects to the general country page."
+            },
+            {
+              "sourceId": "src-equinor-bandibuli-statement-2026",
+              "accessedDate": "2026-12-09",
+              "material": "unavailable",
+              "finding": "The project statement URL redirects to the general country page."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Engineering",
+              "note": "A Norwegian Ministry of Energy–commissioned supplier survey describes a 750 MW concept, different from the retained configuration figure. It is not a Korean licence amendment. The retained operator statement URLs now redirect to an undated country overview.",
+              "sourceIds": [
+                "src-norway-firefly-sector-review-2026"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. A Norwegian Ministry of Energy–commissioned supplier survey describes a 750 MW concept, different from the retained configuration figure. It is not a Korean licence amendment. The retained operator statement URLs now redirect to an undated country overview.",
+          "limitations": "Locate the regulator’s licence dispositions and a project-specific primary configuration or closing statement."
         }
       ],
       "changes": [
@@ -8148,6 +10568,43 @@
           ],
           "summary": "The legacy NEDO page and unfragmented SMFL PDF could not both be reopened on the first attempt. The dated joint shareholder release and BW Ideol’s current account distinguish 2018 demonstration from later commercial operation.",
           "limitations": "NEDO opening URL and original turbine source did not open. A joint investor release corroborates the commercial date and ownership. Detailed permitting, FID and subcontract scopes remain open."
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-09-phase-2",
+          "date": "2026-12-09",
+          "outcome": "partial",
+          "scope": [
+            "Engineering"
+          ],
+          "coverage": [
+            "Current assessment"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase2-hnd",
+              "accessedDate": "2026-12-09",
+              "material": "public_webpage",
+              "finding": "Reopened for the engineering finding below. The source supports the part of that finding within its published scope."
+            },
+            {
+              "sourceId": "src-project-phase2-hcity",
+              "accessedDate": "2026-12-09",
+              "material": "public_document",
+              "finding": "Reopened for the engineering finding below. The source supports the part of that finding within its published scope."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Engineering",
+              "note": "NEDO describes the 3 MW two-blade barge demonstrator and Kitakyushu’s public inventory identifies the Aerodyn turbine. These records concern the demonstrator, not a future full array.",
+              "sourceIds": [
+                "src-project-phase2-hnd",
+                "src-project-phase2-hcity"
+              ]
+            }
+          ],
+          "summary": "Targeted follow-up to the existing public-source review. NEDO describes the 3 MW two-blade barge demonstrator and Kitakyushu’s public inventory identifies the Aerodyn turbine. These records concern the demonstrator, not a future full array.",
+          "limitations": "Confirm current demonstration or decommissioning status and a standalone investment or financing record if available."
         }
       ],
       "changes": [

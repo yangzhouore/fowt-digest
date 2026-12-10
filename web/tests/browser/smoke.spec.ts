@@ -648,11 +648,12 @@ test("a partial review preserves the unrecorded completion date and shows public
   await page.goto("/projects/haiyou-guanlan");
   await expect(page.getByText("Assessment review: not recorded", { exact: true })).toBeVisible();
   const history = page.getByRole("region", { name: "Review history & changes" });
-  await expect(history.getByRole("heading", { name: /Partial public-source review/ })).toHaveCount(2);
+  await expect(history.getByRole("heading", { name: /Partial public-source review/ })).toHaveCount(3);
   await expect(history.getByText(/^CNOOC and its contractor corroborate/)).toBeVisible();
   await expect(history.getByText(/^Targeted follow-up to the existing public-source review/)).toBeVisible();
   await page.locator("#evidence-permitting summary").click();
-  await expect(page.locator("#evidence-permitting").getByText("No linked evidence recorded", { exact: true })).toBeVisible();
+  await expect(page.locator("#evidence-permitting").getByText(/review notice on 16 January 2023/)).toBeVisible();
+  await expect(page.locator("#evidence-permitting details").getByText(/live final text and its conditions could not be independently reopened/)).toBeVisible();
   await page.locator("#evidence-engineering summary").click();
   await expect(page.locator("#evidence-engineering").getByText("Public webpage inspected", { exact: false }).first()).toBeVisible();
 });

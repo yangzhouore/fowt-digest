@@ -599,16 +599,28 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "kincardine-section-36"
+            }
+          ],
+          "boundary": "The original Section 36 consent letter and sign-off are dated 7 March 2017. The later regulator safety-zone decision gives 9 March for the grant and records variations on 15 May and 6 September 2018. The operator’s 2025 monitoring plan describes condition 22.",
+          "watchpointRefs": [
+            "Repowering, life-extension or decommissioning decision: Would change the asset lifecycle assessment."
+          ]
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
-          "boundary": null,
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "Statkraft’s 2018 PPA covers all electricity output with a minimum-price provision until 2029. The 2025 accounts record revenue from power sales and Ofgem Renewables Obligation Certificates."
+            }
+          ],
+          "boundary": "Statkraft identifies the 2018 PPA for all generated output, including a minimum-price provision until 2029. The 2025 accounts confirm electricity and Ofgem Renewables Obligation Certificate revenues, with 3.5 certificates per eligible MWh.",
           "watchpointRefs": [
-            "Ownership or O&M responsibility change: Would alter the active company-relationship map."
+            "PPA or debt renewal after the disclosed 2029 terms: Would clarify the next operating finance period."
           ]
         },
         {
@@ -621,11 +633,15 @@
             {
               "kind": "confirmed_fact",
               "key": "The project is located about 15 km offshore Aberdeen in 60-80 m water depth."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "Kincardine’s project company records five 9.5 MW-class units installed in 2021 and a 50 MW consent cap. The original 2 MW unit operated from September 2018 to July 2020 and is recorded as offsite."
             }
           ],
-          "boundary": null,
+          "boundary": "The operator records a 50 MW maximum generation cap and five WindFloat 9.5 MW-class units installed in 2021. Its earlier 2 MW unit operated from September 2018 to July 2020 and is recorded as offsite. The cap does not measure live output.",
           "watchpointRefs": [
-            "Operating-performance disclosure: Would update the value of Kincardine as a WindFloat reference project."
+            "Repair or return-to-service disclosure: Would clarify present unit availability after the 2025 generator failures."
           ]
         },
         {
@@ -634,16 +650,27 @@
             {
               "kind": "confirmed_fact",
               "key": "MHI Vestas supplied five V164-9.5 MW turbines for the project expansion."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "Statkraft names Cobra Wind International as EPC contractor. Navantia identifies the fifth later-phase floater delivery, and Bourbon identifies its separately scoped first-unit installation."
             }
           ],
-          "boundary": null,
+          "boundary": "Vestas confirms its five-unit later order, Navantia confirms delivery of the fifth later-phase floater, and Bourbon’s first-unit release applies to the initial installation. Statkraft identifies Cobra Wind International as EPC contractor.",
           "watchpointRefs": []
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "kincardine-debt-renewal"
+            }
+          ],
+          "boundary": "Note 15 records a May 2021 group credit agreement and syndicated debt renewed in April 2025, with a stated maturity of 12 June 2029. This establishes financing history without identifying the original board FID or initial financial close.",
+          "watchpointRefs": [
+            "PPA or debt renewal after the disclosed 2029 terms: Would clarify the next operating finance period."
+          ]
         },
         {
           "area": "Execution",
@@ -651,11 +678,24 @@
             {
               "kind": "confirmed_fact",
               "key": "Bourbon source records marine installation, anchoring, mooring, and dynamic cable work."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "kincardine-first-production"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "kincardine-operation"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The project company’s 2025 accounts report generator failures on four of the five turbines during 2025. Completion of planned repairs was not verified."
             }
           ],
-          "boundary": null,
+          "boundary": "The 2025 accounts record first commercial production on 27 September 2018, construction completion in September 2021, and generator failures affecting four of five turbines during 2025. Restoration of each unit and a standalone final acceptance certificate were not verified.",
           "watchpointRefs": [
-            "Repowering, life-extension, or decommissioning decision: Would materially change the asset lifecycle assessment."
+            "Repair or return-to-service disclosure: Would clarify present unit availability after the 2025 generator failures.",
+            "Repowering, life-extension or decommissioning decision: Would change the asset lifecycle assessment."
           ]
         }
       ],
@@ -782,9 +822,471 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The contractors document initial turbine installation and fabrication, not the complete contract or acceptance chain for the commercial array.",
           "limitations": "Obtain the complete operational acceptance record and any standalone FID or financing record."
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase7-kin-consent",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Original Scottish Ministers’ Section 36 consent and conditions dated 7 March 2017. The later safety-zone notice describes a 9 March grant."
+            },
+            {
+              "sourceId": "src-project-phase7-kin-variation",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Section 5.1 records variations on 15 May and 6 September 2018. This is regulator confirmation of the dates, not the two standalone variation instruments."
+            },
+            {
+              "sourceId": "src-project-phase7-kin-monitor",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The project company’s monitoring plan, hosted by PNNL, identifies the 50 MW cap, offsite original unit, five installed WindFloat units and monitoring obligations."
+            },
+            {
+              "sourceId": "src-project-phase7-kin-accounts",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Filed accounts distinguish first production and construction completion, document the PPA and Ofgem ROC revenue, report the April 2025 debt renewal and disclose 2025 generator failures."
+            },
+            {
+              "sourceId": "src-project-phase7-kin-ppa",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The PPA buyer confirms a 2018 agreement covering all output with a minimum-price provision until 2029, and names Cobra Wind International as EPC contractor."
+            },
+            {
+              "sourceId": "src-vestas-kincardine",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Vestas confirms the five new 9.5 MW units and identifies the earlier 2 MW unit."
+            },
+            {
+              "sourceId": "src-supply-bourbon-kincardine-first",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Bourbon’s announcement covers the initial floating installation."
+            },
+            {
+              "sourceId": "src-supply-kincardine-navantia",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Navantia records delivery of the fifth foundation for the later phase."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The original Section 36 consent letter and sign-off are dated 7 March 2017. The later regulator safety-zone decision gives 9 March for the grant and records variations on 15 May and 6 September 2018. The operator’s 2025 monitoring plan describes condition 22.",
+              "sourceIds": [
+                "src-project-phase7-kin-consent",
+                "src-project-phase7-kin-variation",
+                "src-project-phase7-kin-monitor"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "Statkraft identifies the 2018 PPA for all generated output, including a minimum-price provision until 2029. The 2025 accounts confirm electricity and Ofgem Renewables Obligation Certificate revenues, with 3.5 certificates per eligible MWh.",
+              "sourceIds": [
+                "src-project-phase7-kin-ppa",
+                "src-project-phase7-kin-accounts"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The operator records a 50 MW maximum generation cap and five WindFloat 9.5 MW-class units installed in 2021. Its earlier 2 MW unit operated from September 2018 to July 2020 and is recorded as offsite. The cap does not measure live output.",
+              "sourceIds": [
+                "src-project-phase7-kin-monitor"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Vestas confirms its five-unit later order, Navantia confirms delivery of the fifth later-phase floater, and Bourbon’s first-unit release applies to the initial installation. Statkraft identifies Cobra Wind International as EPC contractor.",
+              "sourceIds": [
+                "src-vestas-kincardine",
+                "src-supply-kincardine-navantia",
+                "src-supply-bourbon-kincardine-first",
+                "src-project-phase7-kin-ppa"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Note 15 records a May 2021 group credit agreement and syndicated debt renewed in April 2025, with a stated maturity of 12 June 2029. This establishes financing history without identifying the original board FID or initial financial close.",
+              "sourceIds": [
+                "src-project-phase7-kin-accounts"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The 2025 accounts record first commercial production on 27 September 2018, construction completion in September 2021, and generator failures affecting four of five turbines during 2025. Restoration of each unit and a standalone final acceptance certificate were not verified.",
+              "sourceIds": [
+                "src-project-phase7-kin-accounts",
+                "src-project-phase7-kin-monitor"
+              ]
+            }
+          ],
+          "summary": "Kincardine is an operational floating wind farm off Aberdeen. Its 50 MW consent cap is distinct from the five 9.5 MW units documented offshore after the original 2 MW unit left service. The operator’s accounts record generator failures in 2025 and do not establish that the planned repairs restored all affected units.",
+          "limitations": "The regulator’s safety-zone decision confirms the two variation dates. The standalone variation texts and full-array acceptance certificate were not independently obtained. The original FID and first financial-close date, completion of the planned repairs, and current unit-by-unit availability remain unverified. Monitor published operator accounts, repair or return-to-service updates, and any repowering or decommissioning filing."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-1",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "sourceStatus",
+          "before": "Installed capacity achieved by fall 2021",
+          "after": "Operational array; generator failures reported for 2025",
+          "rationale": "The project company reports production and 2025 generator failures. Current unit availability is unverified.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-2",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "capacityMw",
+          "before": "50",
+          "after": "47.5",
+          "rationale": "Nominal installed total for the five 9.5 MW units in the operator?s monitoring plan. Its 50 MW figure is the consent cap, not the current installed total or live output.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-3",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "turbineCount",
+          "before": "6",
+          "after": "5",
+          "rationale": "Five later-phase units. The initial 2 MW turbine is documented separately as offsite.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-4",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "turbineRatingMw",
+          "before": "Not recorded",
+          "after": "9.5",
+          "rationale": "Operator’s nominal rating for the five later units. Statkraft reports 9.525 MW each.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-5",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "developerOwnerText",
+          "before": "Kincardine Offshore Windfarm Ltd; Pilot Offshore Renewables (100%, as at 31 December 2024)",
+          "after": "Kincardine Offshore Windfarm Ltd; Pilot Offshore Renewables is its immediate parent and ACS its ultimate controlling party in the 2025 accounts",
+          "rationale": "The 2025 filing distinguishes the operating company, immediate parent and ultimate controlling party.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-6",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Scottish Ministers granted Section 36 consent",
+          "before": "Not recorded",
+          "after": "2017-03 — Scottish Ministers granted Section 36 consent — The original consent letter and sign-off are dated 7 March. The later regulator notice gives 9 March for the grant and records variations on 15 May and 6 September 2018.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-kin-consent",
+            "src-project-phase7-kin-variation"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-7",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Timeline: First commercial production",
+          "before": "Not recorded",
+          "after": "2018-09-27 — First commercial production — The project company dates its first electricity production to 27 September 2018.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts",
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-8",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Timeline: Later-phase construction completed",
+          "before": "2021 — Operational capacity reached — Kincardine achieved its installed capacity in 2021.",
+          "after": "2021-09 — Later-phase construction completed — The project company records construction completion in September 2021. Its monitoring plan separately dates the original 2 MW turbine’s operating period through July 2020.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts",
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "Timeline: Syndicated loan renewed",
+          "before": "Not recorded",
+          "after": "2025-04 — Syndicated loan renewed — The 2025 accounts record the loan renewal and its updated 2029 maturity.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Revenue",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "Statkraft’s 2018 PPA covers all electricity output with a minimum-price provision until 2029. The 2025 accounts record revenue from power sales and Ofgem Renewables Obligation Certificates.",
+          "rationale": "Records the public operating revenue basis.",
+          "sourceIds": [
+            "src-project-phase7-kin-ppa",
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "Kincardine’s project company records five 9.5 MW-class units installed in 2021 and a 50 MW consent cap. The original 2 MW unit operated from September 2018 to July 2020 and is recorded as offsite.",
+          "rationale": "Separates consent cap, current installed configuration and original phase.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-12",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "The project company’s 2025 accounts report generator failures on four of the five turbines during 2025. Completion of planned repairs was not verified.",
+          "rationale": "Adds an operational qualification from the latest public filing.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-13",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Procurement",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "Statkraft names Cobra Wind International as EPC contractor. Navantia identifies the fifth later-phase floater delivery, and Bourbon identifies its separately scoped first-unit installation.",
+          "rationale": "Keeps overall EPC, float fabrication and first-unit installation scopes separate.",
+          "sourceIds": [
+            "src-project-phase7-kin-ppa",
+            "src-supply-kincardine-navantia",
+            "src-supply-bourbon-kincardine-first"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-14",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Company role: MHI Vestas",
+          "before": "Five V164-9.5 MW turbines and one previously installed V80-2.0 MW turbine.",
+          "after": "The later phase used five V164-9.5 MW turbines. The previously installed V80-2.0 MW unit is identified separately and was recorded offsite in the 2025 monitoring plan.",
+          "rationale": "Clarifies the role or its time period from the original disclosure.",
+          "sourceIds": [
+            "src-vestas-kincardine",
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-15",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Operational reference project. Kincardine reached 50 MW installed capacity in 2021 and now functions as an operating WindFloat semi-submersible project off Aberdeen.",
+          "after": "Kincardine is an operational floating wind farm off Aberdeen. Its 50 MW consent cap is distinct from the five 9.5 MW units documented offshore after the original 2 MW unit left service. The operator’s accounts record generator failures in 2025 and do not establish that the planned repairs restored all affected units.",
+          "rationale": "Distinguishes evidence-backed progress from unresolved readiness.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor",
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-16",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "FID and finance assessment",
+          "before": "FID not verified. Operation and major procurement are verified, but the dataset does not include a standalone FID or financial-close source.",
+          "after": "FID not verified. Filed accounts document a 2021 group credit agreement and syndicated debt renewed in April 2025. The original board FID and initial financial-close date remain unverified.",
+          "rationale": "Updated the distinction between public finance evidence and the investment decision.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-17",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: The project is operational.",
+          "after": "Permitting - SECURED: The original Section 36 consent letter and sign-off are dated 7 March 2017. The later regulator safety-zone decision gives 9 March for the grant and records variations on 15 May and 6 September 2018. The operator’s 2025 monitoring plan describes condition 22.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-kin-consent",
+            "src-project-phase7-kin-variation",
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-18",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - UNKNOWN: Current revenue support is not verified in the dataset.",
+          "after": "Revenue - SECURED: Statkraft identifies the 2018 PPA for all generated output, including a minimum-price provision until 2029. The 2025 accounts confirm electricity and Ofgem Renewables Obligation Certificate revenues, with 3.5 certificates per eligible MWh.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-kin-ppa",
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-19",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - SECURED: WindFloat platform, water depth, and site facts are verified.",
+          "after": "Engineering - SECURED: The operator records a 50 MW maximum generation cap and five WindFloat 9.5 MW-class units installed in 2021. Its earlier 2 MW unit operated from September 2018 to July 2020 and is recorded as offsite. The cap does not measure live output.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-20",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - SECURED: Turbine and marine-installation roles are verified.",
+          "after": "Procurement - SECURED: Vestas confirms its five-unit later order, Navantia confirms delivery of the fifth later-phase floater, and Bourbon’s first-unit release applies to the initial installation. Statkraft identifies Cobra Wind International as EPC contractor.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-vestas-kincardine",
+            "src-supply-kincardine-navantia",
+            "src-supply-bourbon-kincardine-first",
+            "src-project-phase7-kin-ppa"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-21",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - SECURED: Note 15 records a May 2021 group credit agreement and syndicated debt renewed in April 2025, with a stated maturity of 12 June 2029. This establishes financing history without identifying the original board FID or initial financial close.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-22",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - SECURED: Operational capacity is verified.",
+          "after": "Execution - SECURED: The 2025 accounts record first commercial production on 27 September 2018, construction completion in September 2021, and generator failures affecting four of five turbines during 2025. Restoration of each unit and a standalone final acceptance certificate were not verified.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-kin-accounts",
+            "src-project-phase7-kin-monitor"
+          ]
+        },
+        {
+          "id": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7-change-23",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "kincardine-offshore-wind-farm-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "Operating-performance disclosure: Would update the value of Kincardine as a WindFloat reference project. Repowering, life-extension, or decommissioning decision: Would materially change the asset lifecycle assessment. Ownership or O&M responsibility change: Would alter the active company-relationship map.",
+          "after": "Repair or return-to-service disclosure: Would clarify present unit availability after the 2025 generator failures. PPA or debt renewal after the disclosed 2029 terms: Would clarify the next operating finance period. Repowering, life-extension or decommissioning decision: Would change the asset lifecycle assessment.",
+          "rationale": "Replaced earlier generic watchpoints with observable follow-up evidence.",
+          "sourceIds": [
+            "src-project-phase7-kin-monitor",
+            "src-project-phase7-kin-accounts"
+          ]
+        }
+      ]
     },
     {
       "projectId": "windfloat-atlantic",
@@ -3635,14 +4137,21 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "The Ministry of Ecology and Environment published a review notice on 16 January 2023 for the Wenchang clean-energy adjustment project covering a 7.25 MW floating turbine and cable to WC13-2WHPB."
+            }
+          ],
+          "boundary": "The Ministry’s January review notice establishes the exact environmental case and works. The indexed final approval No. 8 is distinct from that notice. The live final text and its conditions could not be independently reopened, and a distinct sea-use or acceptance instrument was not verified.",
+          "watchpointRefs": [
+            "Environmental approval and acceptance record: Would confirm the final conditions and compliance scope for the exact Wenchang case."
+          ]
         },
         {
           "area": "Revenue",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "CNOOC confirms supply to its Wenchang offshore oilfield network. The project’s electricity is for oilfield consumption. No external PPA, subsidy or tariff was verified, and the reported expected annual output is not measured generation.",
           "watchpointRefs": []
         },
         {
@@ -3651,23 +4160,27 @@
             {
               "kind": "confirmed_fact",
               "key": "CNOOC records the site as 136 km offshore in 120 m water depth with 7.25 MW installed capacity."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "Mingyang’s Chinese annual report identifies the MySE7.25-158 on Haiyou Guanlan. CNOOC confirms one 7.25 MW turbine supplying the Wenchang oilfield network."
             }
           ],
-          "boundary": null,
+          "boundary": "The owner and regulator document a 7.25 MW unit and approximately 5 km marine cable connection. The Ministry’s notice identifies the receiving platform WC13-2WHPB. Mingyang’s annual report confirms MySE7.25-158.",
           "watchpointRefs": [
-            "Follow-on CNOOC floating wind deployment: Would show whether the demonstrator is being replicated."
+            "Major retrofit, retirement or a documented follow-on project: Would clarify lessons from the demonstrator."
           ]
         },
         {
           "area": "Procurement",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "The existing COOEC project record and its Chinese operation announcement corroborate the contractor’s delivered scope. Mingyang identifies the supplied turbine model. Commercial contract prices and individual equipment packages remain outside the verified record.",
           "watchpointRefs": []
         },
         {
           "area": "Financing / FID",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "CNOOC Limited’s 100% project interest is documented. The owner announcement does not identify project debt, an approved investment date, or a separately published financial close.",
           "watchpointRefs": []
         },
         {
@@ -3680,12 +4193,24 @@
             {
               "kind": "confirmed_fact",
               "key": "Offshore Oil Engineering identifies the project as CNOOC Guanlan and records completion in June 2023."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "guanlan-offshore-works-complete"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "guanlan-contractor-completion"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "A 25 May 2026 public account describes continuing operation and the third anniversary of grid connection. It does not publish measured annual output or availability."
             }
           ],
-          "boundary": null,
+          "boundary": "CNOOC’s notice carried by SASAC dates cable laying and completion of offshore works to 6 May 2023. CNOOC records grid-connected power on 20 May and COOEC separately lists June completion. The May 2026 anniversary account supports ongoing operating use without establishing aggregate availability.",
           "watchpointRefs": [
-            "Operating-performance disclosure: Would clarify reliability in deep-water oilfield-power service.",
-            "Major retrofit or decommissioning plan: Would define the next material asset-state change."
+            "Measured annual generation and availability: Would quantify reliability in oilfield service.",
+            "Major retrofit, retirement or a documented follow-on project: Would clarify lessons from the demonstrator."
           ]
         }
       ],
@@ -3831,9 +4356,363 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. COOEC distinguishes offshore construction completion on 6 May from grid connection and describes the dynamic cable and installation scope. The migrated page does not clearly establish the event year on its own.",
           "limitations": "Obtain platform operating data and a standalone investment or financing record if published."
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "date": "2026-12-10",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase7-guan-eia",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Regulatory notice identifies the 7.25 MW platform, mooring adaptation, approximately 5 km cable to WC13-2WHPB and the environmental review scope."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-decision",
+              "accessedDate": "2026-12-10",
+              "material": "unavailable",
+              "finding": "The Ministry’s indexed text identifies the decision and date, but the live original redirected to a not-found page. Its conditions were not treated as independently inspected."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-cn-first",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The Chinese owner release records grid-connected generation, project identity and 100% interest."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-cn-works",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The operator’s notice republished by SASAC dates cable laying and completion of offshore construction to 6 May 2023."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-cn-contractor",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The Chinese contractor announcement corroborates operation and oilfield delivery following the 20 May grid milestone."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-oem",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The manufacturer’s own Chinese annual report identifies its MySE7.25-158 on Haiyou Guanlan."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-operation",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Public account with COOEC staff describing in-service monitoring and the third anniversary. It supplies no audited availability series."
+            },
+            {
+              "sourceId": "src-cnooc-engineering-guanlan",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The contractor lists project completion in June 2023 and describes its engineering scope."
+            },
+            {
+              "sourceId": "src-supply-mingyang-guanlan",
+              "accessedDate": "2026-12-10",
+              "material": "stored_record",
+              "finding": "The previously cited ESG file is retained as historical evidence. This review relies on the manufacturer’s reopened Chinese annual report for the exact OEM model."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Ministry’s January review notice establishes the exact environmental case and works. The indexed final approval No. 8 is distinct from that notice. The live final text and its conditions could not be independently reopened, and a distinct sea-use or acceptance instrument was not verified.",
+              "sourceIds": [
+                "src-project-phase7-guan-eia"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "CNOOC confirms supply to its Wenchang offshore oilfield network. The project’s electricity is for oilfield consumption. No external PPA, subsidy or tariff was verified, and the reported expected annual output is not measured generation.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-first",
+                "src-project-phase7-guan-cn-contractor"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The owner and regulator document a 7.25 MW unit and approximately 5 km marine cable connection. The Ministry’s notice identifies the receiving platform WC13-2WHPB. Mingyang’s annual report confirms MySE7.25-158.",
+              "sourceIds": [
+                "src-project-phase7-guan-eia",
+                "src-project-phase7-guan-cn-first",
+                "src-project-phase7-guan-oem"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "The existing COOEC project record and its Chinese operation announcement corroborate the contractor’s delivered scope. Mingyang identifies the supplied turbine model. Commercial contract prices and individual equipment packages remain outside the verified record.",
+              "sourceIds": [
+                "src-cnooc-engineering-guanlan",
+                "src-project-phase7-guan-cn-contractor",
+                "src-project-phase7-guan-oem"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "CNOOC Limited’s 100% project interest is documented. The owner announcement does not identify project debt, an approved investment date, or a separately published financial close.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-first"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "CNOOC’s notice carried by SASAC dates cable laying and completion of offshore works to 6 May 2023. CNOOC records grid-connected power on 20 May and COOEC separately lists June completion. The May 2026 anniversary account supports ongoing operating use without establishing aggregate availability.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-works",
+                "src-project-phase7-guan-cn-first",
+                "src-cnooc-engineering-guanlan",
+                "src-project-phase7-guan-operation"
+              ]
+            }
+          ],
+          "summary": "Haiyou Guanlan is an operational 7.25 MW floating demonstrator supplying the Wenchang oilfield network. Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. The contractor’s June completion record is a separate milestone.",
+          "limitations": "The Ministry’s original final environmental approval URL for Huan Shen [2023] No. 8 returned a not-found page. Its indexed excerpt identifies the decision, but the live original, full conditions, and final acceptance or discharge were not independently verified. The project-specific sea-use approval was not located. The contractor gives a completion month but no separate acceptance certificate. Await a retrievable official decision or reference copy, any environmental acceptance or sea-use record, and measured operating results. No public project-level FID or financing instrument was verified."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-1",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Timeline: Offshore construction completed",
+          "before": "Not recorded",
+          "after": "2023-05-06 — Offshore construction completed — CNOOC reports that completion of the dynamic-cable lay finished the offshore works and made the platform ready for grid connection.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-works"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-2",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Timeline: COOEC records project completion",
+          "before": "Not recorded",
+          "after": "2023-06 — COOEC records project completion — The contractor lists June completion. No standalone handover certificate or exact acceptance date was verified.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-cnooc-engineering-guanlan"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-3",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "The Ministry of Ecology and Environment published a review notice on 16 January 2023 for the Wenchang clean-energy adjustment project covering a 7.25 MW floating turbine and cable to WC13-2WHPB.",
+          "rationale": "Distinguishes the case review notice from the final decision.",
+          "sourceIds": [
+            "src-project-phase7-guan-eia"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-4",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "Mingyang’s Chinese annual report identifies the MySE7.25-158 on Haiyou Guanlan. CNOOC confirms one 7.25 MW turbine supplying the Wenchang oilfield network.",
+          "rationale": "Replaces reliance on the earlier ESG file as the sole exact-model citation.",
+          "sourceIds": [
+            "src-project-phase7-guan-oem",
+            "src-project-phase7-guan-cn-first"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-5",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "A 25 May 2026 public account describes continuing operation and the third anniversary of grid connection. It does not publish measured annual output or availability.",
+          "rationale": "Adds bounded operating evidence.",
+          "sourceIds": [
+            "src-project-phase7-guan-operation"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-6",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Procurement",
+          "target": "Mingyang turbine evidence",
+          "before": "The relationship cited the manufacturer’s earlier ESG file.",
+          "after": "The manufacturer’s 2023 annual report directly confirms the installed MySE7.25-158. The historical ESG citation is retained.",
+          "rationale": "Adds independently reopened manufacturer evidence.",
+          "sourceIds": [
+            "src-project-phase7-guan-oem"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Operational oilfield-electrification demonstrator. Haiyou Guanlan is a 7.25 MW single-turbine semi-submersible floating platform supplying power near CNOOC Wenchang oilfields; the live question is operating learning, not construction readiness.",
+          "after": "Haiyou Guanlan is an operational 7.25 MW floating demonstrator supplying the Wenchang oilfield network. Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. The contractor’s June completion record is a separate milestone.",
+          "rationale": "Distinguishes evidence-backed progress from unresolved readiness.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-works",
+            "src-project-phase7-guan-cn-first",
+            "src-cnooc-engineering-guanlan"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "FID and finance assessment",
+          "before": "FID not verified. The project is operating, but no standalone FID or financial-close source is recorded.",
+          "after": "FID not verified. Financial close was not verified. CNOOC discloses its 100% interest and internal power use. Those disclosures do not identify a project investment approval or financing facility.",
+          "rationale": "Updated the distinction between public finance evidence and the investment decision.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-first"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-9",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: Grid connection and operation are verified.",
+          "after": "Permitting - NOT VERIFIED: The Ministry’s January review notice establishes the exact environmental case and works. The indexed final approval No. 8 is distinct from that notice. The live final text and its conditions could not be independently reopened, and a distinct sea-use or acceptance instrument was not verified.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-guan-eia"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-10",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - SECURED: The source-backed use case is power supply to offshore oilfield operations.",
+          "after": "Revenue - SECURED: CNOOC confirms supply to its Wenchang offshore oilfield network. The project’s electricity is for oilfield consumption. No external PPA, subsidy or tariff was verified, and the reported expected annual output is not measured generation.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-first",
+            "src-project-phase7-guan-cn-contractor"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-11",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - SECURED: Capacity, water depth, distance, and semi-submersible configuration are verified.",
+          "after": "Engineering - SECURED: The owner and regulator document a 7.25 MW unit and approximately 5 km marine cable connection. The Ministry’s notice identifies the receiving platform WC13-2WHPB. Mingyang’s annual report confirms MySE7.25-158.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-guan-eia",
+            "src-project-phase7-guan-cn-first",
+            "src-project-phase7-guan-oem"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-12",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - SECURED: EPCI completion is verified by the contractor project record.",
+          "after": "Procurement - SECURED: The existing COOEC project record and its Chinese operation announcement corroborate the contractor’s delivered scope. Mingyang identifies the supplied turbine model. Commercial contract prices and individual equipment packages remain outside the verified record.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-cnooc-engineering-guanlan",
+            "src-project-phase7-guan-cn-contractor",
+            "src-project-phase7-guan-oem"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-13",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - NOT VERIFIED: CNOOC Limited’s 100% project interest is documented. The owner announcement does not identify project debt, an approved investment date, or a separately published financial close.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-first"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-14",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - SECURED: Grid-connected power generation and completion are verified.",
+          "after": "Execution - SECURED: CNOOC’s notice carried by SASAC dates cable laying and completion of offshore works to 6 May 2023. CNOOC records grid-connected power on 20 May and COOEC separately lists June completion. The May 2026 anniversary account supports ongoing operating use without establishing aggregate availability.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-works",
+            "src-project-phase7-guan-cn-first",
+            "src-cnooc-engineering-guanlan",
+            "src-project-phase7-guan-operation"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-10-phase-7-change-15",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "Operating-performance disclosure: Would clarify reliability in deep-water oilfield-power service. Follow-on CNOOC floating wind deployment: Would show whether the demonstrator is being replicated. Major retrofit or decommissioning plan: Would define the next material asset-state change.",
+          "after": "Environmental approval and acceptance record: Would confirm the final conditions and compliance scope for the exact Wenchang case. Measured annual generation and availability: Would quantify reliability in oilfield service. Major retrofit, retirement or a documented follow-on project: Would clarify lessons from the demonstrator.",
+          "rationale": "Replaced earlier generic watchpoints with observable follow-up evidence.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-works",
+            "src-project-phase7-guan-cn-first",
+            "src-cnooc-engineering-guanlan"
+          ]
+        }
+      ]
     },
     {
       "projectId": "windfloat-pacific",
@@ -5378,19 +6257,28 @@
             {
               "kind": "timeline_event",
               "key": "salamander-floating-wind-offshore-consent"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "salamander-intog-option-2025"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "salamander-onshore-energy-balancing-consent"
             }
           ],
-          "boundary": null,
+          "boundary": "Section 36 and licence MD-00010807 were issued on 24 July 2025 and cover the generating station and associated offshore transmission. Section 36 condition 29 requires written approval of the detailed seabird compensation plan and may require measures before activity. The docket did not establish discharge. The 22 August seabed option is separate.",
           "watchpointRefs": [
-            "Crown Estate Scotland lease progression: Would confirm movement beyond exclusivity toward seabed lease rights."
+            "Written approval and implementation of detailed seabird compensation: Would clarify the environmental pre-commencement gate.",
+            "Conversion of the INTOG option to a seabed lease: Would confirm progression of seabed rights."
           ]
         },
         {
           "area": "Revenue",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "Salamander is absent from the published AR7 award table. The onshore battery consent and its import/export capacity do not establish electricity offtake or a support award. No project-specific PPA or other revenue award was verified.",
           "watchpointRefs": [
-            "CfD or other revenue award: Would materially improve bankability for the pre-commercial project."
+            "CfD or signed PPA: Would define the revenue route."
           ]
         },
         {
@@ -5398,37 +6286,44 @@
           "recordRefs": [
             {
               "kind": "confirmed_fact",
-              "key": "The Salamander project is a proposed 100 MW floating wind farm with a 100 MW onshore battery off Peterhead."
+              "key": "The project homepage describes 100 MW of offshore wind and a proposed 100 MW battery. The separate onshore energy-balancing consent covers up to 180 MW of import/export capacity. These figures describe different scopes."
             },
             {
               "kind": "confirmed_fact",
               "key": "The project has adopted Odfjell Oceanwind Deepsea Star semi-submersible steel foundation technology."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The consent permits up to seven floating turbines. Salamander selected Deepsea Star after consent, while the legal envelope permits alternative substructure types."
             }
           ],
-          "boundary": null,
+          "boundary": "The Section 36 envelope allows up to seven turbines and alternative floating substructure types. The project later adopted Odfjell’s Deepsea Star semi-submersible. A separate October 2025 consent covers onshore energy-balancing infrastructure with up to 180 MW import/export, distinct from 100 MW of offshore wind.",
           "watchpointRefs": []
         },
         {
           "area": "Procurement",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "The project newsletter documents technology selection and supplier engagement. It does not record firm turbine, floater fabrication, mooring, cable or installation awards.",
           "watchpointRefs": [
-            "Major turbine, floater, cable, mooring, or EPCI awards: Would establish the delivery chain."
+            "FID, financial close or firm delivery awards: Would establish commercial and construction commitment."
           ]
         },
         {
           "area": "Financing / FID",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "Odfjell acquired Ørsted’s 80% stake and the seabed authority recorded the option agreement. Neither public record confirms project investment approval or financial close.",
           "watchpointRefs": [
-            "FID or financial close: Would mark construction commitment."
+            "FID, financial close or firm delivery awards: Would establish commercial and construction commitment."
           ]
         },
         {
           "area": "Execution",
           "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "boundary": "Marine licence MD-00010807 requires pre-commencement approvals including the construction programme. No offshore construction start, commissioning or operation was verified.",
+          "watchpointRefs": [
+            "Written approval and implementation of detailed seabird compensation: Would clarify the environmental pre-commencement gate.",
+            "FID, financial close or firm delivery awards: Would establish commercial and construction commitment."
+          ]
         }
       ],
       "reviews": [
@@ -5549,6 +6444,123 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The official environmental notification gives 24 July 2025 for the Scottish Ministers’ Section 36 consent and marine licences. The disclosed materials discuss compensatory measures for seabirds.",
           "limitations": "The grant is not evidence that conditions are discharged, contracts are signed or FID is reached."
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase7-sal-s36",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Decision and Annex 2, including condition 29 on detailed seabird compensation and the authorised seven-unit envelope."
+            },
+            {
+              "sourceId": "src-project-phase7-sal-licence",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Operative licence covers the generating station and offshore transmission infrastructure with pre-commencement conditions."
+            },
+            {
+              "sourceId": "src-project-phase7-sal-battery",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Separate onshore consent decision dated 28 October 2025 and import/export envelope up to 180 MW."
+            },
+            {
+              "sourceId": "src-project-phase7-sal-newsletter",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Confirms Deepsea Star selection, parent group participation, the onshore decision and continuing supplier engagement."
+            },
+            {
+              "sourceId": "src-crown-estate-scotland-intog",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The seabed authority lists the Option Agreement dated 22 August 2025."
+            },
+            {
+              "sourceId": "src-uk-cfd-ar7-results-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The official AR7 award list contains no Salamander award."
+            },
+            {
+              "sourceId": "src-salamander-odfjell-acquisition-2025",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The project announcement confirms Odfjell Oceanwind acquired Ørsted’s 80% interest on 26 August 2025."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "Section 36 and licence MD-00010807 were issued on 24 July 2025 and cover the generating station and associated offshore transmission. Section 36 condition 29 requires written approval of the detailed seabird compensation plan and may require measures before activity. The docket did not establish discharge. The 22 August seabed option is separate.",
+              "sourceIds": [
+                "src-project-phase7-sal-s36",
+                "src-project-phase7-sal-licence",
+                "src-crown-estate-scotland-intog"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "Salamander is absent from the published AR7 award table. The onshore battery consent and its import/export capacity do not establish electricity offtake or a support award. No project-specific PPA or other revenue award was verified.",
+              "sourceIds": [
+                "src-uk-cfd-ar7-results-2026",
+                "src-project-phase7-sal-battery"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The Section 36 envelope allows up to seven turbines and alternative floating substructure types. The project later adopted Odfjell’s Deepsea Star semi-submersible. A separate October 2025 consent covers onshore energy-balancing infrastructure with up to 180 MW import/export, distinct from 100 MW of offshore wind.",
+              "sourceIds": [
+                "src-project-phase7-sal-s36",
+                "src-project-phase7-sal-newsletter",
+                "src-project-phase7-sal-battery"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "The project newsletter documents technology selection and supplier engagement. It does not record firm turbine, floater fabrication, mooring, cable or installation awards.",
+              "sourceIds": [
+                "src-project-phase7-sal-newsletter"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Odfjell acquired Ørsted’s 80% stake and the seabed authority recorded the option agreement. Neither public record confirms project investment approval or financial close.",
+              "sourceIds": [
+                "src-salamander-odfjell-acquisition-2025",
+                "src-crown-estate-scotland-intog"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "Marine licence MD-00010807 requires pre-commencement approvals including the construction programme. No offshore construction start, commissioning or operation was verified.",
+              "sourceIds": [
+                "src-project-phase7-sal-licence",
+                "src-project-phase7-sal-newsletter"
+              ]
+            }
+          ],
+          "summary": "Salamander is a consented 100 MW floating wind development with an INTOG seabed option. Offshore construction remains conditional on regulatory approvals, including detailed seabird compensation. Public evidence does not establish a revenue award, major delivery contracts, FID or construction.",
+          "limitations": "No approval of the detailed seabird compensation plan or evidence of its implementation was located in the published project docket. The seabed option is not a final lease. Definitive offtake, financing and delivery contracts are not evidenced. Monitor regulatory approvals and implementation, a lease conversion, applicable CfD/PPA announcements, named major contracts and a formal FID or construction release."
         }
       ],
       "changes": [
@@ -5592,6 +6604,280 @@
           "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
           "sourceIds": [
             "src-project-phase2-sal"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-1",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "distanceOffshore",
+          "before": "Not recorded",
+          "after": "35 km",
+          "rationale": "Approximate distance from Peterhead in the signed decision.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-2",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "turbineCount",
+          "before": "Not recorded",
+          "after": "7",
+          "rationale": "Authorised maximum, not a confirmed final procurement count.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-3",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "sourceStatus",
+          "before": "Consented / pre-FID",
+          "after": "Consented with offshore pre-commencement conditions",
+          "rationale": "The signed consent governs the current permit status.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-4",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Scottish Ministers granted Salamander offshore consent",
+          "before": "2025-07-24 — Scottish Ministers granted Salamander offshore consent — The official environmental notification dates Section 36 consent and associated marine licences to 24 July 2025. Individual condition discharge was not verified.",
+          "after": "2025-07-24 — Scottish Ministers granted Salamander offshore consent — Section 36 consent and marine licence MD-00010807 cover the array and associated offshore transmission. Section 36 condition 29 requires approval of the detailed seabird compensation plan.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-project-phase7-sal-licence"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-5",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: INTOG seabed option agreement",
+          "before": "Not recorded",
+          "after": "2025-08-22 — INTOG seabed option agreement — Crown Estate Scotland records an Option Agreement with the project company. The option remains distinct from an issued seabed lease.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-crown-estate-scotland-intog"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-6",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Onshore energy balancing infrastructure consent",
+          "before": "Not recorded",
+          "after": "2025-10-28 — Onshore energy balancing infrastructure consent — A separate Section 36 decision covers energy balancing and storage infrastructure with up to 180 MW import/export capacity.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-sal-battery",
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-7",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Offshore wind and onshore battery capacities",
+          "before": "The Salamander project is a proposed 100 MW floating wind farm with a 100 MW onshore battery off Peterhead.",
+          "after": "The project homepage describes 100 MW of offshore wind and a proposed 100 MW battery. The separate onshore energy-balancing consent covers up to 180 MW of import/export capacity. These figures describe different scopes.",
+          "rationale": "The onshore connection envelope and an earlier battery description do not specify the same capacity scope.",
+          "sourceIds": [
+            "src-project-phase7-sal-battery",
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-8",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Company role: Odfjell Oceanwind",
+          "before": "Developer/owner identified by source record",
+          "after": "Odfjell Oceanwind acquired Ørsted’s 80% interest on 26 August 2025. The selected Deepsea Star technology role is separately documented.",
+          "rationale": "Clarifies the role or its time period from the original disclosure.",
+          "sourceIds": [
+            "src-salamander-odfjell-acquisition-2025",
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "The consent permits up to seven floating turbines. Salamander selected Deepsea Star after consent, while the legal envelope permits alternative substructure types.",
+          "rationale": "Distinguishes the selected design from the permitted design envelope.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-10",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Consented pre-commercial floating wind project. Salamander has consent and an INTOG exclusivity route, and Odfjell Oceanwind replaced Orsted as a major shareholder in 2025; it remains pre-FID with CfD, final lease progression, procurement, and execution still unverified.",
+          "after": "Salamander is a consented 100 MW floating wind development with an INTOG seabed option. Offshore construction remains conditional on regulatory approvals, including detailed seabird compensation. Public evidence does not establish a revenue award, major delivery contracts, FID or construction.",
+          "rationale": "Distinguishes evidence-backed progress from unresolved readiness.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-project-phase7-sal-licence",
+            "src-crown-estate-scotland-intog",
+            "src-uk-cfd-ar7-results-2026",
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-11",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "FID and finance assessment",
+          "before": "FID not reached. The current evidence shows consent, ownership change, and intended future FID, not a completed investment decision.",
+          "after": "FID not verified. Financial close was not verified. The conditional consent, ownership transaction and seabed option document development progress only.",
+          "rationale": "Updated the distinction between public finance evidence and the investment decision.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-salamander-odfjell-acquisition-2025",
+            "src-crown-estate-scotland-intog"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-12",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: The Scottish Ministers granted Section 36 consent and marine licences on 24 July 2025. Individual condition discharge is unverified.",
+          "after": "Permitting - SECURED: Section 36 and licence MD-00010807 were issued on 24 July 2025 and cover the generating station and associated offshore transmission. Section 36 condition 29 requires written approval of the detailed seabird compensation plan and may require measures before activity. The docket did not establish discharge. The 22 August seabed option is separate.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-project-phase7-sal-licence",
+            "src-crown-estate-scotland-intog"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-13",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - NOT VERIFIED: CfD or other revenue support is listed as a future/anticipated stage, not verified as secured.",
+          "after": "Revenue - NOT VERIFIED: Salamander is absent from the published AR7 award table. The onshore battery consent and its import/export capacity do not establish electricity offtake or a support award. No project-specific PPA or other revenue award was verified.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-uk-cfd-ar7-results-2026",
+            "src-project-phase7-sal-battery"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-14",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - ACTIVE: Deepsea Star technology is selected, while final design and battery integration details remain under development.",
+          "after": "Engineering - ACTIVE: The Section 36 envelope allows up to seven turbines and alternative floating substructure types. The project later adopted Odfjell’s Deepsea Star semi-submersible. A separate October 2025 consent covers onshore energy-balancing infrastructure with up to 180 MW import/export, distinct from 100 MW of offshore wind.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-project-phase7-sal-newsletter",
+            "src-project-phase7-sal-battery"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-15",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - NOT VERIFIED: Major turbine, cable, mooring, EPCI, and fabrication awards are not verified.",
+          "after": "Procurement - NOT VERIFIED: The project newsletter documents technology selection and supplier engagement. It does not record firm turbine, floater fabrication, mooring, cable or installation awards.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-16",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "after": "Financing / FID - NOT VERIFIED: Odfjell acquired Ørsted’s 80% stake and the seabed authority recorded the option agreement. Neither public record confirms project investment approval or financial close.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-salamander-odfjell-acquisition-2025",
+            "src-crown-estate-scotland-intog"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-17",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - NOT STARTED: No construction, installation, first power, or operation is verified.",
+          "after": "Execution - NOT VERIFIED: Marine licence MD-00010807 requires pre-commencement approvals including the construction programme. No offshore construction start, commissioning or operation was verified.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-sal-licence",
+            "src-project-phase7-sal-newsletter"
+          ]
+        },
+        {
+          "id": "salamander-floating-wind-review-2026-12-10-phase-7-change-18",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "salamander-floating-wind-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "CfD or other revenue award: Would materially improve bankability for the pre-commercial project. FID or financial close: Would mark construction commitment. Major turbine, floater, cable, mooring, or EPCI awards: Would establish the delivery chain. Crown Estate Scotland lease progression: Would confirm movement beyond exclusivity toward seabed lease rights.",
+          "after": "Written approval and implementation of detailed seabird compensation: Would clarify the environmental pre-commencement gate. Conversion of the INTOG option to a seabed lease: Would confirm progression of seabed rights. CfD or signed PPA: Would define the revenue route. FID, financial close or firm delivery awards: Would establish commercial and construction commitment.",
+          "rationale": "Replaced earlier generic watchpoints with observable follow-up evidence.",
+          "sourceIds": [
+            "src-project-phase7-sal-s36",
+            "src-project-phase7-sal-licence",
+            "src-crown-estate-scotland-intog",
+            "src-uk-cfd-ar7-results-2026",
+            "src-project-phase7-sal-newsletter"
           ]
         }
       ]
@@ -6170,19 +7456,36 @@
             {
               "kind": "confirmed_fact",
               "key": "The Scottish Government announced conditional offshore consent for Muir Mhòr on 19 November 2026."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "muir-mhor-onshore-consent-2025"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "muir-mhor-offshore-applications-submitted"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "muir-mhor-offshore-transmission-decision"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The 19 November 2026 transmission decision and posted MD-00011026 differ on timing. The licence states 19 November 2029 as both issue date and validity start."
             }
           ],
-          "boundary": "Offshore consent is granted with conditions. Separate records are needed to verify discharge, including fisheries mitigation and compensation for impacts on seabirds.",
+          "boundary": "The Section 36 decision and array licence MD-00011025 are dated 19 November 2026. Conditions 3.2.6 and 3.2.31 require written fishery-mitigation and seabird-plan approval. The export approval decision is dated 19 November 2026, while the posted MD-00011026 gives 19 November 2029 as issue and validity start. Onshore planning in principle is separate.",
           "watchpointRefs": [
-            "Discharge of offshore consent conditions: Would clarify commercial fisheries mitigation and seabird compensation before execution."
+            "Marine Directorate clarification or replacement of MD-00011026: Would resolve the export licence’s effective date.",
+            "Written fisheries mitigation and seabird compensation approvals: Would establish the remaining array conditions."
           ]
         },
         {
           "area": "Revenue",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "The official AR7 award list contains no Muir Mhòr award. Investor reporting describes route-to-market preparation. No signed project CfD or PPA was verified.",
           "watchpointRefs": [
-            "CfD or offtake award: Would define the revenue route."
+            "CfD or signed PPA and an agreed grid connection date: Would establish the route to market."
           ]
         },
         {
@@ -6193,30 +7496,39 @@
               "key": "Muir Mhor is described by the developer as a 1 GW floating offshore wind farm located 63 km off Peterhead."
             }
           ],
-          "boundary": null,
+          "boundary": "The regulator and Scottish Government identify an envelope of up to about 1 GW and 67 floating turbines. An earlier policy map gave 1,005 MW. The decision envelope does not establish the final installed capacity, turbine rating or platform supplier.",
           "watchpointRefs": []
         },
         {
           "area": "Procurement",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "Investor reporting records development and supply-chain engagement. Neither that activity nor the consent design identifies a firm turbine, floater, export cable, mooring or EPCI award.",
           "watchpointRefs": [
-            "Major turbine, floater, cable, mooring, or EPCI awards: Would establish the delivery chain."
+            "FID, financial close and principal package awards: Would establish construction commitment."
           ]
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
-          "boundary": null,
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "muir-mhor-ownership-change-2026"
+            }
+          ],
+          "boundary": "Vattenfall announced its agreed exit in April 2026, the registry records a July control change and November allotment, and sponsor materials identify sole Fred. Olsen Seawind ownership. Those are ownership and capital records. No project FID or construction financial close was verified.",
           "watchpointRefs": [
-            "FID or financial close: Would mark construction commitment."
+            "FID, financial close and principal package awards: Would establish construction commitment."
           ]
         },
         {
           "area": "Execution",
           "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "boundary": "The array licence requires written approvals before commencement and the export licence’s effective date remains unresolved. Reviewed sources show development but do not establish offshore construction or commissioning.",
+          "watchpointRefs": [
+            "Marine Directorate clarification or replacement of MD-00011026: Would resolve the export licence’s effective date.",
+            "Written fisheries mitigation and seabird compensation approvals: Would establish the remaining array conditions.",
+            "FID, financial close and principal package awards: Would establish construction commitment."
+          ]
         }
       ],
       "reviews": [
@@ -6330,6 +7642,146 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The Scottish Government describes the permitted array envelope and mitigation for seabirds and fisheries.",
           "limitations": "Check the operative licence conditions, discharge, offshore transmission approvals and investment decision."
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7",
+          "date": "2026-12-10",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase7-muir-s36",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The decision dates the application 22 November 2024, identifies onshore planning in principle in June 2025, and describes the generating station and conditions."
+            },
+            {
+              "sourceId": "src-project-phase7-muir-array",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Array licence issued 19 November 2026. Conditions 3.2.6 and 3.2.31 require written approval of fisheries mitigation and the detailed seabird compensation plan respectively."
+            },
+            {
+              "sourceId": "src-project-phase7-muir-export-decision",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Separate regulatory approval decision for export infrastructure, dated 19 November 2026."
+            },
+            {
+              "sourceId": "src-project-phase7-muir-export",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The posted instrument states 19 November 2029 both as the date of issue and as the start of validity, despite the separate 2026 decision. No corrected instrument was verified."
+            },
+            {
+              "sourceId": "src-supply-muir-registry",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Records the July 2026 change of control and November share allotment. The allotment does not evidence project FID or construction finance."
+            },
+            {
+              "sourceId": "src-project-phase7-muir-owner",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Vattenfall announced its agreed exit and Fred. Olsen Seawind’s intended 100% ownership, then subject to approval."
+            },
+            {
+              "sourceId": "src-project-phase7-muir-progress",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Sponsor update confirms ongoing development under Fred. Olsen Seawind and commercial and delivery decisions still ahead."
+            },
+            {
+              "sourceId": "src-uk-cfd-ar7-results-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The official AR7 award table does not list Muir Mhòr."
+            },
+            {
+              "sourceId": "src-scotgov-muir-mhor-consent-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The 19 November government release describes up to 1 GW and 67 turbines and the main mitigation conditions."
+            },
+            {
+              "sourceId": "src-scotgov-owps-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The January 2026 policy map records the earlier 1,005 MW figure, before the final decision announcement."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Section 36 decision and array licence MD-00011025 are dated 19 November 2026. Conditions 3.2.6 and 3.2.31 require written fishery-mitigation and seabird-plan approval. The export approval decision is dated 19 November 2026, while the posted MD-00011026 gives 19 November 2029 as issue and validity start. Onshore planning in principle is separate.",
+              "sourceIds": [
+                "src-project-phase7-muir-s36",
+                "src-project-phase7-muir-array",
+                "src-project-phase7-muir-export-decision",
+                "src-project-phase7-muir-export"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The official AR7 award list contains no Muir Mhòr award. Investor reporting describes route-to-market preparation. No signed project CfD or PPA was verified.",
+              "sourceIds": [
+                "src-uk-cfd-ar7-results-2026",
+                "src-project-phase7-muir-progress"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The regulator and Scottish Government identify an envelope of up to about 1 GW and 67 floating turbines. An earlier policy map gave 1,005 MW. The decision envelope does not establish the final installed capacity, turbine rating or platform supplier.",
+              "sourceIds": [
+                "src-project-phase7-muir-s36",
+                "src-project-phase7-muir-array",
+                "src-scotgov-muir-mhor-consent-2026",
+                "src-scotgov-owps-2026"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Investor reporting records development and supply-chain engagement. Neither that activity nor the consent design identifies a firm turbine, floater, export cable, mooring or EPCI award.",
+              "sourceIds": [
+                "src-project-phase7-muir-progress",
+                "src-project-phase7-muir-s36"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Vattenfall announced its agreed exit in April 2026, the registry records a July control change and November allotment, and sponsor materials identify sole Fred. Olsen Seawind ownership. Those are ownership and capital records. No project FID or construction financial close was verified.",
+              "sourceIds": [
+                "src-project-phase7-muir-owner",
+                "src-supply-muir-registry",
+                "src-project-phase7-muir-progress"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The array licence requires written approvals before commencement and the export licence’s effective date remains unresolved. Reviewed sources show development but do not establish offshore construction or commissioning.",
+              "sourceIds": [
+                "src-project-phase7-muir-array",
+                "src-project-phase7-muir-export",
+                "src-project-phase7-muir-progress"
+              ]
+            }
+          ],
+          "summary": "Muir Mhòr holds conditional array consent for up to about 1 GW and 67 turbines. The separate offshore transmission decision is dated 19 November 2026, but the posted licence states 19 November 2029 for issue and start of validity. The effective transmission date requires regulator clarification. Revenue support, major delivery awards, FID and construction are unverified.",
+          "limitations": "The separate 19 November 2026 offshore transmission decision and posted MD-00011026 issue/validity date of 19 November 2029 could not be reconciled in the public docket. The regulator must confirm whether 2029 is intentional or publish a corrected instrument. No public discharge of the reviewed fisheries or seabird conditions was located. The terms of any future revenue or construction finance and package awards remain unverified."
         }
       ],
       "changes": [
@@ -6400,6 +7852,271 @@
           "after": "FID not verified. Onshore and conditional offshore consents do not establish an investment decision or financial close.",
           "rationale": "The consent announcement establishes permitting progress only. The public records reviewed do not establish whether an investment decision was made.",
           "sourceIds": [
+            "src-scotgov-muir-mhor-consent-2026"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-1",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "capacityMw",
+          "before": "1005",
+          "after": "1000",
+          "rationale": "Latest consent envelope is up to about 1 GW. The January 2026 policy map listed 1,005 MW.",
+          "sourceIds": [
+            "src-scotgov-muir-mhor-consent-2026"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-2",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "turbineCount",
+          "before": "Not recorded",
+          "after": "67",
+          "rationale": "Authorised maximum. Final configuration and turbine rating are unverified.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-3",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Onshore planning permission in principle secured",
+          "before": "2025-05 — Onshore planning consent secured — The current developer website states Muir Mhor has secured onshore planning consent.",
+          "after": "2025-06 — Onshore planning permission in principle secured — The Marine Directorate dates grant to 19 June 2025. The council file APP/2024/2000 distinguishes hearing, committee decision and issuance. June is retained as the milestone precision.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-4",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Offshore applications submitted",
+          "before": "Not recorded",
+          "after": "2024-11-22 — Offshore applications submitted — The array and transmission decisions date the initial applications to 22 November 2024. The later January 2026 notice was separate.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36",
+            "src-project-phase7-muir-export-decision"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-5",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Section 36 and array marine licence issued",
+          "before": "2026-11-19 — Conditional offshore consent announced — The Scottish Government announced offshore consent and identified commercial fisheries mitigation and environmental compensation for seabirds among the conditions.",
+          "after": "2026-11-19 — Section 36 and array marine licence issued — The generating station and array licence MD-00011025 have operative conditions. The separate transmission instrument is recorded separately.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36",
+            "src-project-phase7-muir-array"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-6",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Timeline: Separate offshore transmission decision issued",
+          "before": "Not recorded",
+          "after": "2026-11-19 — Separate offshore transmission decision issued — The decision notice for MD-00011026 is dated 19 November 2026. The posted licence gives 19 November 2029 as its issue date and validity start. Effective timing remains unresolved.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-muir-export-decision",
+            "src-project-phase7-muir-export"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-7",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "Timeline: Project company change of control recorded",
+          "before": "Not recorded",
+          "after": "2026-07-31 — Project company change of control recorded — Vattenfall announced the agreement in April. The Companies House record dates the control change to 31 July, with Fred. Olsen Seawind subsequently confirming sole ownership.",
+          "rationale": "Dates and event scope come from the inspected public record.",
+          "sourceIds": [
+            "src-project-phase7-muir-owner",
+            "src-supply-muir-registry",
+            "src-project-phase7-muir-progress"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-8",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Confirmed fact",
+          "before": "Not recorded",
+          "after": "The 19 November 2026 transmission decision and posted MD-00011026 differ on timing. The licence states 19 November 2029 as both issue date and validity start.",
+          "rationale": "Preserves the unresolved dates exactly as published.",
+          "sourceIds": [
+            "src-project-phase7-muir-export-decision",
+            "src-project-phase7-muir-export"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-9",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Muir Mhòr has onshore consent and conditional offshore consent. Fred. Olsen Seawind is progressing development. Revenue support, firm major delivery awards, FID and construction are not verified.",
+          "after": "Muir Mhòr holds conditional array consent for up to about 1 GW and 67 turbines. The separate offshore transmission decision is dated 19 November 2026, but the posted licence states 19 November 2029 for issue and start of validity. The effective transmission date requires regulator clarification. Revenue support, major delivery awards, FID and construction are unverified.",
+          "rationale": "Distinguishes evidence-backed progress from unresolved readiness.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36",
+            "src-project-phase7-muir-array",
+            "src-project-phase7-muir-export-decision",
+            "src-project-phase7-muir-export",
+            "src-scotgov-muir-mhor-consent-2026"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-10",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "FID and finance assessment",
+          "before": "FID not verified. Onshore and conditional offshore consents do not establish an investment decision or financial close.",
+          "after": "FID not verified. Financial close was not verified. The project company’s share allotment and reported development spending do not establish construction financing.",
+          "rationale": "Updated the distinction between public finance evidence and the investment decision.",
+          "sourceIds": [
+            "src-supply-muir-registry",
+            "src-project-phase7-muir-progress"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-11",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: Onshore and offshore consents are recorded; specific offshore conditions remain for discharge.",
+          "after": "Permitting - ACTIVE: The Section 36 decision and array licence MD-00011025 are dated 19 November 2026. Conditions 3.2.6 and 3.2.31 require written fishery-mitigation and seabird-plan approval. The export approval decision is dated 19 November 2026, while the posted MD-00011026 gives 19 November 2029 as issue and validity start. Onshore planning in principle is separate.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36",
+            "src-project-phase7-muir-array",
+            "src-project-phase7-muir-export-decision",
+            "src-project-phase7-muir-export"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-12",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - UNKNOWN: No CfD, PPA, or other support award is verified.",
+          "after": "Revenue - NOT VERIFIED: The official AR7 award list contains no Muir Mhòr award. Investor reporting describes route-to-market preparation. No signed project CfD or PPA was verified.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-uk-cfd-ar7-results-2026",
+            "src-project-phase7-muir-progress"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-13",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - ACTIVE: Consent application and supply-chain engagement indicate development maturity.",
+          "after": "Engineering - ACTIVE: The regulator and Scottish Government identify an envelope of up to about 1 GW and 67 floating turbines. An earlier policy map gave 1,005 MW. The decision envelope does not establish the final installed capacity, turbine rating or platform supplier.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36",
+            "src-project-phase7-muir-array",
+            "src-scotgov-muir-mhor-consent-2026",
+            "src-scotgov-owps-2026"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-14",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - NOT VERIFIED: No major turbine, floater, cable, mooring, or EPCI awards are verified.",
+          "after": "Procurement - NOT VERIFIED: Investor reporting records development and supply-chain engagement. Neither that activity nor the consent design identifies a firm turbine, floater, export cable, mooring or EPCI award.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-muir-progress",
+            "src-project-phase7-muir-s36"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-15",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "after": "Financing / FID - NOT VERIFIED: Vattenfall announced its agreed exit in April 2026, the registry records a July control change and November allotment, and sponsor materials identify sole Fred. Olsen Seawind ownership. Those are ownership and capital records. No project FID or construction financial close was verified.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-muir-owner",
+            "src-supply-muir-registry",
+            "src-project-phase7-muir-progress"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-16",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - NOT STARTED: No construction or installation start is verified.",
+          "after": "Execution - NOT VERIFIED: The array licence requires written approvals before commencement and the export licence’s effective date remains unresolved. Reviewed sources show development but do not establish offshore construction or commissioning.",
+          "rationale": "Area rechecked against the sources inspected in this review.",
+          "sourceIds": [
+            "src-project-phase7-muir-array",
+            "src-project-phase7-muir-export",
+            "src-project-phase7-muir-progress"
+          ]
+        },
+        {
+          "id": "muir-mhor-review-2026-12-10-phase-7-change-17",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "muir-mhor-review-2026-12-10-phase-7",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "Discharge of offshore consent conditions: Would clarify commercial fisheries mitigation and seabird compensation before execution. CfD or offtake award: Would define the revenue route. FID or financial close: Would mark construction commitment. Major turbine, floater, cable, mooring, or EPCI awards: Would establish the delivery chain.",
+          "after": "Marine Directorate clarification or replacement of MD-00011026: Would resolve the export licence’s effective date. Written fisheries mitigation and seabird compensation approvals: Would establish the remaining array conditions. CfD or signed PPA and an agreed grid connection date: Would establish the route to market. FID, financial close and principal package awards: Would establish construction commitment.",
+          "rationale": "Replaced earlier generic watchpoints with observable follow-up evidence.",
+          "sourceIds": [
+            "src-project-phase7-muir-s36",
+            "src-project-phase7-muir-array",
+            "src-project-phase7-muir-export-decision",
+            "src-project-phase7-muir-export",
             "src-scotgov-muir-mhor-consent-2026"
           ]
         }

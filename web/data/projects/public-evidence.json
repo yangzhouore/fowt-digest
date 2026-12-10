@@ -3995,6 +3995,30 @@
             {
               "kind": "confirmed_fact",
               "key": "The Scottish Government January 2026 offshore wind project map lists Culzean Demo as consented."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "culzean-marine-licence-10724-2024"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "culzean-seabed-option-2025"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "culzean-seabed-lease-2026"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "culzean-marine-licence-11756-2026"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "NEO NEXT+ Energy E&P North Sea UK Limited is the marine licensee under MD-00011756. Companies House identifies it as the renamed TotalEnergies E&P North Sea UK Limited under company number 03682299."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "On 31 July 2026 the Marine Directorate approved the revised Culzean Operation and Maintenance Programme under condition 3.2.9 of MD-00011756."
             }
           ],
           "boundary": null,
@@ -4199,6 +4223,148 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. Archer’s 21 October 2026 trading update says main deliveries and tow-out were complete and offshore commissioning was ongoing.",
           "limitations": "First power, full operations, final installed turbine OEM, complete contracting chain and standalone financial close are not verified."
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-crown-estate-scotland-intog",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Crown Estate Scotland records the 25 March 2025 option agreement and the 25 March 2026 lease to the then-named TotalEnergies entity."
+            },
+            {
+              "sourceId": "src-project-phase6-cul-original",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Licence 00010724 was issued on 15 August 2024 to TotalEnergies E&P North Sea UK Limited for the single-turbine pilot."
+            },
+            {
+              "sourceId": "src-project-phase6-cul-current",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 1 May 2026 variation names NEO NEXT+ as licensee and sets a licence-specific definition of final commissioning. It does not record completion."
+            },
+            {
+              "sourceId": "src-project-phase6-cul-omp",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The regulator approves the revised June 2026 operations and maintenance programme under condition 3.2.9 on 31 July 2026."
+            },
+            {
+              "sourceId": "src-project-phase6-cul-company",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Company 03682299 retains the same legal registration. The register gives the TotalEnergies name through 30 March 2026 and the current NEO NEXT+ name."
+            },
+            {
+              "sourceId": "src-totalenergies-culzean-demo",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The original sponsor describes a 3 MW pilot supplying the offshore platform and identifies the modular Ocergy foundation."
+            },
+            {
+              "sourceId": "src-supply-culzean-ocergy",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The technology provider reports the sponsor's FID, names the specified Vestas V112 3 MW unit and identifies its own technology scope."
+            },
+            {
+              "sourceId": "src-supply-culzean-archer",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The contractor identifies its floating foundation delivery scope and differentiates its own work from delegated engineering and fabrication."
+            },
+            {
+              "sourceId": "src-supply-delmar-culzean",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Delmar identifies awarded design, fabrication and assembly of the mooring system."
+            },
+            {
+              "sourceId": "src-project-phase2-cul",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 21 October 2026 trading update reports completion of the main deliveries and tow-out, with offshore commissioning still ongoing."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The regulator granted licence 00010724 on 15 August 2024 and issued the current MD-00011756 variation on 1 May 2026 to the same legal licensee under its new name. Crown Estate Scotland records the March 2025 option and the March 2026 lease. The revised OMP received written approval on 31 July, limited to that programme.",
+              "sourceIds": [
+                "src-project-phase6-cul-original",
+                "src-project-phase6-cul-current",
+                "src-project-phase6-cul-omp",
+                "src-project-phase6-cul-company",
+                "src-crown-estate-scotland-intog"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The 3 MW demonstrator is designed to supply the Culzean platform without an onshore grid connection. The project publications establish the internal use case, while commercial price, power-sale arrangements and actual delivered output were not verified.",
+              "sourceIds": [
+                "src-totalenergies-culzean-demo",
+                "src-supply-culzean-ocergy",
+                "src-project-phase6-cul-current"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The pilot uses an Ocergy modular semi-submersible and a single 3 MW turbine. Ocergy specifies a Vestas V112. This review did not see a final asset-acceptance or turbine nameplate record.",
+              "sourceIds": [
+                "src-totalenergies-culzean-demo",
+                "src-supply-culzean-ocergy",
+                "src-project-phase6-cul-current"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Archer describes its floating foundation delivery and Delmar describes its awarded mooring package. Ocergy provided floater technology. TotalEnergies was the original sponsor and company 03682299 is the current licensee as NEO NEXT+. The full subcontract and acceptance chain remains outside the records.",
+              "sourceIds": [
+                "src-supply-culzean-archer",
+                "src-supply-delmar-culzean",
+                "src-supply-culzean-ocergy",
+                "src-project-phase6-cul-company",
+                "src-project-phase6-cul-current"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Ocergy’s 28 August 2024 release reports the TotalEnergies FID. It does not establish the exact internal decision day or a separate legal financial close for the pilot.",
+              "sourceIds": [
+                "src-supply-culzean-ocergy"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "Archer verified completed main deliveries and tow-out and ongoing commissioning as of 21 October 2026. The regulator’s approved OMP enables that work under specified conditions. No owner first-power, handover or sustained operation announcement was verified.",
+              "sourceIds": [
+                "src-project-phase2-cul",
+                "src-project-phase6-cul-current",
+                "src-project-phase6-cul-omp"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the offshore commissioning stage. The original marine grant, current licence variation and July approval identify the legal licensee and the consented activity. December review did not verify first power, handover or sustained operation.",
+          "limitations": "The signed initial licence and current variation were inspected. The OMP approval is scoped to condition 3.2.9. The records do not establish all condition discharges, final installed turbine acceptance, commercial delivery, internal FID day or project financial close. Monitor a dated Electricity supply/first-power or handover record from NEO NEXT+ or the regulator."
         }
       ],
       "changes": [
@@ -4355,6 +4521,154 @@
           "sourceIds": [
             "src-project-phase2-cul"
           ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-12",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "developerOwnerText",
+          "before": "TotalEnergies",
+          "after": "NEO NEXT+ Energy E&P North Sea UK Limited (originally TotalEnergies E&P North Sea UK Limited)",
+          "rationale": "The current authoritative instrument fixes the scope of this project field.",
+          "sourceIds": [
+            "src-project-phase6-cul-current",
+            "src-project-phase6-cul-company"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-13",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - SECURED: The Scottish Government lists Culzean Demo as consented.",
+          "after": "Permitting - SECURED: The original marine licence was granted on 15 August 2024. Current variation MD-00011756 names NEO NEXT+, and the revised O&M programme was separately approved in July 2026.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase6-cul-original",
+            "src-project-phase6-cul-current",
+            "src-project-phase6-cul-omp"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-14",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID confirmed. Ocergy explicitly reported TotalEnergies FID in August 2024; the precise decision date and financial-close date are not verified.",
+          "after": "FID confirmed. Ocergy reported the TotalEnergies decision on 28 August 2024. The internal decision day and a separate financial close are unverified.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-supply-culzean-ocergy"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-15",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Scottish Ministers issued Culzean’s original pilot marine licence",
+          "before": "No separate milestone recorded.",
+          "after": "2024-08-15 — Licence 00010724 authorised the pilot to the entity then named TotalEnergies E&P North Sea UK Limited.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase6-cul-original"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-16",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Crown Estate Scotland signed the Culzean seabed option",
+          "before": "No separate milestone recorded.",
+          "after": "2025-03-25 — Crown Estate Scotland reports the option agreement with TotalEnergies on 25 March 2025, separately from the original marine licence and the subsequent lease.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-crown-estate-scotland-intog"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-17",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Crown Estate Scotland signed the Culzean seabed lease",
+          "before": "No separate milestone recorded.",
+          "after": "2026-03-25 — The lease was signed with the company then named TotalEnergies E&P North Sea UK Limited on 25 March 2026.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-crown-estate-scotland-intog"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-18",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Marine Directorate issued Culzean licence variation MD-00011756",
+          "before": "No separate milestone recorded.",
+          "after": "2026-05-01 — The licence names NEO NEXT+ Energy E&P North Sea UK Limited. Companies House identifies it as the renamed entity under company number 03682299.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase6-cul-current",
+            "src-project-phase6-cul-company"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-19",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Procurement",
+          "target": "TotalEnergies relationship scope",
+          "before": "Joint developer / owner",
+          "after": "Original pilot sponsor and developer. The legal licensee now operates under the NEO NEXT+ name.",
+          "rationale": "Keep the original sponsor attribution while distinguishing the current named licensee.",
+          "sourceIds": [
+            "src-totalenergies-culzean-demo",
+            "src-project-phase6-cul-current",
+            "src-project-phase6-cul-company"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-20",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "NEO NEXT+ Energy E&P North Sea UK Limited is the marine licensee under MD-00011756. Companies House identifies it as the renamed TotalEnergies E&P North Sea UK Limited under company number 03682299.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase6-cul-current",
+            "src-project-phase6-cul-omp",
+            "src-project-phase6-cul-company"
+          ]
+        },
+        {
+          "id": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification-change-21",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "culzean-demo-floating-wind-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "On 31 July 2026 the Marine Directorate approved the revised Culzean Operation and Maintenance Programme under condition 3.2.9 of MD-00011756.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase6-cul-omp"
+          ]
         }
       ]
     },
@@ -4375,11 +4689,20 @@
             {
               "kind": "confirmed_fact",
               "key": "Ofgem granted consent in January 2026 for Green Volt to exercise statutory rights of entry for survey work on remaining land along the planned cable corridor."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "green-volt-export-landfall-licence-variation-2026"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "green-volt-fisheries-liaison-approval-2026"
             }
           ],
           "boundary": null,
           "watchpointRefs": [
-            "Crown Estate Scotland lease step-through for Green Volt"
+            "Crown Estate Scotland lease step-through for Green Volt",
+            "Written approval of the Export Cable Plan: Licence MD-00011498 requires approval before the covered activity can commence."
           ]
         },
         {
@@ -4729,6 +5052,155 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The published reservation and the Ofgem land-access record cover separate preparatory activities. Neither evidences a firm turbine purchase, construction notice, or project financial close.",
           "limitations": "Seek an executed supply contract, operative permit condition discharge and construction financing announcement."
+        },
+        {
+          "id": "green-volt-review-2026-12-10-group-b-verification",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-crown-estate-scotland-intog",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The official INTOG register confirms Green Volt’s 19 April 2024 option agreement and distinguishes it from Culzean’s subsequent lease."
+            },
+            {
+              "sourceId": "src-project-phase6-green-export",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Landfall licence variation MD-00011498 dated 25 March 2026 requires written Export Cable Plan approval before the licensed activity can commence."
+            },
+            {
+              "sourceId": "src-project-phase6-green-flo",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 10 November 2026 regulator letter approves the Fisheries Liaison Officer appointment element under the Section 36 and three marine-licence conditions."
+            },
+            {
+              "sourceId": "src-green-volt-consent",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The developer identifies separate onshore permission and the original offshore permission and marine licences."
+            },
+            {
+              "sourceId": "src-green-volt-cfd-ar6-govuk",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The official AR6 table identifies GV01 and its 400 MW award, separate from the 560 MW consent envelope."
+            },
+            {
+              "sourceId": "src-green-volt-supply-exemption-govuk",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The government exemption describes the permitted electricity supply arrangement, without identifying a current executed oilfield offtake contract."
+            },
+            {
+              "sourceId": "src-green-volt-worley-feed-2025",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Worley was awarded onshore substation FEED, a defined engineering scope."
+            },
+            {
+              "sourceId": "src-green-volt-survey-completion-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The developer reports completion of the nearshore survey campaign in September, informing export design."
+            },
+            {
+              "sourceId": "src-ofgem-green-volt-land-access-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The regulator records land-entry consent for surveys, with no construction award or commissioning milestone."
+            },
+            {
+              "sourceId": "src-green-volt-turbine-reservation-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The sponsor reports 28 Siemens Gamesa manufacturing slots for turbines above 15 MW each and describes plans for subsequent agreements."
+            },
+            {
+              "sourceId": "src-port-aberdeen-green-volt-loi-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The port confirms a letter of intent and its own investments, separately from any executed construction or marshalling commitment."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Scottish regulator’s 25 March 2026 landfall licence variation requires written Export Cable Plan approval before commencement. Its 10 November letter discharges the fisheries liaison appointment element only. The reviewed file does not establish approval of the export cable plan or all pre-work conditions. The INTOG register records an option agreement.",
+              "sourceIds": [
+                "src-project-phase6-green-export",
+                "src-project-phase6-green-flo",
+                "src-green-volt-consent",
+                "src-crown-estate-scotland-intog"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The official AR6 award covers 400 MW. The wider consent envelope is up to 560 MW. The licence exemption does not establish a binding current oilfield offtake.",
+              "sourceIds": [
+                "src-green-volt-cfd-ar6-govuk",
+                "src-green-volt-consent",
+                "src-green-volt-supply-exemption-govuk"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "Worley’s onshore substation FEED, completed nearshore survey and export plan requirements support active design. The licensed envelope and the 28-slot turbine reservation are distinct and do not determine the final layout.",
+              "sourceIds": [
+                "src-green-volt-worley-feed-2025",
+                "src-green-volt-survey-completion-2026",
+                "src-project-phase6-green-export",
+                "src-green-volt-turbine-reservation-2026"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Flotation Energy and Vårgrønn develop the project. Siemens Gamesa’s deal reserves manufacturing capacity for 28 units above 15 MW each, and Aberdeen’s commitment is a letter of intent. Neither source establishes a firm turbine purchase or complete installation chain.",
+              "sourceIds": [
+                "src-green-volt-turbine-reservation-2026",
+                "src-port-aberdeen-green-volt-loi-2026",
+                "src-green-volt-worley-feed-2025"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The awarded CfD and the developer’s commitments and indicative spending describe de-risking. No sponsor FID, executed construction financing or financial close was verified in the reviewed public record.",
+              "sourceIds": [
+                "src-green-volt-cfd-ar6-govuk",
+                "src-green-volt-turbine-reservation-2026",
+                "src-port-aberdeen-green-volt-loi-2026"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The September nearshore survey completion, land-access permission, and November liaison approval document preparatory progress. The reviewed file provides no verified fabrication or construction start and no committed operation date.",
+              "sourceIds": [
+                "src-green-volt-survey-completion-2026",
+                "src-ofgem-green-volt-land-access-2026",
+                "src-project-phase6-green-flo",
+                "src-project-phase6-green-export"
+              ]
+            }
+          ],
+          "summary": "Completed public-source refresh of the current pre-construction assessment. The varied landfall licence and fisheries liaison approval now establish a precise distinction between the authorised works, a discharged appointment element and the unverified pre-work export cable plan approval.",
+          "limitations": "No written Export Cable Plan approval, other full condition discharge, executed firm turbine supply, current oilfield offtake, construction financial close or fabrication start was verified. The public file establishes the current pre-construction evidence boundary. Monitor these exact documents and any lease step-through or notice to proceed."
         }
       ],
       "changes": [
@@ -4817,6 +5289,78 @@
           "sourceIds": [
             "src-green-volt-turbine-reservation-2026",
             "src-port-aberdeen-green-volt-loi-2026"
+          ]
+        },
+        {
+          "id": "green-volt-review-2026-12-10-group-b-verification-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "green-volt-review-2026-12-10-group-b-verification",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "No public FID or financial close announcement verified in the sources reviewed on 2026-10-21; development activity and target dates do not establish an investment decision.",
+          "after": "No public FID or financial close announcement verified in sources reviewed on 10 December 2026. The turbine reservation and port letter of intent do not establish a construction commitment.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-green-volt-turbine-reservation-2026",
+            "src-port-aberdeen-green-volt-loi-2026"
+          ]
+        },
+        {
+          "id": "green-volt-review-2026-12-10-group-b-verification-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "green-volt-review-2026-12-10-group-b-verification",
+          "area": "Procurement",
+          "target": "Evidence limitation",
+          "before": "Turbine OEM, floater technology, mooring, cable, and EPCI suppliers are UNKNOWN.",
+          "after": "Siemens Gamesa is named in the turbine capacity reservation. A firm turbine purchase and final floater, mooring, cable and EPCI awards remain unverified.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-green-volt-turbine-reservation-2026"
+          ]
+        },
+        {
+          "id": "green-volt-review-2026-12-10-group-b-verification-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "green-volt-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Marine Directorate varied Green Volt’s offshore export licence to landfall",
+          "before": "No separate milestone recorded.",
+          "after": "2026-03-25 — MD-00011498 requires written Export Cable Plan approval before commencement of the relevant licensed activity.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase6-green-export"
+          ]
+        },
+        {
+          "id": "green-volt-review-2026-12-10-group-b-verification-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "green-volt-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Regulator approved Green Volt’s Fisheries Liaison Officer appointment",
+          "before": "No separate milestone recorded.",
+          "after": "2026-11-10 — The approval is limited to the appointment element under the Section 36 and marine licence conditions.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase6-green-flo"
+          ]
+        },
+        {
+          "id": "green-volt-review-2026-12-10-group-b-verification-change-11",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "green-volt-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Watchpoints",
+          "before": "FID or financial close announcement / Named replacement or confirmed oil-and-gas offtake agreement / Crown Estate Scotland lease step-through for Green Volt / Turbine, floater, cable, mooring, or EPCI contract awards / Start of fabrication, onshore substation construction, or offshore installation",
+          "after": "FID or financial close announcement / Named replacement or confirmed oil-and-gas offtake agreement / Crown Estate Scotland lease step-through for Green Volt / Turbine, floater, cable, mooring, or EPCI contract awards / Start of fabrication, onshore substation construction, or offshore installation / Written approval of the Export Cable Plan: Licence MD-00011498 requires approval before the covered activity can commence.",
+          "rationale": "The reviewed decision identifies the next observable project-specific record.",
+          "sourceIds": [
+            "src-project-phase6-green-export",
+            "src-project-phase6-green-flo"
           ]
         }
       ]
@@ -5886,12 +6430,17 @@
             {
               "kind": "confirmed_fact",
               "key": "Scottish Ministers announced conditional offshore wind farm consent for Ossian on 3 December 2026."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "ossian-array-application-2024"
             }
           ],
           "boundary": "Array consent is conditional, including seabird compensation. It does not settle the separate export transmission consent pathway.",
           "watchpointRefs": [
             "Approval of the seabird compensation plan and discharge of relevant array consent conditions: Would clarify the remaining conditions for delivery.",
-            "Scottish transmission consent route and grid connection updates: Would clarify the redesigned export path."
+            "Scottish transmission consent route and grid connection updates: Would clarify the redesigned export path.",
+            "Multi-stage export approval: The Marine Directorate decision on the remaining transmission impacts is required before development commencement."
           ]
         },
         {
@@ -5904,7 +6453,12 @@
         },
         {
           "area": "Engineering",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "The signed decision describes an anticipated capacity of up to 3.6 GW and a maximum of 265 turbines, with semi-submersible or tension-leg floating designs within the envelope."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -6055,6 +6609,115 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The array decision is supported by the published decision announcement. The linked operative decision PDF could not be independently retrieved for condition-level re-verification.",
           "limitations": "Obtain the signed decision and conditions schedule, and assess separate transmission approvals."
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-ossian-array-decision-pdf-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The signed 3 December decision establishes the conditional array and offshore substation consents, the 28 June 2024 application, the anticipated 3.6 GW envelope, and required further transmission assessment."
+            },
+            {
+              "sourceId": "src-ossian-array-decision-news-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The Scottish Government announced conditional consent and identified the separate export route and seabird compensation requirement."
+            },
+            {
+              "sourceId": "src-project-phase6-oss-owner",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "SSE describes the array consent and its partners, an up-to-3.6 GW project, and distinct future export cable and onshore applications."
+            },
+            {
+              "sourceId": "src-ossian-array-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The developer documents survey and assessment work, separate from a final equipment selection."
+            },
+            {
+              "sourceId": "src-ossian-transmission-faq-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The developer explains its focus on a Scottish connection and withdrawal from the Lincolnshire DCO pre-application process, with Lincolnshire retained for possible later work."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The signed 3 December decision grants Section 36 and marine licences for the generation and offshore substation scopes. Remaining export infrastructure impacts require further assessment and regulatory approval before commencement, alongside condition compliance including seabird compensation.",
+              "sourceIds": [
+                "src-ossian-array-decision-pdf-2026",
+                "src-ossian-array-decision-news-2026",
+                "src-ossian-transmission-faq-2026"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The approved offshore array and the developer’s stated grid strategy define development scope. No project-specific CfD award or executed offtake is verified in the reviewed current project records.",
+              "sourceIds": [
+                "src-ossian-array-decision-pdf-2026",
+                "src-project-phase6-oss-owner",
+                "src-ossian-transmission-faq-2026"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The decision’s anticipated generating capacity is up to 3.6 GW and its envelope allows no more than 265 turbines, with semi-submersible or tension-leg floating designs. The 3,610 MW figure is the older stored basis. The decision does not select final machines or foundation design.",
+              "sourceIds": [
+                "src-ossian-array-decision-pdf-2026",
+                "src-project-phase6-oss-owner",
+                "src-ossian-array-2026"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "SSE, Copenhagen Infrastructure Partners and Marubeni are the project partners. Survey, assessment and consent records show development activity but do not establish firm project-wide turbine, floater, cable or installation awards.",
+              "sourceIds": [
+                "src-project-phase6-oss-owner",
+                "src-ossian-array-2026",
+                "src-ossian-array-decision-pdf-2026"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The decision and partner update establish conditional development consent and further work. No sponsor investment decision or signed construction financing was verified.",
+              "sourceIds": [
+                "src-ossian-array-decision-pdf-2026",
+                "src-project-phase6-oss-owner"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The decision records submission on 28 June 2024 and separate later assessment material ahead of the grant. The developer withdrew from Lincolnshire DCO pre-application while prioritising the Scottish route. Construction, first power and commercial operation are unverified.",
+              "sourceIds": [
+                "src-ossian-array-decision-pdf-2026",
+                "src-ossian-transmission-faq-2026",
+                "src-project-phase6-oss-owner"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the conditionally consented array. The signed decision fixes the up-to-3.6 GW basis and separates the generating station and offshore substations from the still-outstanding export route.",
+          "limitations": "The decision notice was directly retrieved and inspected. No approval of the remaining export infrastructure or its multi-stage environmental assessment, complete condition discharge, final equipment decision, revenue award, or FID was verified. Monitor seabird compensation, the Scottish connection case, and any renewed Lincolnshire application."
         }
       ],
       "changes": [
@@ -6126,6 +6789,106 @@
           "rationale": "The reviewed source narrows or changes the evidence for this gate.",
           "sourceIds": [
             "src-ossian-array-decision-news-2026"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-6",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Engineering",
+          "target": "capacityMw",
+          "before": "3610",
+          "after": "3600",
+          "rationale": "The current authoritative instrument fixes the scope of this project field.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - ACTIVE: Offshore array consent granted with conditions; separate export transmission approvals remain open.",
+          "after": "Permitting - ACTIVE: Section 36 and two marine-licence scopes for the array and offshore substations were granted. Further assessment and regulatory approval for remaining export infrastructure and relevant condition compliance are required before commencement.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026",
+            "src-project-phase6-oss-owner"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Evidence limitation",
+          "before": "Array consent outcome is UNKNOWN.",
+          "after": "Array consent and offshore substation licences are confirmed. Seabird compensation approval, other condition compliance, and the remaining export infrastructure approvals are unverified.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026",
+            "src-ossian-transmission-faq-2026"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "The signed decision describes an anticipated capacity of up to 3.6 GW and a maximum of 265 turbines, with semi-submersible or tension-leg floating designs within the envelope.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Ossian submitted its offshore array consent application",
+          "before": "2024-06 — Ossian submitted its wind farm array consent application to the Scottish Government in June 2024.",
+          "after": "2024-06-28 — The signed decision records application on 28 June 2024, followed by additional material in October 2025 and January 2026.",
+          "rationale": "Use the operative document and retain the prior claim in change history.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: Scottish Ministers granted conditional Ossian array consent",
+          "before": "2026-12-03 — Scottish Ministers announced consent for the offshore wind farm including its array and offshore platforms. Conditions include a seabird compensation plan. Separate export infrastructure approvals and construction commitment are not established.",
+          "after": "2026-12-03 — Section 36 consent and marine licences cover the generating station and offshore substation platforms. Remaining export infrastructure requires further assessment and regulatory approval before commencement.",
+          "rationale": "Use the operative document and retain the prior claim in change history.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026"
+          ]
+        },
+        {
+          "id": "ossian-review-2026-12-10-group-b-verification-change-12",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "ossian-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Watchpoints",
+          "before": "Approval of the seabird compensation plan and discharge of relevant array consent conditions: Would clarify the remaining conditions for delivery. / Scottish transmission consent route and grid connection updates: Would clarify the redesigned export path. / CfD or offtake award: Would define revenue support for the very large project. / FID or financial close: Would mark construction commitment.",
+          "after": "Approval of the seabird compensation plan and discharge of relevant array consent conditions: Would clarify the remaining conditions for delivery. / Scottish transmission consent route and grid connection updates: Would clarify the redesigned export path. / CfD or offtake award: Would define revenue support for the very large project. / FID or financial close: Would mark construction commitment. / Multi-stage export approval: The Marine Directorate decision on the remaining transmission impacts is required before development commencement.",
+          "rationale": "The reviewed decision identifies the next observable project-specific record.",
+          "sourceIds": [
+            "src-ossian-array-decision-pdf-2026"
           ]
         }
       ]
@@ -11418,6 +12181,18 @@
             {
               "kind": "confirmed_fact",
               "key": "Divento states 7 Seas Med received its VIA decree on 21 March 2024."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "seven-seas-med-consent-application-2025-06-18"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "seven-seas-via-approval-2024"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "seven-seas-med-pua-2026"
             }
           ],
           "boundary": null,
@@ -11572,9 +12347,289 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. A Trapani authority submission names the 23 July 2026 services conference in the environmental procedure. The conference is a procedural step, not a final single authorisation.",
           "limitations": "Obtain the final decision if issued and reconcile the preliminary 250 MW description with the developer’s 252 MW design."
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "date": "2026-12-10",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-mase-7seas-med",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Object 7273 records the earlier 25 × 10 MW description and a preliminary assessment filed 18 June 2025, listed at administrative verification."
+            },
+            {
+              "sourceId": "src-project-phase6-seven-via",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 21 March 2024 VIA decree gives a positive environmental compatibility decision with conditions for the described 250 MW, 21 × 12 MW version."
+            },
+            {
+              "sourceId": "src-project-phase6-seven-pua",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 29 October 2026 environmental determination concludes the July services conference and combines VIA, landscape and specified marine disposal and cable works. The listed titles do not include a separate construction authorisation or concession."
+            },
+            {
+              "sourceId": "src-project-phase2-seven",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Trapani’s dated submission specifies the 21 × 12 MW docket and July conference. It is an input to the conference rather than the outcome."
+            },
+            {
+              "sourceId": "src-divento-7seas-med-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The developer uses both approximately 250 MW and 252 MW and attributes 7Seas Med to its partnership."
+            },
+            {
+              "sourceId": "src-saipem-7seas-2025",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The contractor states that the STAR 1 collaboration supports intended FER2 participation. It does not establish a tariff award or a construction EPC contract."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The 2024 positive conditional VIA and 29 October 2026 PUA establish environmental, landscape and specified marine works authorisations. The 2025 preliminary assessment is a distinct docket at administrative verification. No separate Autorizzazione Unica or maritime concession instrument was verified.",
+              "sourceIds": [
+                "src-project-phase6-seven-via",
+                "src-project-phase6-seven-pua",
+                "src-mase-7seas-med",
+                "src-project-phase2-seven"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "Saipem and Divento describe intended participation in FER2. Neither the collaboration nor the environmental decision establishes a tariff award, PPA or bankable revenue contract.",
+              "sourceIds": [
+                "src-saipem-7seas-2025",
+                "src-project-phase6-seven-pua"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The later decrees describe a 250 MW project with 21 turbines rated at 12 MW. Those ratings total 252 MW and the developer uses both figures. File 7273 retains the earlier 25 × 10 MW concept. The legal export cap and final installed design cannot be inferred from these descriptions.",
+              "sourceIds": [
+                "src-project-phase6-seven-via",
+                "src-project-phase6-seven-pua",
+                "src-mase-7seas-med",
+                "src-divento-7seas-med-2026"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "7SEAS med S.r.l. is the proponent and Divento is the development partnership. Saipem describes a STAR 1 technology collaboration aimed at auction participation. The reviewed records do not establish a firm turbine, floater or EPC supply award.",
+              "sourceIds": [
+                "src-project-phase6-seven-pua",
+                "src-divento-7seas-med-2026",
+                "src-saipem-7seas-2025"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "No FID or construction financial close was verified. The files distinguish progress in environmental permitting from firm investment commitment.",
+              "sourceIds": [
+                "src-project-phase6-seven-pua",
+                "src-saipem-7seas-2025",
+                "src-divento-7seas-med-2026"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The 29 October determination concludes the services conference held on 23 July. The determination contains pre-work prescriptions. It does not establish a notice to proceed, offshore work or a committed operation date.",
+              "sourceIds": [
+                "src-project-phase6-seven-pua",
+                "src-project-phase2-seven"
+              ]
+            }
+          ],
+          "summary": "Partial public-source review. The original 2024 VIA and 29 October 2026 PUA are verified. The PUA concludes an environmental procedure and leaves the separate construction authorisation and maritime concession scope unresolved.",
+          "limitations": "The inspected ministry record does not show the separate Autorizzazione Unica or maritime concession, or establish whether 250 MW is the legal export cap against 252 MW of summed nameplate ratings. The older preliminary case also retains a different turbine configuration. Obtain the operative authorisation and concession or a competent authority statement defining capacity before closing this public-scope review. FER2 award, FID and firm construction packages remain unverified."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-1",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Engineering",
+          "target": "capacityMw",
+          "before": "252",
+          "after": "250",
+          "rationale": "The current authoritative instrument fixes the scope of this project field.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-project-phase6-seven-via"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-2",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Engineering",
+          "target": "turbineCount source claim",
+          "before": "25",
+          "after": "21",
+          "rationale": "Replace the earlier preliminary design claim with the turbine configuration in the later official instruments.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-project-phase6-seven-via"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-3",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Engineering",
+          "target": "turbineRatingMw source claim",
+          "before": "10",
+          "after": "12",
+          "rationale": "Replace the earlier preliminary design claim with the turbine configuration in the later official instruments.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-project-phase6-seven-via"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-4",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "sourceStatus",
+          "before": "Environmental approval secured / authorisation and auction gates remain",
+          "after": "Positive environmental decision (PUA) / separate construction authorisation and concession unverified",
+          "rationale": "The current authoritative instrument fixes the scope of this project field.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-project-phase6-seven-via"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-5",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - ACTIVE: VIA is secured, but full authorisation/concession path is not verified as complete.",
+          "after": "Permitting - ACTIVE: The 2026 PUA combines the positive 2024 VIA, landscape and specified marine works authorisations. A separate construction authorisation and maritime concession were not verified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-project-phase6-seven-via"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-6",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID not reached. Environmental approval and technology collaboration do not verify investment decision or financial close.",
+          "after": "FID not verified. The environmental and associated decisions and technology collaboration do not establish a construction investment decision or financial close.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-saipem-7seas-2025"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "currentAssessment",
+          "before": "Italian floating wind project with environmental approval but not yet construction committed. 7Seas Med has a VIA decree and Saipem STAR 1 collaboration, while FER2 tariff support, full authorisation, FID, and construction remain unverified.",
+          "after": "7Seas Med has a positive combined environmental decision covering the 250 MW stated design. The 21 turbine ratings sum to 252 MW. A separate construction authorisation, maritime concession, revenue support, FID and construction commitment remain unverified.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-project-phase6-seven-via",
+            "src-divento-7seas-med-2026"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Financing / FID",
+          "target": "Evidence limitation",
+          "before": "Revenue support and FID are not reached.",
+          "after": "A project-specific FER2 award, FID and financial close were not verified in the reviewed public record.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua",
+            "src-saipem-7seas-2025"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: 7Seas Med filed a preliminary assessment request",
+          "before": "2025-06-18 — Preliminary assessment application submitted in Italian environmental portal",
+          "after": "2025-06-18 — Ministry object 7273 lists the preliminary assessment, case 14041, as filed on 18 June 2025 and in administrative verification. This filing is distinct from the project’s environmental decree and construction authorisation.",
+          "rationale": "Use the operative document and retain the prior claim in change history.",
+          "sourceIds": [
+            "src-mase-7seas-med"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: MASE granted a positive conditional VIA for 7Seas Med",
+          "before": "2024-03-21 — Divento states 7 Seas Med received its VIA decree for environmental compatibility.",
+          "after": "2024-03-21 — Decree DM-2024-0000089 applies to the stated 250 MW design with 21 turbines rated at 12 MW each.",
+          "rationale": "Use the operative document and retain the prior claim in change history.",
+          "sourceIds": [
+            "src-project-phase6-seven-via"
+          ]
+        },
+        {
+          "id": "seven-seas-med-review-2026-12-10-group-b-verification-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "seven-seas-med-review-2026-12-10-group-b-verification",
+          "area": "Permitting",
+          "target": "Timeline: MASE concluded the 7Seas Med single environmental procedure",
+          "before": "No separate milestone recorded.",
+          "after": "2026-10-29 — Decision MASE_VA_DEC_2026-0000670 concludes the services conference and combines VIA, landscape and specified marine works authorisations. It does not list a separate construction authorisation or maritime concession.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase6-seven-pua"
+          ]
+        }
+      ]
     },
     {
       "projectId": "med-wind",

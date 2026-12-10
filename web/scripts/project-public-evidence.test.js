@@ -146,5 +146,5 @@ test("the public audit covers the full inventory and preserves the three origina
     assert.ok(review.sources.some((source) => ["public_document", "public_webpage"].includes(source.material)), project.projectId);
   }
   assert.equal(loadAdapter().getProjectReviewSummary("hywind-scotland").reviewedOn, "2026-12-09");
-  assert.equal(loadAdapter().getProjectReviewSummary("green-volt").reviewedOn, "2026-10-21");
+  assert.equal(loadAdapter().getProjectReviewSummary("green-volt").reviewedOn, "2026-12-10");
 });

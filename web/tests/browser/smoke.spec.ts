@@ -636,7 +636,9 @@ test("project evidence links navigate to bounded sources and preserve review dat
   await page.screenshot({ path: "test-results/project-evidence-desktop.png" });
   await page.getByRole("link", { name: "Review history & changes", exact: true }).click();
   await expect(page).toHaveURL(/#review-history$/);
-  await expect(page.getByRole("heading", { name: /Completed public-source review/ })).toBeVisible();
+  const history = page.getByRole("region", { name: "Review history & changes" });
+  await expect(history.getByRole("heading", { name: /2026-12-10.*Completed public-source review/ })).toBeVisible();
+  await expect(history.getByRole("heading", { name: /2026-10-21.*Completed public-source review/ })).toBeVisible();
   await page.getByText("Recorded changes", { exact: false }).last().click();
   await expect(page.getByText("Before", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("After", { exact: true }).first()).toBeVisible();

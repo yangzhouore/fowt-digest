@@ -791,13 +791,27 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "windfloat-atlantic-environmental-maritime-approvals-2015"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "windfloat-atlantic-production-licence-2018"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "Portugal’s Order 12573/2015 applies the pre-commercial remuneration framework and conditional financial compensation to the WindFloat project."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -987,6 +1001,141 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The EIB records a €60 million loan signature on 18 October 2018. The operator’s chronology places financial close in October 2018.",
           "limitations": "An exact financial-close day, standalone FID, and operating revenue terms were not established."
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase5-wa-grid",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The cabinet records WindFloat-specific guaranteed tariff and Carbon Fund support and names REN for the submarine grid connection. The stated production licence deadline is a policy target."
+            },
+            {
+              "sourceId": "src-project-phase5-wa-revenue",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The ministerial order applies the pre-commercial remuneration framework to WindFloat and sets conditional compensation. It does not state actual operating receipts."
+            },
+            {
+              "sourceId": "src-project-phase5-wa-spatial",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The official maritime strategy lists the 25 MW Viana do Castelo project and identifies the maritime spatial-use framework. Its broad development chronology does not establish a first-power day."
+            },
+            {
+              "sourceId": "src-windfloat-atlantic-official",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The operator reports a November 2015 environmental permit and 30-year maritime concession, a March 2018 DGEG production permit, October 2018 financing close and July 2020 full operation."
+            },
+            {
+              "sourceId": "src-project-phase2-wa",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The EIB records signing its €60 million loan on 18 October 2018. It identifies project finance without dating a sponsor FID."
+            },
+            {
+              "sourceId": "src-principle-windfloat-atlantic",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The technology provider describes the three WindFloat units and names sponsors and suppliers, including JDR and Vryhof."
+            },
+            {
+              "sourceId": "src-vestas-windfloat-atlantic",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The manufacturer records a firm order for three V164-8.4 MW turbines."
+            },
+            {
+              "sourceId": "src-bourbon-windfloat-atlantic",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The installer identifies offshore mooring and installation work for the three platforms."
+            },
+            {
+              "sourceId": "src-supply-tokyo-wfa",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Tokyo Gas reports its investment in Windplus in August 2024. The investment is distinct from original project sanction."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The operator dates environmental and maritime approvals to November 2015 and the DGEG production permit to March 2018. Government records corroborate the Viana do Castelo maritime-use and grid framework. The executed concession, production licence and individual discharge records were not inspected.",
+              "sourceIds": [
+                "src-windfloat-atlantic-official",
+                "src-project-phase5-wa-spatial",
+                "src-project-phase5-wa-grid"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The project-specific ministerial order and cabinet resolution establish guaranteed remuneration and conditional support. The reviewed public record does not show the current payment calculation, realised receipts or whether each supplement was triggered.",
+              "sourceIds": [
+                "src-project-phase5-wa-revenue",
+                "src-project-phase5-wa-grid"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "WindFloat Atlantic is a 25 MW floating farm off Viana do Castelo with three WindFloat semi-submersibles. MHI Vestas’s order identifies the three V164-8.4 MW machines. The pre-commercial farm is distinct from the earlier 2 MW prototype.",
+              "sourceIds": [
+                "src-windfloat-atlantic-official",
+                "src-principle-windfloat-atlantic",
+                "src-vestas-windfloat-atlantic",
+                "src-project-phase5-wa-grid"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "WindPlus is the project company. The sources identify MHI Vestas supply, Principle Power technology, JDR cables, Vryhof anchoring, Bourbon offshore installation and REN grid connection. Tokyo Gas’s later investment is distinct from those delivery roles.",
+              "sourceIds": [
+                "src-vestas-windfloat-atlantic",
+                "src-principle-windfloat-atlantic",
+                "src-bourbon-windfloat-atlantic",
+                "src-supply-tokyo-wfa",
+                "src-project-phase5-wa-grid"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The EIB loan was signed on 18 October 2018, and WindPlus’s chronology places financial close in October. This is separate from the tariff and Tokyo Gas’s later stake. No distinct public sponsor FID or legal closing day was found.",
+              "sourceIds": [
+                "src-project-phase2-wa",
+                "src-windfloat-atlantic-official",
+                "src-supply-tokyo-wfa"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The operator reports grid supply from February 2020 and full operation in July, distinct from the earlier installation campaign. Monitor operating availability and any life-extension, repowering or decommissioning decision.",
+              "sourceIds": [
+                "src-windfloat-atlantic-official",
+                "src-bourbon-windfloat-atlantic"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the operating 25 MW Viana do Castelo project. Legal support records, operator permitting and milestone statements, lender documentation and supplier releases support all six areas.",
+          "limitations": "The signed production permit and concession, discharge of individual conditions, current tariff calculation and receipts, exact legal close day and a separate FID record were not verified. Monitor material operating disclosures, repowering, extension or decommissioning."
         }
       ],
       "changes": [
@@ -1048,6 +1197,94 @@
             "src-project-phase2-wa",
             "src-windfloat-atlantic-official"
           ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout-change-5",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - SECURED: Full operation is verified.",
+          "after": "Permitting - SECURED: The operator reports November 2015 environmental and maritime approvals and a March 2018 DGEG production licence. Individual condition discharge has not been verified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-windfloat-atlantic-official",
+            "src-project-phase5-wa-spatial"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout-change-6",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Revenue readiness",
+          "before": "Revenue - UNKNOWN: Current revenue mechanism is not verified in the dataset.",
+          "after": "Revenue - SECURED: Portuguese orders establish guaranteed remuneration and conditional project support. Realised revenue and current payments are unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-wa-revenue",
+            "src-project-phase5-wa-grid"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Evidence limitation",
+          "before": "Current revenue mechanism is UNKNOWN.",
+          "after": "The guaranteed remuneration framework is public. Payment calculations, current receipts and application of individual supplements were not verified.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase5-wa-revenue",
+            "src-project-phase5-wa-grid"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout-change-8",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "Portugal’s Order 12573/2015 applies the pre-commercial remuneration framework and conditional financial compensation to the WindFloat project.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase5-wa-revenue",
+            "src-project-phase5-wa-grid"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Timeline: Operator-reported environmental and maritime approvals",
+          "before": "No separate milestone recorded.",
+          "after": "2015-11 — WindFloat Atlantic reports receipt of its environmental permit and 30-year maritime concession in November 2015.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-windfloat-atlantic-official"
+          ]
+        },
+        {
+          "id": "windfloat-atlantic-review-2026-12-10-group-a-closeout-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "windfloat-atlantic-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Timeline: Operator-reported Portuguese production licence",
+          "before": "No separate milestone recorded.",
+          "after": "2018-03 — WindFloat Atlantic reports its DGEG production licence at month precision.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-windfloat-atlantic-official"
+          ]
         }
       ]
     },
@@ -1056,13 +1293,27 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "pgl-environmental-authorisation-2019"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "pgl-permit-challenge-dismissed-2022"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "European Commission decision SA.52085 approves the Provence Grand Large pilot aid measure. The French ministry reports a published 20-year €240/MWh purchase tariff for the Mediterranean pilots."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -1244,6 +1495,131 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The project company reports FID on 18 November 2021 and secured financing by EDF Renewables and Maple Power.",
           "limitations": "Obtain a financial-close instrument or date, current tariff terms and the disposition of individual consent conditions."
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase5-pgl-judgment",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The court records the 18 February 2019 authorisation and 28 October 2021 supplementary order and dismisses the challenge on 5 April 2022."
+            },
+            {
+              "sourceId": "src-project-phase5-pgl-aid",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The Commission decision sets out the project-specific investment and operating support measure."
+            },
+            {
+              "sourceId": "src-project-phase4-ef-senate",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The ministry confirms the published 20-year €240/MWh purchase tariff for the Mediterranean pilots and distinguishes scheduling extensions from a tariff change."
+            },
+            {
+              "sourceId": "src-project-phase2-pgl",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The project company reports FID on 18 November 2021 by EDF Renewables and Maple Power and states financing was secured."
+            },
+            {
+              "sourceId": "src-pgl-stakeholders",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The project identifies its participants, including EDF and the technical and grid roles."
+            },
+            {
+              "sourceId": "src-edf-pgl-commissioning",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "EDF and Enbridge Éolien France 2 announced full commissioning of the 25 MW pilot on 5 June 2025 and identify the Enbridge and CPP Investments partnership."
+            },
+            {
+              "sourceId": "src-sbm-pgl",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The contractor documents completion of installation of the three floating units and its scoped offshore work."
+            },
+            {
+              "sourceId": "src-prysmian-pgl",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The supplier identifies the dynamic cable system scope and grid link."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Nantes judgment distinguishes environmental authorisation on 18 February 2019, supplementary order on 28 October 2021 and dismissal of the challenge on 5 April 2022 after administrative regularisation. Individual condition discharge and the full concession terms were outside the records inspected.",
+              "sourceIds": [
+                "src-project-phase5-pgl-judgment",
+                "src-edf-pgl-commissioning"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The European Commission’s individual aid decision and ministerial answer establish the public pilot support and published 20-year €240/MWh purchase-tariff basis. Current amendments, indexation and realised receipts were not inspected.",
+              "sourceIds": [
+                "src-project-phase5-pgl-aid",
+                "src-project-phase4-ef-senate"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The Gulf of Fos pilot is a nominal 25 MW installation with three turbines on tension-leg floaters. The court records regulatory design changes and the owner and supplier describe the built pilot.",
+              "sourceIds": [
+                "src-edf-pgl-commissioning",
+                "src-sbm-pgl",
+                "src-project-phase5-pgl-judgment"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "EDF and its partner led the project. Supplier records define SBM floating-unit installation and Prysmian’s cable package. The inspected publications do not establish the terms of every award or supplier acceptance.",
+              "sourceIds": [
+                "src-pgl-stakeholders",
+                "src-sbm-pgl",
+                "src-prysmian-pgl"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "EDF Renewables and Maple Power took FID on 18 November 2021. The source says financing was secured without dating a distinct legal close. At full operation EDF names Enbridge Éolien France 2 and its Enbridge and CPP Investments backing.",
+              "sourceIds": [
+                "src-project-phase2-pgl",
+                "src-edf-pgl-commissioning"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "SBM reports installation of the three units and EDF reports full commissioning on 5 June 2025. Review boundaries retain individual acceptance terms and the longer-term performance and environmental condition watchpoints.",
+              "sourceIds": [
+                "src-sbm-pgl",
+                "src-edf-pgl-commissioning",
+                "src-project-phase5-pgl-judgment"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the operating 25 MW Gulf of Fos pilot. The Nantes judgment establishes the permit chronology and the sponsors, suppliers and authorities document FID, capability, construction and support.",
+          "limitations": "The review does not verify each permit-condition discharge, the full concession, private financing, a separate legal close date, purchase-contract amendments or operating performance. Monitor environmental measures, availability and major asset changes."
         }
       ],
       "changes": [
@@ -1302,6 +1678,107 @@
           "sourceIds": [
             "src-project-phase2-pgl"
           ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-5",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - SECURED: The project is fully commissioned.",
+          "after": "Permitting - SECURED: The court records the 2019 environmental authorisation and 2021 supplementary order and dismissed the challenge in April 2022. Individual condition discharge remains unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-pgl-judgment"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-6",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Revenue readiness",
+          "before": "Revenue - UNKNOWN: The current revenue-support mechanism is not verified in the stored sources.",
+          "after": "Revenue - SECURED: The Commission decision and French ministry record support the published pilot investment and purchase-tariff framework. Actual receipts and current contract terms are unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-pgl-aid",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Evidence limitation",
+          "before": "Current revenue-support mechanism is UNKNOWN.",
+          "after": "The statutory purchase-support basis is public. Current contract amendments, indexation and realised revenue are not verified.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase5-pgl-aid",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Financing / FID",
+          "target": "Evidence limitation",
+          "before": "A separate financial-close date and operating revenue terms are not verified.",
+          "after": "A separate legal financial-close date and detailed financing terms are not verified.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase2-pgl"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "European Commission decision SA.52085 approves the Provence Grand Large pilot aid measure. The French ministry reports a published 20-year €240/MWh purchase tariff for the Mediterranean pilots.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase5-pgl-aid",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Timeline: Prefecture granted Provence Grand Large environmental authorisation",
+          "before": "No separate milestone recorded.",
+          "after": "2019-02-18 — The Nantes judgment identifies the initial prefectural authorisation of 18 February 2019 and its subsequent amendment on 28 October 2021.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase5-pgl-judgment"
+          ]
+        },
+        {
+          "id": "provence-grand-large-review-2026-12-10-group-a-closeout-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "provence-grand-large-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Timeline: Nantes court dismissed the Provence Grand Large permit challenge",
+          "before": "No separate milestone recorded.",
+          "after": "2022-04-05 — The appellate court dismissed the challenge after administrative regularisation, including the supplementary environmental order.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase5-pgl-judgment"
+          ]
         }
       ]
     },
@@ -1310,13 +1787,23 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "eolmed-environmental-authorisation-2019"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "European Commission decision SA.49673 approves the EolMed pilot aid measure. The ministry reports a published 20-year €240/MWh purchase tariff for the Mediterranean pilots."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -1342,7 +1829,7 @@
           "recordRefs": [
             {
               "kind": "confirmed_fact",
-              "key": "BW Ideol records a May 2022 final investment decision and 2022 construction start."
+              "key": "Eolmed announced FID on 9 May 2022. Public accounts differ on when the decision was taken."
             },
             {
               "kind": "timeline_event",
@@ -1510,6 +1997,160 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. Qair’s May 2026 press kit places financing completion in April 2022 and the start of construction on 1 May 2022. These are distinct from the existing May FID record.",
           "limitations": "The exact FID day, financing terms and electricity sale terms were not established."
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase5-eol-aid",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The Commission decision sets out project-specific French investment and operating support for the Gruissan pilot."
+            },
+            {
+              "sourceId": "src-project-phase5-eol-permit",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 20 November 2019 prefectural order grants project environmental authorisation with conditions."
+            },
+            {
+              "sourceId": "src-project-phase5-eol-conditions",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The additional prefectural prescriptions modify the farm’s original environmental authorisation. They do not establish discharge of every condition."
+            },
+            {
+              "sourceId": "src-project-phase5-eol-cmf",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The June 2022 public dossier describes March 2022 as the investment decision month and labels March as financial close in a timeline. This differs from partner and later sponsor material."
+            },
+            {
+              "sourceId": "src-project-phase5-eol-fid",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The project company publicly announces its FID on 9 May 2022. This fixes the public announcement date, while the internal decision date remains disputed."
+            },
+            {
+              "sourceId": "src-project-phase4-ef-senate",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The ministry confirms the programme investment support and published 20-year €240/MWh purchase tariff and discusses then-current extensions."
+            },
+            {
+              "sourceId": "src-project-phase2-eol",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Qair’s May 2026 press kit reports financial completion in April 2022 and construction underway from 1 May 2022."
+            },
+            {
+              "sourceId": "src-eolmed-bw-ideol",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The partner attributes FID to May 2022, identifies its technology and equity role and distinguishes April 2026 first power from May full output."
+            },
+            {
+              "sourceId": "src-eolmed-qair",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Qair describes its role, consortium delivery and 2026 commissioning of the three-turbine project."
+            },
+            {
+              "sourceId": "src-totalenergies-eolmed-construction",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "TotalEnergies confirms a 20% sponsor stake and Qair as operator in its construction announcement, which included an older schedule target."
+            },
+            {
+              "sourceId": "src-supply-bourbon-eolmed",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The contractor describes offshore EPCI and mooring scope. It does not identify every equipment manufacturer."
+            },
+            {
+              "sourceId": "src-supply-prysmian-eolmed",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The cable supplier reports completion of the static export cable and its dynamic tail connection."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The prefecture issued environmental authorisation on 20 November 2019 and published supplementary farm prescriptions in 2024. Neither the work nor later operation proves discharge of every condition.",
+              "sourceIds": [
+                "src-project-phase5-eol-permit",
+                "src-project-phase5-eol-conditions",
+                "src-eolmed-qair"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The project-specific Commission decision and ministry record establish the French pilot support framework. The ministry reports the published 20-year €240/MWh purchase tariff. Current contract amendments, indexation and receipts remain unverified.",
+              "sourceIds": [
+                "src-project-phase5-eol-aid",
+                "src-project-phase5-eol-permit",
+                "src-project-phase4-ef-senate"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "Qair and BW Ideol describe three 10 MW turbines on steel Damping Pool floating foundations. The permitted configuration and later built asset are scoped separately from RTE’s grid connection.",
+              "sourceIds": [
+                "src-project-phase5-eol-permit",
+                "src-eolmed-bw-ideol",
+                "src-eolmed-qair"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Qair is operator, TotalEnergies a shareholder and BW Ideol both shareholder and technology provider. The named Bourbon offshore EPCI and Prysmian export cable packages are distinct. These records do not establish subcontractor or warranty terms.",
+              "sourceIds": [
+                "src-totalenergies-eolmed-construction",
+                "src-eolmed-bw-ideol",
+                "src-supply-bourbon-eolmed",
+                "src-supply-prysmian-eolmed"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The owner announced FID on 9 May 2022 and BW Ideol gives May. The maritime council dossier gives March for investment decision and depicts March close. Qair’s later press kit reports financing completion in April. Record the public announcement precisely and retain the conflicting internal dates and lack of an executed closing instrument.",
+              "sourceIds": [
+                "src-project-phase5-eol-fid",
+                "src-project-phase5-eol-cmf",
+                "src-eolmed-bw-ideol",
+                "src-project-phase2-eol"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "Qair reports construction from 1 May 2022. BW Ideol distinguishes first grid power in April 2026 from full capacity and start of operation in May. Monitor operating reliability, environmental monitoring and material retrofits rather than assuming contractual final acceptance.",
+              "sourceIds": [
+                "src-project-phase2-eol",
+                "src-eolmed-bw-ideol",
+                "src-eolmed-qair"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the operating 30 MW Gruissan pilot. Official permits and aid, the dated FID announcement, financing accounts, delivery scopes and sponsor operation records establish the public lifecycle. The financing and FID dates reported by different sources remain explicitly attributed.",
+          "limitations": "The signed internal decision and finance close instruments were not located. March, April and May references describe inconsistent accounts, and the 9 May date is for the public FID announcement. Private financing or purchase terms, all condition discharge, contractual final acceptance and long-term performance remain unverified. Monitor future contractual, environmental and operating disclosures."
         }
       ],
       "changes": [
@@ -1553,6 +2194,161 @@
           "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
           "sourceIds": [
             "src-project-phase2-eol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-4",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - SECURED: The project has reached operation.",
+          "after": "Permitting - SECURED: The prefecture issued environmental authorisation in November 2019 and later supplementary prescriptions. Individual condition discharge is unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-eol-permit",
+            "src-project-phase5-eol-conditions"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-5",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Revenue readiness",
+          "before": "Revenue - UNKNOWN: The dataset does not verify the current support or power-sale mechanism.",
+          "after": "Revenue - SECURED: The French pilot state-aid and published 20-year purchase tariff are documented. Current contract terms, indexation and realised amounts remain unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-eol-aid",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-6",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID confirmed. BW Ideol source evidence supports a May 2022 final investment decision.",
+          "after": "FID confirmed. Eolmed publicly announced it on 9 May 2022. BW Ideol gives May, while the maritime council dossier gives March. Qair’s later account reports financing completion in April 2022.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-project-phase5-eol-fid",
+            "src-project-phase5-eol-cmf",
+            "src-eolmed-bw-ideol",
+            "src-project-phase2-eol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - SECURED: Qair reports financing completion in April 2022. BW Ideol reports FID in May 2022.",
+          "after": "Financing / FID - SECURED: The 9 May 2022 public FID announcement is verified. Public sources differ on internal decision and financing dates. Qair’s later account reports financing completion in April.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-eol-fid",
+            "src-project-phase5-eol-cmf",
+            "src-eolmed-bw-ideol",
+            "src-project-phase2-eol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Evidence limitation",
+          "before": "Current revenue-support or power-sale mechanism is UNKNOWN.",
+          "after": "The public purchase-tariff basis is verified. Current payment calculations, executed amendments and realised revenue remain unknown.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase5-eol-aid",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "European Commission decision SA.49673 approves the EolMed pilot aid measure. The ministry reports a published 20-year €240/MWh purchase tariff for the Mediterranean pilots.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase5-eol-aid",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Timeline: Prefecture granted Eolmed environmental authorisation",
+          "before": "No separate milestone recorded.",
+          "after": "2019-11-20 — The 20 November 2019 order authorises the EolMed-Gruissan pilot subject to environmental prescriptions.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase5-eol-permit"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Financing / FID",
+          "target": "FID announcement and date precision",
+          "before": "2022-05 — Eolmed reached final investment decision.",
+          "after": "2022-05-09 — The project company publicly announced FID on 9 May 2022. The announcement dates the disclosure. The maritime council dossier gives March for the decision, while BW Ideol gives May.",
+          "rationale": "Use the contemporaneous project release for announcement timing and preserve differing accounts of the internal decision.",
+          "sourceIds": [
+            "src-project-phase5-eol-fid",
+            "src-project-phase5-eol-cmf",
+            "src-eolmed-bw-ideol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-12",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Financing / FID",
+          "target": "Confirmed FID fact",
+          "before": "BW Ideol records a May 2022 final investment decision and 2022 construction start.",
+          "after": "Eolmed announced FID on 9 May 2022. Public accounts differ on when the decision was taken.",
+          "rationale": "The dated announcement is authoritative for public disclosure.",
+          "sourceIds": [
+            "src-project-phase5-eol-fid",
+            "src-project-phase5-eol-cmf",
+            "src-eolmed-bw-ideol"
+          ]
+        },
+        {
+          "id": "eolmed-review-2026-12-10-group-a-closeout-change-13",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "eolmed-review-2026-12-10-group-a-closeout",
+          "area": "Financing / FID",
+          "target": "Financial-close timeline attribution",
+          "before": "Qair’s May 2026 press kit records financing completion in April 2022.",
+          "after": "Qair’s May 2026 press kit reports financial completion in April 2022. The maritime council dossier depicts March 2022. The executed close instrument was not available to reconcile the dates.",
+          "rationale": "Attribute the April date to the later sponsor account and disclose the differing dossier timeline.",
+          "sourceIds": [
+            "src-project-phase2-eol",
+            "src-project-phase5-eol-cmf"
           ]
         }
       ]
@@ -2469,7 +3265,12 @@
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "The METI-certified public occupancy plan lists a supply price of ¥36/kWh for the 16.8 MW Goto project."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -2641,9 +3442,193 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The Goto consortium documents ministerial certification of its public offering plan on 26 April 2022 and specifies eight 2.1 MW turbines.",
           "limitations": "The certification does not close gaps on final financing, offtake terms or full installation acceptance."
+        },
+        {
+          "id": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase5-goto-plan",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "METI’s certified occupancy plan gives a ¥36/kWh supply price, the eight-turbine hybrid-spar concept and the consortium led by Toda. The operating target in the plan is historic."
+            },
+            {
+              "sourceId": "src-project-phase5-goto-cod",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "METI’s 5 January 2026 notice confirms operation and identifies the December 2019 zone designation, June 2021 bidder selection and 26 April 2022 joint ministry certification."
+            },
+            {
+              "sourceId": "src-project-phase5-goto-fin",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "MLIT’s bidder-stage implementation structure shows prospective financing and offtake arrangements. It does not establish a signed facility, closing date or sponsor FID."
+            },
+            {
+              "sourceId": "src-chubu-goto-operation",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The sponsor confirms the August 2022 occupancy permit and construction start, commercial operation on 5 January 2026 and preferential supply to local retailers."
+            },
+            {
+              "sourceId": "src-inpex-goto",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "INPEX confirms its equity participation through the project vehicle, obtained permissions and commercial operations."
+            },
+            {
+              "sourceId": "src-supply-goto-turbines",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Toda’s original consortium publication confirms the planned eight 2.1 MW turbines and the plan certification."
+            },
+            {
+              "sourceId": "src-supply-goto-delivery",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Toda’s retained URL redirects to its current completed-works record. The original contractor describes fabrication, installation, cable laying and three-point mooring for the commercial project."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The ministries certified the occupancy plan on 26 April 2022, distinct from the August sea-area occupancy permit reported by Chubu and the January 2026 operating notice. The signed occupancy permit’s conditions were not inspected.",
+              "sourceIds": [
+                "src-project-phase5-goto-plan",
+                "src-project-phase5-goto-cod",
+                "src-chubu-goto-operation"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The certified METI plan lists a supply price of ¥36/kWh, while Chubu describes preferential sales to local retailers. The approved price and local sales route do not establish actual realised revenue or the contents of individual power-sale agreements.",
+              "sourceIds": [
+                "src-project-phase5-goto-plan",
+                "src-chubu-goto-operation",
+                "src-project-phase5-goto-fin"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The certified plan specifies eight 2.1 MW Hitachi turbines on hybrid spars with three-point moorings. Toda’s completed works and the operator’s 16.8 MW announcement corroborate the installed configuration. The precise turbine model remains unverified.",
+              "sourceIds": [
+                "src-project-phase5-goto-plan",
+                "src-supply-goto-delivery",
+                "src-chubu-goto-operation"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "METI documents the Toda-led venture, INPEX confirms equity participation, and Toda defines its floater, cable-laying and installation work. The original sources do not identify component manufacturers for the cable, chains and anchors.",
+              "sourceIds": [
+                "src-project-phase5-goto-plan",
+                "src-inpex-goto",
+                "src-supply-goto-delivery",
+                "src-supply-goto-turbines"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The public bidder documentation describes financing interfaces and INPEX confirms participation. No dated FID, signed project loan or financial-close announcement was found. Commercial operation does not date those commitments.",
+              "sourceIds": [
+                "src-project-phase5-goto-fin",
+                "src-inpex-goto",
+                "src-chubu-goto-operation"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "METI and Chubu confirm commercial operation on 5 January 2026. Chubu distinguishes the August 2022 permit and construction start, and Toda corroborates completed delivery. Historic schedule targets were superseded. Monitor availability, major maintenance and disclosure of technical performance.",
+              "sourceIds": [
+                "src-project-phase5-goto-cod",
+                "src-chubu-goto-operation",
+                "src-supply-goto-delivery"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the operating 16.8 MW Goto project. Official plan and operating records, sponsor reports and contractor delivery substantiate the permission, revenue, design, procurement and execution scopes.",
+          "limitations": "No discrete sponsor FID, signed project financing facility, close date, full sea-area permit conditions, individual power sales terms or final package acceptance were verified. Monitor performance, major retrofit or maintenance, and any published financing or contractual disclosure."
         }
       ],
-      "changes": []
+      "changes": [
+        {
+          "id": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout-change-1",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Revenue readiness",
+          "before": "Revenue - SECURED: Chubu reports generated electricity will be supplied preferentially to local retail electricity providers.",
+          "after": "Revenue - SECURED: The METI-certified plan lists a supply price of ¥36/kWh and Chubu reports preferential supply to local retailers. Executed sale terms and realised receipts are unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-goto-plan",
+            "src-chubu-goto-operation"
+          ]
+        },
+        {
+          "id": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout-change-2",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout",
+          "area": "Procurement",
+          "target": "Procurement readiness",
+          "before": "Procurement - SECURED: The installed hybrid spar and turbine configuration are verified through the operating asset.",
+          "after": "Procurement - SECURED: The certified plan identifies Hitachi turbines. Toda’s completed works describe hybrid-spar fabrication, cable laying and offshore installation. Individual component suppliers remain unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase5-goto-plan",
+            "src-supply-goto-delivery"
+          ]
+        },
+        {
+          "id": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout-change-3",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout",
+          "area": "Revenue",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "The METI-certified public occupancy plan lists a supply price of ¥36/kWh for the 16.8 MW Goto project.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase5-goto-plan"
+          ]
+        },
+        {
+          "id": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout-change-4",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "goto-offshore-wind-farm-review-2026-12-10-group-a-closeout",
+          "area": "Permitting",
+          "target": "Public occupancy plan certification precision",
+          "before": "2022-04 — The project received approval from METI and MLIT for its public occupancy plan.",
+          "after": "2022-04-26 — METI and MLIT certified the Goto public occupancy plan on 26 April 2022, before the separate August occupancy permit reported by Chubu.",
+          "rationale": "The ministry gives the certification day and distinguishes it from later milestones.",
+          "sourceIds": [
+            "src-project-phase5-goto-plan",
+            "src-project-phase5-goto-cod",
+            "src-chubu-goto-operation"
+          ]
+        }
+      ]
     },
     {
       "projectId": "haiyou-guanlan",

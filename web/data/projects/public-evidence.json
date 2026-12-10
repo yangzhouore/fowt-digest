@@ -7563,12 +7563,17 @@
             {
               "kind": "timeline_event",
               "key": "evt-canopy-cancellation-letter-2026"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "canopy-ocs-p-0561-lease-effective-2023"
             }
           ],
           "boundary": null,
           "watchpointRefs": [
             "Lease-status reversal: Any official reinstatement or new lease would change the cancelled-project position.",
-            "New development award: A separate future award would require its own source-backed assessment."
+            "New development award: A separate future award would require its own source-backed assessment.",
+            "Published closure obligations: A lease-specific filing could clarify any residual duties following cancellation and relinquishment."
           ]
         },
         {
@@ -7579,13 +7584,23 @@
         },
         {
           "area": "Engineering",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "Canopy reported assessment of site-characterisation and survey data and a reduced scope of development before lease closure."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
         {
           "area": "Procurement",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "relationship",
+              "key": "rel-supply-canopy-offshore-wind-ocs-p-0561-rwe-developer-owner"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -7597,7 +7612,12 @@
         },
         {
           "area": "Execution",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "evt-canopy-cancellation-letter-2026"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         }
@@ -7731,6 +7751,128 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. BOEM dates title assignment to 4 September 2024 and confirms processed relinquishment of the California lease. Other leases in the same letter are separate.",
           "limitations": "Any post-termination obligations and spend already incurred were outside the records located."
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase4-can-docket",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Lease history identifies the lease-specific docket and states RWE did not submit a Construction and Operations Plan (COP)."
+            },
+            {
+              "sourceId": "src-project-phase4-can-progress",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The lessee records reduced development scope, continued outreach and assessment of site-characterisation and survey data."
+            },
+            {
+              "sourceId": "src-project-phase2-cantitle",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "Approval assigns the record title from RWE Offshore Wind Holdings to the named lease company effective 4 September 2024."
+            },
+            {
+              "sourceId": "src-supply-canopy-cancelled",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "DOI cancelled OCS-P 0561 and processed relinquishment. The same instrument identifies initial lease effectiveness on 1 June 2023."
+            },
+            {
+              "sourceId": "src-rwe-canopy-settlement-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "RWE announces settlement and planned relinquishment across three US lease areas. The combined investment statement cannot be assigned solely to Canopy."
+            },
+            {
+              "sourceId": "src-boem-california",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The regional overview includes a cross-attributed OCS-P 0561 bullet. The signed, lease-specific records resolve the mismatch."
+            },
+            {
+              "sourceId": "src-boem-california-lease-info-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The federal register lists OCS-P 0561 as relinquished under Canopy Offshore Wind LLC."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "BOEM’s case file says no COP was submitted. The federal register shows relinquishment and the signed instrument confirms cancellation. The regional overview’s Invenergy reference does not apply to OCS-P 0561.",
+              "sourceIds": [
+                "src-project-phase4-can-docket",
+                "src-supply-canopy-cancelled",
+                "src-boem-california-lease-info-2026",
+                "src-boem-california"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The lease and settlement document seabed rights and closeout payments. No project offtake contract or revenue award was identified in the project docket or developer material inspected.",
+              "sourceIds": [
+                "src-project-phase4-can-docket",
+                "src-rwe-canopy-settlement-2026",
+                "src-supply-canopy-cancelled"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The developer assessed site characterisation and survey data before closure and reported a reduced development scope. A final equipment configuration or detailed design could not be verified.",
+              "sourceIds": [
+                "src-project-phase4-can-progress",
+                "src-project-phase4-can-docket"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "The progress report and BOEM file establish historical development and consultation work. No firm turbine, floater, cable or installation award was verified. BOEM and RWE’s roles are regulator and historical developer respectively, and Canopy Offshore Wind LLC was the leaseholder.",
+              "sourceIds": [
+                "src-project-phase4-can-progress",
+                "src-project-phase4-can-docket",
+                "src-project-phase2-cantitle"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "RWE describes aggregate investment across multiple projects and the signed instrument sets out settlement mechanics. Neither establishes Canopy-specific project financial close or an investment decision to build.",
+              "sourceIds": [
+                "src-rwe-canopy-settlement-2026",
+                "src-supply-canopy-cancelled"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The lease took effect on 1 June 2023 and title assignment took effect on 4 September 2024. The August 2026 written cancellation followed settlement. The record supports survey-stage work and lease closeout without a construction or first-power milestone.",
+              "sourceIds": [
+                "src-supply-canopy-cancelled",
+                "src-project-phase2-cantitle",
+                "src-project-phase4-can-docket",
+                "src-project-phase4-can-progress"
+              ]
+            }
+          ],
+          "summary": "Completed public-record closeout of OCS-P 0561. BOEM and developer records support historical survey-stage activity and terminal lease closure. No COP submission, project-level FID, firm major awards or construction was documented.",
+          "limitations": "The review covers the named Pacific lease and public documents only. The evidence does not establish project-specific sunk spend, residual contractual obligations, private approvals or the full detail of historical development work. Monitor a BOEM or court reversal, a separately numbered new award, or any public disposition of residual obligations."
         }
       ],
       "changes": [
@@ -7773,6 +7915,121 @@
           "before": "2026-09-03 — BOEM lists processed lease cancellation and relinquishment. BOEM lists the RWE / Canopy letter confirming cancellation and processed relinquishment. This is the document listing date, not an inferred legal effective date.",
           "after": "2026-08-20 — DOI issued Canopy cancellation and relinquishment letter. DOI’s signed 20 August 2026 letter cancels OCS-P 0561 and confirms the processing of Canopy’s relinquishment. The other leases mentioned in the letter are separate.",
           "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-4",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - NOT STARTED: BOEM has cancelled the lease and processed relinquishment.",
+          "after": "Permitting - NOT STARTED: BOEM reports no Construction and Operations Plan was submitted. DOI cancelled the lease and processed relinquishment.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase4-can-docket",
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-5",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Engineering",
+          "target": "Engineering readiness",
+          "before": "Engineering - NOT STARTED: The lease has been cancelled; no current engineering delivery contract is verified.",
+          "after": "Engineering - NOT VERIFIED: The lessee reviewed site-characterisation and survey data before closure. A final engineering configuration is unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase4-can-progress"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-6",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID not reached. The lease was cancelled before verified procurement, financial close or construction.",
+          "after": "FID not verified. The lease closed before any construction commitment was documented. RWE’s combined investment disclosure covers multiple lease areas.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-rwe-canopy-settlement-2026",
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "after": "Financing / FID - NOT VERIFIED: Multi-lease expenditure and settlement are documented. Project-level construction FID and financial close were not verified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-rwe-canopy-settlement-2026",
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-8",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "Canopy reported assessment of site-characterisation and survey data and a reduced scope of development before lease closure.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase4-can-progress"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Timeline: Canopy-area OCS-P 0561 lease became effective",
+          "before": "No separate milestone recorded.",
+          "after": "2023-06-01 — BOEM records the lease effective on 1 June 2023 following the December 2022 sale.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Permitting",
+          "target": "December 2022 lease-sale milestone",
+          "before": "BOEM lease sale selected/executed lease for California floating wind area / Canopy Offshore Wind, LLC / BOEM lease sale selected/executed lease for California floating wind area",
+          "after": "BOEM selected RWE as successful bidder for OCS-P 0561 / RWE Offshore Wind Holdings, LLC / BOEM selected RWE Offshore Wind Holdings, LLC as the successful bidder for OCS-P 0561 in the December 2022 sale.",
+          "rationale": "The lease-specific instrument names RWE and separates the auction selection from the effective date.",
+          "sourceIds": [
+            "src-supply-canopy-cancelled"
+          ]
+        },
+        {
+          "id": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10-change-11",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "canopy-offshore-wind-ocs-p-0561-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Watchpoints",
+          "before": "Lease-status reversal: Any official reinstatement or new lease would change the cancelled-project position. / New development award: A separate future award would require its own source-backed assessment.",
+          "after": "Lease-status reversal: Any official reinstatement or new lease would change the cancelled-project position. / New development award: A separate future award would require its own source-backed assessment. / Published closure obligations: A lease-specific filing could clarify any residual duties following cancellation and relinquishment.",
+          "rationale": "The signed cancellation supports tracking lease-specific closeout documentation separately from any successor lease.",
           "sourceIds": [
             "src-supply-canopy-cancelled"
           ]
@@ -8383,6 +8640,10 @@
             {
               "kind": "confirmed_fact",
               "key": "BOEM lease information lists OCS-P 0565 as cancelled."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "invenergy-ocs-p-0565-lease-effective-2023"
             }
           ],
           "boundary": null,
@@ -8399,13 +8660,23 @@
         },
         {
           "area": "Engineering",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "Invenergy’s 2025 Even Keel Wind progress report describes a concept with turbines, offshore substations and export cables, alongside reduced development activity."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
         {
           "area": "Procurement",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "relationship",
+              "key": "invenergy-california-offshore-ocs-p-0565-invenergy-california-offshore-llc-developer"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -8421,6 +8692,10 @@
             {
               "kind": "timeline_event",
               "key": "invenergy-california-offshore-ocs-p-0565-project-cancellation-2026-06-12"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "invenergy-ocs-p-0565-settlement-2026"
             }
           ],
           "boundary": null,
@@ -8540,6 +8815,122 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The settlement is dated 12 June 2026, the agreement’s effective date is 6 July, and BOEM’s written cancellation and rescission is dated 10 July. The signed materials identify OCS-P 0565.",
           "limitations": "The closure is documented. Public evidence does not establish the complete pre-cancellation spend, contracting or technical design."
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase4-inv-lease",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The restated instrument identifies Invenergy California Offshore LLC, OCS-P 0565, the approximately 80,418-acre lease and the original 1 June 2023 effective date."
+            },
+            {
+              "sourceId": "src-project-phase4-inv-progress",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The lessee names Even Keel Wind and describes limited development, outreach and the proposed turbines, substations and export connection."
+            },
+            {
+              "sourceId": "src-supply-invenergy-cancel",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "BOEM identifies the project-specific lessee and states Invenergy did not submit a COP."
+            },
+            {
+              "sourceId": "src-project-phase2-invcan",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The signed letter distinguishes the 12 June settlement, 6 July agreement effective date and written July cancellation and rescission."
+            },
+            {
+              "sourceId": "src-project-phase2-invset",
+              "accessedDate": "2026-12-10",
+              "material": "unavailable",
+              "finding": "The original PDF opened without inspectable text in this pass. The signed cancellation letter independently records the signature and effective dates."
+            },
+            {
+              "sourceId": "src-boem-california-lease-info-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The federal table lists OCS-P 0565 under Invenergy California Offshore LLC as cancelled."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The restated lease is OCS-P 0565, distinct from other California and Atlantic areas. BOEM records no COP submission. The 10 July 2026 written instrument and federal register confirm cancellation and rescission.",
+              "sourceIds": [
+                "src-project-phase4-inv-lease",
+                "src-supply-invenergy-cancel",
+                "src-project-phase2-invcan",
+                "src-boem-california-lease-info-2026"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The lease and Even Keel report describe a proposed grid route and lease obligations. No executed offtake or revenue award was identified in the documents inspected. The cancellation settlement is not a power sale.",
+              "sourceIds": [
+                "src-project-phase4-inv-lease",
+                "src-project-phase4-inv-progress",
+                "src-project-phase2-invcan"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The lessee identified a concept involving offshore turbines, substations and export cables, and reported limited development activity. The reports do not establish a final design or approved construction configuration.",
+              "sourceIds": [
+                "src-project-phase4-inv-progress",
+                "src-supply-invenergy-cancel"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Invenergy California Offshore LLC was the developer and lessee. BOEM and DOI administered the lease and its cancellation. The reviewed public docket and progress report did not verify firm construction supply or installation awards.",
+              "sourceIds": [
+                "src-project-phase4-inv-lease",
+                "src-project-phase4-inv-progress",
+                "src-supply-invenergy-cancel",
+                "src-project-phase2-invcan"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The cancellation letter records a settlement-related accounting submission and payment process. No project construction FID or financial close was disclosed in the material reviewed.",
+              "sourceIds": [
+                "src-project-phase2-invcan",
+                "src-project-phase4-inv-progress"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The lease took effect on 1 June 2023. The settlement was signed on 12 June 2026, became effective on 6 July and was followed by written cancellation on 10 July. The reporting shows development activity only. No construction, first power or COD was verified.",
+              "sourceIds": [
+                "src-project-phase4-inv-lease",
+                "src-project-phase4-inv-progress",
+                "src-project-phase2-invcan"
+              ]
+            }
+          ],
+          "summary": "Completed public-record closeout of Even Keel Wind on OCS-P 0565. The federal docket distinguishes the lease, the settlement, its effective date and written cancellation. No COP submission, project-level FID, firm major awards or construction was documented.",
+          "limitations": "The full settlement PDF did not return extractable text in this pass. The signed BOEM cancellation letter establishes the relevant sequence. Private audit exhibits, project spending, complete design and supplier packages remain outside the verified scope. Monitor a BOEM or court reversal, a separate new lease or documented asset transfer."
         }
       ],
       "changes": [
@@ -8583,6 +8974,122 @@
           "before": "BOEM states DOI cancelled and rescinded Lease OCS-P 0565 on 12 June 2026.",
           "after": "The Invenergy settlement was signed on 12 June 2026, became effective on 6 July, and BOEM issued written cancellation and rescission of OCS-P 0565 on 10 July.",
           "rationale": "Updated from the original public records inspected for this targeted review. See the review findings and remaining limitations.",
+          "sourceIds": [
+            "src-project-phase2-invcan"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-4",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - NOT STARTED: The lease was cancelled before COP approval.",
+          "after": "Permitting - NOT STARTED: BOEM reports no Construction and Operations Plan was submitted. DOI cancelled and rescinded the lease.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-supply-invenergy-cancel",
+            "src-project-phase2-invcan"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-5",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Engineering",
+          "target": "Engineering readiness",
+          "before": "Engineering - NOT STARTED: No active design pathway is verified after cancellation.",
+          "after": "Engineering - NOT VERIFIED: The lessee described an offshore generation and export concept. A final configuration before closure is unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase4-inv-progress"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-6",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Financing / FID",
+          "target": "fidStatus",
+          "before": "FID not reached. The lease was cancelled before COP, investment decision, financial close, or construction.",
+          "after": "FID not verified. DOI cancelled OCS-P 0565 before any public evidence of construction commitment or project financial close.",
+          "rationale": "The source-backed conclusion is qualified to the public record.",
+          "sourceIds": [
+            "src-project-phase2-invcan",
+            "src-project-phase4-inv-progress"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Financing / FID",
+          "target": "Financing / FID readiness",
+          "before": "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "after": "Financing / FID - NOT VERIFIED: The signed cancellation letter records settlement accounting. No public project investment decision or financial close was verified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase2-invcan",
+            "src-project-phase4-inv-progress"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Financing / FID",
+          "target": "Evidence limitation",
+          "before": "FID, COD, and supplier chain were never reached.",
+          "after": "No project FID, commercial operation or complete supplier chain was verified in the reviewed public record.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase2-invcan",
+            "src-project-phase4-inv-progress"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-9",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Engineering",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "Invenergy’s 2025 Even Keel Wind progress report describes a concept with turbines, offshore substations and export cables, alongside reduced development activity.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase4-inv-progress"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-10",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Timeline: Invenergy California lease OCS-P 0565 became effective",
+          "before": "No separate milestone recorded.",
+          "after": "2023-06-01 — The executed and restated BOEM lease records 1 June 2023 as the effective date for OCS-P 0565.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase4-inv-lease"
+          ]
+        },
+        {
+          "id": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "invenergy-california-offshore-ocs-p-0565-review-2026-12-10",
+          "area": "Execution",
+          "target": "Timeline: Invenergy and DOI signed the lease settlement",
+          "before": "No separate milestone recorded.",
+          "after": "2026-06-12 — BOEM’s written cancellation records the settlement signature on 12 June and its effective date on 6 July, before subsequent written rescission.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
           "sourceIds": [
             "src-project-phase2-invcan"
           ]
@@ -8952,13 +9459,23 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "efgl-environmental-authorisation-2019"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "The European Commission notice identifies the 25 February 2019 EFGL aid decision. The French ministry reports a published 20-year €240/MWh pilot purchase tariff."
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -8981,7 +9498,20 @@
         },
         {
           "area": "Procurement",
-          "recordRefs": [],
+          "recordRefs": [
+            {
+              "kind": "relationship",
+              "key": "efgl-principle-power-floating-foundation-operations-maintenance"
+            },
+            {
+              "kind": "relationship",
+              "key": "rel-supply-efgl-jdr-cable-systems-dynamic-cable"
+            },
+            {
+              "kind": "relationship",
+              "key": "rel-supply-efgl-eiffage-m-tal-mooring"
+            }
+          ],
           "boundary": null,
           "watchpointRefs": []
         },
@@ -9159,6 +9689,166 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. Ocean Winds announced FID on 27 January 2022. The project company and a financing bank independently confirm a June 2022 project financing close.",
           "limitations": "Retain any uncertainty on the exact close day and contract economics. Verify operational acceptance and performance separately from first power."
+        },
+        {
+          "id": "efgl-review-2026-12-10",
+          "date": "2026-12-10",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase4-ef-permit",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The 6 November 2019 prefectural order grants project environmental authorisation and specifies mitigation and monitoring requirements. It cites the statutory electricity purchase mechanism."
+            },
+            {
+              "sourceId": "src-project-phase4-ef-support",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The Commission notice identifies the 25 February 2019 EFGL aid decision and refers to the statutory purchase-contract basis."
+            },
+            {
+              "sourceId": "src-project-phase4-ef-senate",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The ministry confirms the Mediterranean pilots' investment support and a published 20-year €240/MWh purchase tariff. It distinguishes construction extensions from a change in tariff."
+            },
+            {
+              "sourceId": "src-project-phase4-ef-grid",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "RTE describes the separate grid connection, environmental authorisation in November 2019 and distinct cable contracts for RTE and LEFGL."
+            },
+            {
+              "sourceId": "src-project-phase2-efid",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Ocean Winds announced final investment decision on 27 January 2022 and identifies Banque des Territoires as partner."
+            },
+            {
+              "sourceId": "src-project-phase2-eclose",
+              "accessedDate": "2026-12-10",
+              "material": "public_document",
+              "finding": "The project company reports execution of the project financing contracts and names the project shareholders and industrial partners."
+            },
+            {
+              "sourceId": "src-project-phase2-ebank",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Mizuho confirms arranged project financing by 9 June 2022 with commercial and public lenders and export-credit backing."
+            },
+            {
+              "sourceId": "src-principle-efgl",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The technology provider documents three WindFloat foundations, Vestas turbines and project participants."
+            },
+            {
+              "sourceId": "src-supply-efgl-cables-delivered",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The owner reports JDR manufacture of two dynamic inter-array cables and installation by SDI and DeepOcean, using Edda Freya."
+            },
+            {
+              "sourceId": "src-supply-efgl-mooring-installed",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The project cites Eiffage Métal, Smulders and Maersk Supply Service for the installation campaign. The publication does not identify an anchor manufacturer."
+            },
+            {
+              "sourceId": "src-oceanwinds-efgl-first-power",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The operator reports first electricity delivered to the grid in May 2026."
+            },
+            {
+              "sourceId": "src-efgl-full-operation-2026",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "The owner announced full-capacity operation on 10 July, while reporting remaining pre-service tests and ongoing environmental monitoring."
+            },
+            {
+              "sourceId": "src-project-phase4-ef-om",
+              "accessedDate": "2026-12-10",
+              "material": "public_webpage",
+              "finding": "Principle Power published its award for inspection, maintenance, remote monitoring and engineering support for the three foundations. The announcement confines the scope to the floaters."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The prefecture issued EFGL’s environmental authorisation on 6 November 2019. RTE documents a separate November 2019 authorisation for the grid connection. Public records do not establish the discharge of every condition through the operating period.",
+              "sourceIds": [
+                "src-project-phase4-ef-permit",
+                "src-project-phase4-ef-grid",
+                "src-efgl-full-operation-2026"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The Commission notice identifies project-specific state aid and the ministry confirms the published 20-year €240/MWh pilot purchase tariff. These sources establish the support basis. Executed amendments, tariff indexation and actual net receipts were not inspected.",
+              "sourceIds": [
+                "src-project-phase4-ef-support",
+                "src-project-phase4-ef-senate",
+                "src-project-phase4-ef-permit"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The approved pilot and operating project comprise three 10 MW turbines on WindFloat platforms off Leucate and Le Barcarès. RTE provides the transmission connection. The project is distinct from the commercial EFLO award.",
+              "sourceIds": [
+                "src-project-phase4-ef-permit",
+                "src-principle-efgl",
+                "src-project-phase4-ef-grid",
+                "src-efgl-full-operation-2026"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "The reviewed records identify Vestas turbines, JDR cables, SDI and DeepOcean cable installation, and the disclosed mooring package. Principle Power’s O&M support covers floating foundations and does not replace Vestas turbine maintenance or the operator’s role.",
+              "sourceIds": [
+                "src-supply-efgl-cables-delivered",
+                "src-supply-efgl-mooring-installed",
+                "src-efgl-full-operation-2026",
+                "src-project-phase4-ef-om"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Ocean Winds announced FID on 27 January 2022. Project-company and lender records establish June 2022 close, with Mizuho confirming arranged finance by 9 June. These records do not establish the distinct legal closing day or debt economics. Ocean Winds and Banque des Territoires are the project shareholders.",
+              "sourceIds": [
+                "src-project-phase2-efid",
+                "src-project-phase2-eclose",
+                "src-project-phase2-ebank"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The operator reports first power in May and full-capacity operation in July 2026. Its July release also describes tests still being finalised. This supports operating status with acceptance and long-term performance bounded separately.",
+              "sourceIds": [
+                "src-oceanwinds-efgl-first-power",
+                "src-efgl-full-operation-2026",
+                "src-project-phase4-ef-om"
+              ]
+            }
+          ],
+          "summary": "Completed public-source review of the operating 30 MW EFGL pilot. Public records separately support environmental authorisation, the purchase-support basis, sponsor FID, financial close, first power, full-capacity operation and scoped supplier delivery and O&M.",
+          "limitations": "Exact financing close day, debt economics, current net tariff and executed amendments, individual environmental condition discharge, contractual final acceptance and long-term availability remain unverified. Monitor acceptance disclosures, environmental monitoring, availability, and material maintenance or retrofit announcements."
         }
       ],
       "changes": [
@@ -9253,6 +9943,109 @@
             "src-project-phase2-efid",
             "src-project-phase2-eclose",
             "src-project-phase2-ebank"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-7",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Permitting readiness",
+          "before": "Permitting - SECURED: Full operation is verified.",
+          "after": "Permitting - SECURED: The prefecture granted project environmental authorisation on 6 November 2019. RTE records separate environmental authorisation for the grid connection.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase4-ef-permit",
+            "src-project-phase4-ef-grid"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-8",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Revenue",
+          "target": "Revenue readiness",
+          "before": "Revenue - UNKNOWN: The current revenue/support arrangement is not fully represented in the dataset.",
+          "after": "Revenue - SECURED: Official records support state aid and the published 20-year pilot purchase tariff of €240/MWh. Current amendments, indexation and realised amounts are unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-project-phase4-ef-support",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-9",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Execution",
+          "target": "Execution readiness",
+          "before": "Execution - SECURED: First power and full operation are verified.",
+          "after": "Execution - SECURED: The operator reports first power in May and full-capacity operation in July 2026. Formal final acceptance and long-term performance are unverified.",
+          "rationale": "The reviewed records establish the scope of this gate.",
+          "sourceIds": [
+            "src-oceanwinds-efgl-first-power",
+            "src-efgl-full-operation-2026"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-10",
+          "date": "2026-12-10",
+          "kind": "assessment",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Revenue",
+          "target": "Evidence limitation",
+          "before": "Detailed revenue mechanism is UNKNOWN.",
+          "after": "The statutory purchase-support basis is public. Current contract amendments, indexation and realised revenue are not verified.",
+          "rationale": "The review clarifies what the public records establish and what remains unknown.",
+          "sourceIds": [
+            "src-project-phase4-ef-support",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-11",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Permitting",
+          "target": "Timeline: The prefecture granted EFGL environmental authorisation",
+          "before": "No separate milestone recorded.",
+          "after": "2019-11-06 — Order DREAL/DE/DMMC-11-2019-006 authorises the EFGL pilot subject to environmental prescriptions.",
+          "rationale": "The primary record distinguishes this date and scope from adjacent milestones.",
+          "sourceIds": [
+            "src-project-phase4-ef-permit"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-12",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Revenue",
+          "target": "Confirmed fact",
+          "before": "No equivalent scoped fact was recorded.",
+          "after": "The European Commission notice identifies the 25 February 2019 EFGL aid decision. The French ministry reports a published 20-year €240/MWh pilot purchase tariff.",
+          "rationale": "The original public record establishes this milestone or boundary.",
+          "sourceIds": [
+            "src-project-phase4-ef-support",
+            "src-project-phase4-ef-senate"
+          ]
+        },
+        {
+          "id": "efgl-review-2026-12-10-change-13",
+          "date": "2026-12-10",
+          "kind": "fact",
+          "reviewId": "efgl-review-2026-12-10",
+          "area": "Procurement",
+          "target": "Principle Power floating-foundation O&M role",
+          "before": "Only the platform technology-provider role was recorded.",
+          "after": "O&M support for the three WindFloat foundations, including inspection, maintenance, repair, remote monitoring and engineering support.",
+          "rationale": "The direct contractor announcement identifies the award and limits it to the floating-foundation service scope.",
+          "sourceIds": [
+            "src-project-phase4-ef-om"
           ]
         }
       ]

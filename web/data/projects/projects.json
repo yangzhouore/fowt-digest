@@ -2331,6 +2331,96 @@
       "publishedDate": null,
       "accessedDate": "2026-12-09",
       "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-can-docket",
+      "title": "Canopy Offshore Wind LLC lease docket OCS-P 0561",
+      "publisher": "BOEM",
+      "url": "https://www.boem.gov/renewable-energy/state-activities/canopy-offshore-wind-llc-ocs-p-0561",
+      "sourceTier": 1,
+      "publishedDate": null,
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-can-progress",
+      "title": "Canopy OCS-P 0561 progress report, December 2025",
+      "publisher": "Canopy Offshore Wind LLC via BOEM",
+      "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Canopy%20Progress%20Report%20December%202025%20REV02.pdf?VersionId=i5oYWn2CkQ6CA8lDbwxmhU5t22UUoeXC#page=7",
+      "sourceTier": 2,
+      "publishedDate": null,
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-inv-lease",
+      "title": "Amended and restated renewable energy lease OCS-P 0565",
+      "publisher": "BOEM",
+      "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/P00565A.pdf#page=2",
+      "sourceTier": 1,
+      "publishedDate": null,
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-inv-progress",
+      "title": "Even Keel Wind progress report, June to November 2025",
+      "publisher": "Invenergy California Offshore LLC via BOEM",
+      "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/2025-12-01_Progress%20Report_EKW.pdf?VersionId=G3e.uGxE78xYm8vfMKbYQkJuZA4yMeW7#page=6",
+      "sourceTier": 2,
+      "publishedDate": null,
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-ef-permit",
+      "title": "EFGL environmental authorisation DREAL/DE/DMMC-11-2019-006",
+      "publisher": "Préfecture de l’Aude via DREAL Occitanie",
+      "url": "https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/dreal_ap_aeu_efgl_ferme_06nov2019corpsetanx.pdf#page=1",
+      "sourceTier": 1,
+      "publishedDate": "2019-11-06",
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-ef-support",
+      "title": "Official Journal notice of European Commission decision SA.49672",
+      "publisher": "European Commission",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC%3A2019%3A211%3AFULL#page=3",
+      "sourceTier": 1,
+      "publishedDate": "2019-06-21",
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-ef-senate",
+      "title": "Ministerial answer on Mediterranean floating pilot support",
+      "publisher": "French Ministry for Industry and Energy via Sénat",
+      "url": "https://www.senat.fr/questions/base/2024/qSEQ241001139.html",
+      "sourceTier": 1,
+      "publishedDate": "2025-05-08",
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-ef-grid",
+      "title": "EFGL pilot grid connection, Leucate",
+      "publisher": "RTE",
+      "url": "https://www.rte-france.com/projets/nos-projets/raccordement-du-parc-eolien-flottant-pilote-au-large-du-golfe-du-lion-zone-de-leucate",
+      "sourceTier": 2,
+      "publishedDate": null,
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
+    },
+    {
+      "sourceId": "src-project-phase4-ef-om",
+      "title": "Principle Power awarded EFGL floating-foundation O&M support contract",
+      "publisher": "Principle Power",
+      "url": "https://www.principlepower.com/news/efgl-op",
+      "sourceTier": 3,
+      "publishedDate": "2026-07-15",
+      "accessedDate": "2026-12-10",
+      "licenseNote": "Public source; factual attribution and link only."
     }
   ],
   "projects": [
@@ -7038,7 +7128,9 @@
         "src-boem-california-lease-info-2026",
         "src-rwe-canopy-settlement-2026",
         "src-supply-canopy-cancelled",
-        "src-project-phase2-cantitle"
+        "src-project-phase2-cantitle",
+        "src-project-phase4-can-docket",
+        "src-project-phase4-can-progress"
       ],
       "factClaims": [
         {
@@ -7072,13 +7164,15 @@
       ],
       "intelligence": {
         "currentAssessment": "Cancelled California floating lease. BOEM's 20 August 2026 signed letter confirms cancellation and processed relinquishment of OCS-P 0561. Reported lease closure does not resolve any residual obligations.",
-        "fidStatus": "FID not reached. The lease was cancelled before verified procurement, financial close or construction.",
+        "fidStatus": "FID not verified. The lease closed before any construction commitment was documented. RWE’s combined investment disclosure covers multiple lease areas.",
         "sourceIds": [
           "src-boem-california",
           "src-boem-california-lease-info-2026",
           "src-rwe-canopy-settlement-2026",
           "src-supply-canopy-cancelled",
-          "src-project-phase2-cantitle"
+          "src-project-phase2-cantitle",
+          "src-project-phase4-can-docket",
+          "src-project-phase4-can-progress"
         ],
         "confirmedFacts": [
           {
@@ -7116,6 +7210,13 @@
               "src-supply-canopy-cancelled"
             ],
             "confidence": "high"
+          },
+          {
+            "text": "Canopy reported assessment of site-characterisation and survey data and a reduced scope of development before lease closure.",
+            "sourceIds": [
+              "src-project-phase4-can-progress"
+            ],
+            "confidence": "high"
           }
         ],
         "editorialInferences": [
@@ -7128,16 +7229,17 @@
           }
         ],
         "currentGates": [
-          "Permitting - NOT STARTED: BOEM has cancelled the lease and processed relinquishment.",
+          "Permitting - NOT STARTED: BOEM reports no Construction and Operations Plan was submitted. DOI cancelled the lease and processed relinquishment.",
           "Revenue - UNKNOWN: No CfD, PPA, auction support, or other revenue mechanism is verified.",
-          "Engineering - NOT STARTED: The lease has been cancelled; no current engineering delivery contract is verified.",
+          "Engineering - NOT VERIFIED: The lessee reviewed site-characterisation and survey data before closure. A final engineering configuration is unverified.",
           "Procurement - NOT STARTED: Major turbine, floater, cable, mooring, and EPCI awards are not verified.",
-          "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "Financing / FID - NOT VERIFIED: Multi-lease expenditure and settlement are documented. Project-level construction FID and financial close were not verified.",
           "Execution - NOT STARTED: No construction or installation start is verified."
         ],
         "watchpoints": [
           "Lease-status reversal: Any official reinstatement or new lease would change the cancelled-project position.",
-          "New development award: A separate future award would require its own source-backed assessment."
+          "New development award: A separate future award would require its own source-backed assessment.",
+          "Published closure obligations: A lease-specific filing could clarify any residual duties following cancellation and relinquishment."
         ],
         "unresolvedUncertainties": [
           "No current turbine, platform, cable, mooring or installation supplier verified."
@@ -7545,7 +7647,10 @@
         "src-boem-california",
         "src-boem-california-lease-info-2026",
         "src-project-phase2-invcan",
-        "src-project-phase2-invset"
+        "src-project-phase2-invset",
+        "src-project-phase4-inv-lease",
+        "src-project-phase4-inv-progress",
+        "src-supply-invenergy-cancel"
       ],
       "factClaims": [
         {
@@ -7572,12 +7677,15 @@
       ],
       "intelligence": {
         "currentAssessment": "Cancelled California floating lease. The Invenergy agreement was signed on 12 June 2026 and became effective on 6 July. BOEM issued written cancellation and rescission of OCS-P 0565 on 10 July 2026.",
-        "fidStatus": "FID not reached. The lease was cancelled before COP, investment decision, financial close, or construction.",
+        "fidStatus": "FID not verified. DOI cancelled OCS-P 0565 before any public evidence of construction commitment or project financial close.",
         "sourceIds": [
           "src-boem-california",
           "src-boem-california-lease-info-2026",
           "src-project-phase2-invcan",
-          "src-project-phase2-invset"
+          "src-project-phase2-invset",
+          "src-supply-invenergy-cancel",
+          "src-project-phase4-inv-progress",
+          "src-project-phase4-inv-lease"
         ],
         "confirmedFacts": [
           {
@@ -7600,6 +7708,13 @@
               "src-boem-california"
             ],
             "confidence": "high"
+          },
+          {
+            "text": "Invenergy’s 2025 Even Keel Wind progress report describes a concept with turbines, offshore substations and export cables, alongside reduced development activity.",
+            "sourceIds": [
+              "src-project-phase4-inv-progress"
+            ],
+            "confidence": "high"
           }
         ],
         "editorialInferences": [
@@ -7620,11 +7735,11 @@
           }
         ],
         "currentGates": [
-          "Permitting - NOT STARTED: The lease was cancelled before COP approval.",
+          "Permitting - NOT STARTED: BOEM reports no Construction and Operations Plan was submitted. DOI cancelled and rescinded the lease.",
           "Revenue - NOT STARTED: No current revenue route is verified.",
-          "Engineering - NOT STARTED: No active design pathway is verified after cancellation.",
+          "Engineering - NOT VERIFIED: The lessee described an offshore generation and export concept. A final configuration before closure is unverified.",
           "Procurement - NOT STARTED: No active supplier chain is verified.",
-          "Financing / FID - NOT STARTED: No FID or financial-close evidence is present.",
+          "Financing / FID - NOT VERIFIED: The signed cancellation letter records settlement accounting. No public project investment decision or financial close was verified.",
           "Execution - NOT STARTED: No construction or installation start is verified."
         ],
         "watchpoints": [
@@ -7635,7 +7750,7 @@
         "unresolvedUncertainties": [
           "Whether any development work transfers elsewhere is UNKNOWN.",
           "No replacement project is verified.",
-          "FID, COD, and supplier chain were never reached."
+          "No project FID, commercial operation or complete supplier chain was verified in the reviewed public record."
         ]
       }
     },
@@ -7932,7 +8047,15 @@
         "src-principle-efgl",
         "src-project-phase2-efid",
         "src-project-phase2-eclose",
-        "src-project-phase2-ebank"
+        "src-project-phase2-ebank",
+        "src-project-phase4-ef-permit",
+        "src-project-phase4-ef-support",
+        "src-project-phase4-ef-senate",
+        "src-project-phase4-ef-grid",
+        "src-supply-efgl-cables-delivered",
+        "src-supply-efgl-mooring-installed",
+        "src-oceanwinds-efgl-first-power",
+        "src-project-phase4-ef-om"
       ],
       "factClaims": [
         {
@@ -8001,7 +8124,13 @@
           "src-principle-efgl",
           "src-project-phase2-efid",
           "src-project-phase2-eclose",
-          "src-project-phase2-ebank"
+          "src-project-phase2-ebank",
+          "src-project-phase4-ef-permit",
+          "src-project-phase4-ef-grid",
+          "src-project-phase4-ef-support",
+          "src-project-phase4-ef-senate",
+          "src-oceanwinds-efgl-first-power",
+          "src-project-phase4-ef-om"
         ],
         "confirmedFacts": [
           {
@@ -8031,6 +8160,14 @@
               "src-principle-efgl"
             ],
             "confidence": "high"
+          },
+          {
+            "text": "The European Commission notice identifies the 25 February 2019 EFGL aid decision. The French ministry reports a published 20-year €240/MWh pilot purchase tariff.",
+            "sourceIds": [
+              "src-project-phase4-ef-support",
+              "src-project-phase4-ef-senate"
+            ],
+            "confidence": "high"
           }
         ],
         "editorialInferences": [
@@ -8053,12 +8190,12 @@
           }
         ],
         "currentGates": [
-          "Permitting - SECURED: Full operation is verified.",
-          "Revenue - UNKNOWN: The current revenue/support arrangement is not fully represented in the dataset.",
+          "Permitting - SECURED: The prefecture granted project environmental authorisation on 6 November 2019. RTE records separate environmental authorisation for the grid connection.",
+          "Revenue - SECURED: Official records support state aid and the published 20-year pilot purchase tariff of €240/MWh. Current amendments, indexation and realised amounts are unverified.",
           "Engineering - SECURED: Technology, turbine configuration, water depth, and distance are verified.",
           "Procurement - SECURED: Vestas turbine and WindFloat technology are verified through the operating asset.",
           "Financing / FID - SECURED: Ocean Winds announced FID on 27 January 2022. The project company and Mizuho confirm June 2022 financial close.",
-          "Execution - SECURED: First power and full operation are verified."
+          "Execution - SECURED: The operator reports first power in May and full-capacity operation in July 2026. Formal final acceptance and long-term performance are unverified."
         ],
         "watchpoints": [
           "Operating-performance disclosure: Would change the benchmark value of EFGL for Mediterranean floating wind scale-up.",
@@ -8067,7 +8204,7 @@
         ],
         "unresolvedUncertainties": [
           "The exact financial-close day and detailed financing terms are not verified.",
-          "Detailed revenue mechanism is UNKNOWN.",
+          "The statutory purchase-support basis is public. Current contract amendments, indexation and realised revenue are not verified.",
           "Long-term availability and operating performance are UNKNOWN."
         ]
       }
@@ -17430,6 +17567,30 @@
           "confidence": "high"
         }
       ]
+    },
+    {
+      "id": "efgl-principle-power-floating-foundation-operations-maintenance",
+      "projectId": "efgl",
+      "industryCompanyId": "principle-power",
+      "companyName": "Principle Power",
+      "role": "operations_maintenance",
+      "roleDetail": "O&M support for the three WindFloat foundations, including inspection, maintenance, repair, remote monitoring and engineering support.",
+      "startDate": null,
+      "endDate": null,
+      "status": "active",
+      "sourceStatusText": "Contract award announced in July 2026",
+      "sourceIds": [
+        "src-project-phase4-ef-om"
+      ],
+      "factClaims": [
+        {
+          "path": "role",
+          "value": "operations_maintenance",
+          "sourceId": "src-project-phase4-ef-om",
+          "note": null,
+          "confidence": "high"
+        }
+      ]
     }
   ],
   "timelineEvents": [
@@ -18533,17 +18694,18 @@
     },
     {
       "companyNames": [
-        "Canopy Offshore Wind, LLC"
+        "RWE Offshore Wind Holdings, LLC"
       ],
       "id": "canopy-offshore-wind-ocs-p-0561-lease-award-2022-12",
       "projectId": "canopy-offshore-wind-ocs-p-0561",
       "date": "2022-12",
       "datePrecision": "month",
       "eventType": "lease_award",
-      "title": "BOEM lease sale selected/executed lease for California floating wind area",
-      "description": "BOEM lease sale selected/executed lease for California floating wind area",
+      "title": "BOEM selected RWE as successful bidder for OCS-P 0561",
+      "description": "BOEM selected RWE Offshore Wind Holdings, LLC as the successful bidder for OCS-P 0561 in the December 2022 sale.",
       "sourceIds": [
-        "src-boem-california"
+        "src-boem-california",
+        "src-supply-canopy-cancelled"
       ],
       "confidence": "high",
       "factClaims": [
@@ -20638,6 +20800,110 @@
           "path": "eventType",
           "value": "other_verified_event",
           "sourceId": "src-project-phase2-eclose",
+          "note": null,
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "canopy-ocs-p-0561-lease-effective-2023",
+      "projectId": "canopy-offshore-wind-ocs-p-0561",
+      "date": "2023-06-01",
+      "datePrecision": "day",
+      "eventType": "other_verified_event",
+      "title": "Canopy-area OCS-P 0561 lease became effective",
+      "description": "BOEM records the lease effective on 1 June 2023 following the December 2022 sale.",
+      "companyNames": [
+        "BOEM",
+        "RWE"
+      ],
+      "sourceIds": [
+        "src-supply-canopy-cancelled"
+      ],
+      "confidence": "high",
+      "factClaims": [
+        {
+          "path": "eventType",
+          "value": "other_verified_event",
+          "sourceId": "src-supply-canopy-cancelled",
+          "note": null,
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "invenergy-ocs-p-0565-lease-effective-2023",
+      "projectId": "invenergy-california-offshore-ocs-p-0565",
+      "date": "2023-06-01",
+      "datePrecision": "day",
+      "eventType": "other_verified_event",
+      "title": "Invenergy California lease OCS-P 0565 became effective",
+      "description": "The executed and restated BOEM lease records 1 June 2023 as the effective date for OCS-P 0565.",
+      "companyNames": [
+        "BOEM",
+        "Invenergy California Offshore LLC"
+      ],
+      "sourceIds": [
+        "src-project-phase4-inv-lease"
+      ],
+      "confidence": "high",
+      "factClaims": [
+        {
+          "path": "eventType",
+          "value": "other_verified_event",
+          "sourceId": "src-project-phase4-inv-lease",
+          "note": null,
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "invenergy-ocs-p-0565-settlement-2026",
+      "projectId": "invenergy-california-offshore-ocs-p-0565",
+      "date": "2026-06-12",
+      "datePrecision": "day",
+      "eventType": "other_verified_event",
+      "title": "Invenergy and DOI signed the lease settlement",
+      "description": "BOEM’s written cancellation records the settlement signature on 12 June and its effective date on 6 July, before subsequent written rescission.",
+      "companyNames": [
+        "DOI",
+        "Invenergy California Offshore LLC"
+      ],
+      "sourceIds": [
+        "src-project-phase2-invcan"
+      ],
+      "confidence": "high",
+      "factClaims": [
+        {
+          "path": "eventType",
+          "value": "other_verified_event",
+          "sourceId": "src-project-phase2-invcan",
+          "note": null,
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "efgl-environmental-authorisation-2019",
+      "projectId": "efgl",
+      "date": "2019-11-06",
+      "datePrecision": "day",
+      "eventType": "environmental_approval",
+      "title": "The prefecture granted EFGL environmental authorisation",
+      "description": "Order DREAL/DE/DMMC-11-2019-006 authorises the EFGL pilot subject to environmental prescriptions.",
+      "companyNames": [
+        "Préfecture de l’Aude",
+        "LEFGL"
+      ],
+      "sourceIds": [
+        "src-project-phase4-ef-permit"
+      ],
+      "confidence": "high",
+      "factClaims": [
+        {
+          "path": "eventType",
+          "value": "environmental_approval",
+          "sourceId": "src-project-phase4-ef-permit",
           "note": null,
           "confidence": "high"
         }

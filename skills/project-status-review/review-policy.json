@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "maxProjects": 4,
+  "budgetMinutes": 60,
+  "cadenceDays": {
+    "active": 30,
+    "development": 75,
+    "operational": 180,
+    "quiet": 365
+  },
+  "retryDays": [
+    7,
+    30,
+    90
+  ],
+  "gaps": {
+    "hywind-scotland": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Equinor","state":"waiting","materiality":"routine","trigger":"Operator availability, retrofit, life extension, decommissioning or a financing disclosure.","limitations":"Commercial tariff, original FID/close and full licence conditions remain outside the reviewed record."}
+    ],
+    "hywind-tampen": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Equinor","state":"waiting","materiality":"routine","trigger":"Operator performance, changes in field electrification/ownership, major maintenance or retirement.","limitations":"Field allocation terms, current metrics and full conditions or contract changes remain unverified."}
+    ],
+    "kincardine-offshore-wind-farm": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"routine","trigger":"Unit return to service, annual accounts, 2029 PPA/debt renewal, repowering or retirement.","limitations":"Original variation texts, contractual acceptance and original FID or initial close remain unverified. Confirm 2025 failure repairs."}
+    ],
+    "windfloat-atlantic": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Principle Power","state":"waiting","materiality":"routine","trigger":"Operating figures, revised conditions, asset-life decision or material finance disclosure.","limitations":"Executed concession/production permit, tariff receipts, exact close and separate FID remain unverified."}
+    ],
+    "provence-grand-large": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Provence Grand Large","state":"waiting","materiality":"routine","trigger":"Environmental conditions, operating availability or a major asset change.","limitations":"Individual condition discharge, full concession, private finance and precise close remain unverified."}
+    ],
+    "eolmed": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Qair","state":"waiting","materiality":"routine","trigger":"Signed or attributable dated clarification, operating reliability, environmental and contractual disclosures.","limitations":"Preserve inconsistent March/April/May accounts and the 9 May public FID announcement. Private close and final acceptance remain unverified."}
+    ],
+    "goto-offshore-wind-farm": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"INPEX","state":"waiting","materiality":"routine","trigger":"Operator performance, retrofit or maintenance and published financing or acceptance.","limitations":"Separate FID/close, full sea-area conditions, sales terms and final acceptance remain unverified."}
+    ],
+    "windfloat-pacific": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Principle Power","state":"waiting","materiality":"routine","trigger":"Formal revival or replacement lease, documented asset/design transfer or closeout release.","limitations":"Historic design figures and private closeout remain bounded. Successor work attribution remains unknown."}
+    ],
+    "culzean-demo-floating-wind": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"TotalEnergies","state":"waiting","materiality":"routine","trigger":"Dated NEO NEXT+ or regulator first-power, handover or operating data.","limitations":"First power, handover, sustained operation and exact FID/close remain unverified."}
+    ],
+    "green-volt": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"routine","trigger":"Plan approval, lease step-through, firm orders, FID or notice to proceed.","limitations":"Written Export Cable Plan approval, confirmed oilfield offtake, firm main packages and construction finance remain open."}
+    ],
+    "salamander-floating-wind": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"routine","trigger":"Scottish written approval, seabed option conversion, revenue award, financial close or mobilization.","limitations":"Detailed seabird compensation approval/implementation, final lease, revenue and firm contracts remain open."}
+    ],
+    "campionwind": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Scottish Government","state":"waiting","materiality":"routine","trigger":"Crown Estate Scotland disposition, operator closeout or asset-transfer statement.","limitations":"Exact relinquishment day and residual obligations or development transfers remain unverified."}
+    ],
+    "canopy-offshore-wind-ocs-p-0561": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Bureau of Ocean Energy Management","state":"waiting","materiality":"routine","trigger":"BOEM/court reversal, new separately numbered lease or disclosed residual obligations.","limitations":"Historic costs, residual obligations and detailed design remain outside the closed lease record."}
+    ],
+    "invenergy-california-offshore-ocs-p-0565": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Bureau of Ocean Energy Management","state":"waiting","materiality":"routine","trigger":"BOEM or court reversal, new lease or documented closure/asset transfer.","limitations":"Original settlement PDF extraction and private pre-cancellation spend/scope remain bounded."}
+    ],
+    "ossian": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"routine","trigger":"Renewed export application/decision, compensation approval, CfD or FID.","limitations":"Separate export permissions, Scottish connection and Lincolnshire process, seabird conditions, final design and finance remain open."}
+    ],
+    "efgl": [
+      {"id":"public-record","area":"Execution","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"EFGL","state":"waiting","materiality":"routine","trigger":"Acceptance, environmental monitoring, availability, material maintenance or retrofit.","limitations":"Exact finance close day, realised tariff, condition discharge, acceptance and long-run availability remain unverified."}
+    ],
+    "pentland-floating-offshore-wind-farm": [
+      {"id":"public-record","area":"Permitting","question":"Has the latest authoritative disclosure resolved a material assessment limitation or triggered a reassessment?","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"routine","trigger":"Published cap table, approved programmes, anchor trial results, package awards, FID or notice to proceed.","limitations":"Final turbine scenario, separate condition discharges, Hexicon and TODA transfer completion, firm packages and construction finance remain open."}
+    ],
+    "ayre-offshore-wind": [
+      {"id":"array","area":"Permitting","question":"Verify the offshore array application, determination and operative conditions in the regulator file.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Scottish determination/conditions, revenue award, firm award or investment decision.","limitations":"Match offshore array and transmission files to the regulator, then check legal owner and supplier scope.","cadence":"active","priority":1},
+      {"id":"transmission","area":"Permitting","question":"Identify the separate offshore transmission case and confirm the status of export permissions and conditions.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Scottish determination/conditions, revenue award, firm award or investment decision.","limitations":"Match offshore array and transmission files to the regulator, then check legal owner and supplier scope.","cadence":"active","priority":1}
+    ],
+    "buchan-offshore-wind": [
+      {"id":"array","area":"Permitting","question":"Verify the offshore array case and signed decision independently of the onshore grant and development engineering.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Offshore determination/conditions, named firm packages, revenue award or FID.","limitations":"Check offshore array and transmission cases separately from the onshore grant and development engineering.","cadence":"active","priority":2},
+      {"id":"transmission","area":"Permitting","question":"Verify the offshore transmission case and signed permissions separately from the array and onshore grant.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Offshore determination/conditions, named firm packages, revenue award or FID.","limitations":"Check offshore array and transmission cases separately from the onshore grant and development engineering.","cadence":"active","priority":2}
+    ],
+    "marramwind": [
+      {"id":"array","area":"Permitting","question":"Match the signed array submission letter to regulator receipt, determination and any condition discharge.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Case determination/discharge, project-company filing, commercial award or FID.","limitations":"Match signed letter to regulator receipt and decision. Check export and post-Shell ownership filings.","cadence":"active","priority":3},
+      {"id":"transmission","area":"Permitting","question":"Identify the separate export case and verify its current status and any operative decision or conditions.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Case determination/discharge, project-company filing, commercial award or FID.","limitations":"Match signed letter to regulator receipt and decision. Check export and post-Shell ownership filings.","cadence":"active","priority":3}
+    ],
+    "bellrock-offshore-wind": [
+      {"id":"array","area":"Permitting","question":"Match the April offshore array application to the case register and check for a signed determination.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Separate array, export or onshore decision, named package award or FID.","limitations":"Check April array application, August offshore transmission scoping and onshore file. Verify delivery scope separately.","cadence":"active","priority":4},
+      {"id":"transmission","area":"Permitting","question":"Match the August offshore transmission scoping case and check for subsequent application or decision separately from the onshore file.","authority":"Scottish Marine Directorate licensing register","state":"open","materiality":"critical","trigger":"Separate array, export or onshore decision, named package award or FID.","limitations":"Check April array application, August offshore transmission scoping and onshore file. Verify delivery scope separately.","cadence":"active","priority":4}
+    ],
+    "cenos-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Check separate array, offshore export and onshore decisions and conditions.","authority":"Scottish Marine Directorate and project developer","state":"open","materiality":"high","trigger":"Permit determinations, oilfield offtake/CfD, firm awards or FID.","limitations":"Check separate array, offshore export and onshore decisions and conditions."}
+    ],
+    "arven-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Check filings for both site envelopes and reconcile legal ownership from dated primary records.","authority":"Scottish Marine Directorate and project developer","state":"open","materiality":"high","trigger":"Site-specific application, grid/export route, shareholder disclosure or award.","limitations":"Check filings for both site envelopes and reconcile legal ownership from dated primary records."}
+    ],
+    "stromar-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Check project vehicle shareholder register, operative filing and earlier versus current capacity envelopes.","authority":"Scottish Marine Directorate and project developer","state":"open","materiality":"high","trigger":"New application, design envelope, owner disclosure or grid milestone.","limitations":"Check project vehicle shareholder register, operative filing and earlier versus current capacity envelopes."}
+    ],
+    "gulf-of-maine-research-array": [
+      {"id":"public-record","area":"Permitting","question":"Check Maine PUC 2022-00100 and the BOEM research lease for negotiation status, plan and operator scope.","authority":"Maine PUC docket 2022-00100 and BOEM research lease","state":"open","materiality":"high","trigger":"PUC order or BOEM Research Activities Plan filing, approval, funding or pause reversal.","limitations":"Check Maine PUC 2022-00100 and the BOEM research lease for negotiation status, plan and operator scope."}
+    ],
+    "celtic-sea-round5-gwynt-glas-pda": [
+      {"id":"public-record","area":"Permitting","question":"Verify case intake, legal project roles after ownership change and any own-area application.","authority":"Crown Estate Round 5 and Natural Resources Wales marine licensing register","state":"open","materiality":"high","trigger":"Named case filing/decision, grid/landfall statement, support or finance disclosure.","limitations":"Verify case intake, legal project roles after ownership change and any own-area application."}
+    ],
+    "eflo-narbonnaise": [
+      {"id":"public-record","area":"Permitting","question":"Find Narbonnaise single authorization, grid scope and project-level revenue award terms or finance.","authority":"Aude prefecture, RTE and French Energy Regulatory Commission","state":"open","materiality":"high","trigger":"Prefectural decision, RTE grid milestone, signed package or FID.","limitations":"Find Narbonnaise single authorization, grid scope and project-level revenue award terms or finance."}
+    ],
+    "mediterranee-grand-large": [
+      {"id":"public-record","area":"Permitting","question":"Find the separate Gulf of Fos authorization, award-specific revenue terms and permits for grid works.","authority":"Bouches-du-Rh?ne prefecture, RTE and French Energy Regulatory Commission","state":"open","materiality":"high","trigger":"Prefectural decision, RTE orders, firm contracts or finance.","limitations":"Find the separate Gulf of Fos authorization, award-specific revenue terms and permits for grid works."}
+    ],
+    "med-wind": [
+      {"id":"public-record","area":"Permitting","question":"Compare separate MASE files and design envelopes by project section, including Scirocco and Grecale.","authority":"Italian MASE environmental assessment register and competent port authorities","state":"open","materiality":"high","trigger":"Section-specific EIA/concession, confirmed FER2 award or construction commitment.","limitations":"Compare separate MASE files and design envelopes by project section, including Scirocco and Grecale."}
+    ],
+    "munmubaram": [
+      {"id":"public-record","area":"Permitting","question":"Resolve remaining electricity permits independently from EIA and transmission-use agreement. Verify firm procurement.","authority":"Korean Electricity Regulatory Commission and Korea Energy Agency","state":"open","materiality":"high","trigger":"Korean regulator licence or auction decision, signed package, FID or close.","limitations":"Resolve remaining electricity permits independently from EIA and transmission-use agreement. Verify firm procurement."}
+    ],
+    "firefly-floating-wind": [
+      {"id":"public-record","area":"Permitting","question":"Seek original/archived developer closeout and regulator licence disposition resolving the competing capacity figures.","authority":"Korean Electricity Regulatory Commission and Equinor","state":"open","materiality":"high","trigger":"Dated licence disposition, attributable closure filing or documented Bandibuli asset transfer.","limitations":"Seek original/archived developer closeout and regulator licence disposition resolving the competing capacity figures."}
+    ],
+    "erebus-floating-wind-farm": [
+      {"id":"public-record","area":"Permitting","question":"Seek the signed Section 36 instrument via DNS/3251528 or 22/1148/NS. NRW ORML2170 is already verified.","authority":"Planning and Environment Decisions Wales DNS/3251528 and Pembrokeshire 22/1148/NS","state":"waiting","materiality":"high","trigger":"Operative decision or written conditions/discharge, firm major packages, FID or works notice.","limitations":"Seek the signed Section 36 instrument via DNS/3251528 or 22/1148/NS. NRW ORML2170 is already verified."}
+    ],
+    "demosath": [
+      {"id":"public-record","area":"Permitting","question":"Find the regulator/site instrument for the extension beyond the original two-year programme. Current sale terms and final disposition are unknown.","authority":"Basque Energy Agency, BiMEP and competent maritime regulator","state":"waiting","materiality":"high","trigger":"Operative extension, measured phase-two output, end-of-test decision or retirement.","limitations":"Find the regulator/site instrument for the extension beyond the original two-year programme. Current sale terms and final disposition are unknown."}
+    ],
+    "hibiki-floating-demonstrator": [
+      {"id":"public-record","area":"Permitting","question":"Find the commercial sea-use or operating permission for the 3 MW unit. FIT rate/term and current availability remain unverified.","authority":"Kitakyushu Port and Japan MLIT sea-use records","state":"waiting","materiality":"high","trigger":"Permission terms, measured operation, retrofit, life extension or retirement.","limitations":"Find the commercial sea-use or operating permission for the 3 MW unit. FIT rate/term and current availability remain unverified."}
+    ],
+    "haiyou-guanlan": [
+      {"id":"public-record","area":"Permitting","question":"Retrieve Ministry decision Huan Shen [2023] No. 8 or an official replacement, and seek separate sea-use and acceptance records.","authority":"China Ministry of Ecology and Environment decision Huan Shen [2023] No. 8","state":"waiting","materiality":"high","trigger":"Official republication or replacement, environmental acceptance or operating results.","limitations":"Retrieve Ministry decision Huan Shen [2023] No. 8 or an official replacement, and seek separate sea-use and acceptance records."}
+    ],
+    "muir-mhor": [
+      {"id":"public-record","area":"Permitting","question":"Ask the public docket to resolve the 2026 export decision versus 2029 issue/start in MD-00011026. Array approval is separate.","authority":"Scottish Marine Directorate export reference MD-00011026","state":"waiting","materiality":"high","trigger":"Marine Directorate explanation or corrected licence, seabird/fisheries discharge and grid/revenue agreement.","limitations":"Ask the public docket to resolve the 2026 export decision versus 2029 issue/start in MD-00011026. Array approval is separate."}
+    ],
+    "seven-seas-med": [
+      {"id":"public-record","area":"Permitting","question":"Seek Autorizzazione Unica, maritime concession and authoritative capacity basis for stated 250 MW versus 21 × 12 MW.","authority":"Italian MASE and the competent maritime concession authority","state":"waiting","materiality":"high","trigger":"MASE or competent authority publication on authorization, concession or capacity. FER2/FID separately.","limitations":"Seek Autorizzazione Unica, maritime concession and authoritative capacity basis for stated 250 MW versus 21 × 12 MW."}
+    ],
+    "broadshore-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Find site-specific post-scoping file. Keep its docket distinct from other hub projects.","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"high","trigger":"Named application or decision, export route or project-level revenue decision.","limitations":"Find site-specific post-scoping file. Keep its docket distinct from other hub projects."}
+    ],
+    "havbredey-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Obtain a Havbredey-specific application or determination. Neighbouring project EIAR is context.","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"high","trigger":"Named filing, operative conditions or grid-route evidence.","limitations":"Obtain a Havbredey-specific application or determination. Neighbouring project EIAR is context."}
+    ],
+    "stoura-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Confirm Stoura-specific case, boundary and design rather than extrapolating from early surveys.","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"high","trigger":"Post-scoping application or regulator decision, grid route or equipment selection.","limitations":"Confirm Stoura-specific case, boundary and design rather than extrapolating from early surveys."}
+    ],
+    "talisk-offshore-wind": [
+      {"id":"public-record","area":"Permitting","question":"Verify project-level filing, revenue and construction capital. Existing financing relates to a licence fee.","authority":"Scottish Marine Directorate and project developer","state":"waiting","materiality":"high","trigger":"Application, route-to-market decision or explicit construction funding.","limitations":"Verify project-level filing, revenue and construction capital. Existing financing relates to a licence fee."}
+    ],
+    "celtic-sea-round5-equinor-pda": [
+      {"id":"public-record","area":"Permitting","question":"Track the Equinor area’s own post-award file and separate landfall/grid case.","authority":"The Crown Estate Round 5 and Equinor","state":"waiting","materiality":"high","trigger":"Area-specific scoping or consent application and dated revenue or development award.","limitations":"Track the Equinor area’s own post-award file and separate landfall/grid case."}
+    ],
+    "celtic-sea-round5-ocean-winds-pda": [
+      {"id":"public-record","area":"Permitting","question":"Track this Ocean Winds area’s own post-award application and route.","authority":"The Crown Estate Round 5 and Ocean Winds","state":"waiting","materiality":"high","trigger":"Area-specific scoping or consent documentation, contracts or financial close.","limitations":"Track this Ocean Winds area’s own post-award application and route."}
+    ],
+    "california-north-floating-ocs-p-0562": [
+      {"id":"public-record","area":"Permitting","question":"Check OCS-P 0562 specifically for a plan, title change or new status.","authority":"BOEM lease OCS-P 0562 docket","state":"waiting","materiality":"high","trigger":"BOEM lease-specific COP/site-assessment filing, disposition or regulator decision.","limitations":"Check OCS-P 0562 specifically for a plan, title change or new status."}
+    ],
+    "atlas-offshore-wind-ocs-p-0563": [
+      {"id":"public-record","area":"Permitting","question":"Check OCS-P 0563 for a plan or new disposition. The known assignment is record title.","authority":"BOEM lease OCS-P 0563 docket","state":"waiting","materiality":"high","trigger":"BOEM lease-specific plan, title change, new support award or regulator action.","limitations":"Check OCS-P 0563 for a plan or new disposition. The known assignment is record title."}
+    ],
+    "golden-state-wind-ocs-p-0564": [
+      {"id":"public-record","area":"Permitting","question":"Resolve the conditional April settlement through DOI written confirmation or processed cancellation.","authority":"DOI and BOEM lease OCS-P 0564 docket","state":"waiting","materiality":"high","trigger":"Signed DOI/BOEM confirmation, court action, lease status update or successor decision.","limitations":"Resolve the conditional April settlement through DOI written confirmation or processed cancellation."}
+    ],
+    "utsira-nord-equinor-vargronn-area-3": [
+      {"id":"public-record","area":"Permitting","question":"Check the Area 3 programme and licence docket independently of state aid.","authority":"Norwegian Water Resources and Energy Directorate (NVE), Utsira Nord Area 3","state":"waiting","materiality":"high","trigger":"Area-specific NVE programme/licence decision or separate subsidy outcome.","limitations":"Check the Area 3 programme and licence docket independently of state aid."}
+    ],
+    "utsira-nord-harald-harfagre": [
+      {"id":"public-record","area":"Permitting","question":"Check the Area 2 programme and licence docket independently of state aid.","authority":"Norwegian Water Resources and Energy Directorate (NVE), Utsira Nord Area 2","state":"waiting","materiality":"high","trigger":"Area-specific NVE programme/licence decision or separate subsidy outcome.","limitations":"Check the Area 2 programme and licence docket independently of state aid."}
+    ]
+  }
+}

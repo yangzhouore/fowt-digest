@@ -94,5 +94,6 @@ of current identity.
 | Weekly Engineering source discovery and review | [fowt-news](skills/fowt-news/SKILL.md) |
 | Frontend design, implementation, and visual review | [fowt-digest-ui](skills/fowt-digest-ui/SKILL.md) |
 | Industry Map layout, content, and evidence | [fowt-industry-map](skills/fowt-industry-map/SKILL.md) |
-| Project records and evidence review | [fowt-project-intelligence](skills/fowt-project-intelligence/SKILL.md) |
+| Individual project research and editorial assessment | [fowt-project-intelligence](skills/fowt-project-intelligence/SKILL.md) |
+| Manual portfolio monitoring, review batches, and authorized publication | [project-status-review](skills/project-status-review/SKILL.md) · [Runbook](docs/PROJECT_STATUS_REVIEW.md) |
 | Company Intelligence research and event maintenance | [company-intelligence](skills/company-intelligence/SKILL.md) |

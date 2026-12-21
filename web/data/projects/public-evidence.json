@@ -2860,14 +2860,21 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "BiMEP confirms that Spain’s Ministry authorised floating wind testing at the site in April 2019. The original environmental declaration described an experimental test plan for up to two years."
+            }
+          ],
+          "boundary": "The original environmental declaration identifies BiMEP's floating-wind research scope and the initial two-year operating plan. BiMEP documents the subsequent site authorization and prototype agreement. The partners’ extension through 2027 is verified as a programme decision. The corresponding regulatory instrument remains unverified.",
+          "watchpointRefs": [
+            "Regulator or site publication of the test-period extension terms"
+          ]
         },
         {
           "area": "Revenue",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "RWE confirms grid supply beginning in 2023. The 2018 environmental declaration records an original non-commercial test basis. Current sale terms, administered support or a PPA were not verified.",
           "watchpointRefs": []
         },
         {
@@ -2880,24 +2887,33 @@
             {
               "kind": "confirmed_fact",
               "key": "The project uses Saitec's SATH concrete twin-hull floating structure."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "demosath-prototype-certification"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "Bureau Veritas announced its final DemoSATH prototype certification on 26 September 2024."
             }
           ],
-          "boundary": null,
+          "boundary": "Saitec identifies the 2 MW SATH concrete floating platform at 85 m water depth and a single-point mooring. Bureau Veritas confirms final prototype certification in September 2024.",
           "watchpointRefs": [
-            "Published demonstration results: Would change the technical-readiness assessment of SATH technology.",
-            "Follow-on commercial project using SATH: Would show whether the demonstrator is translating into scale-up."
+            "Measured second-phase production and operational performance"
           ]
         },
         {
           "area": "Procurement",
           "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "boundary": "Windstaller documents completed towing, mooring connection and dynamic cable installation. Saitec and Kumagai Gumi frame the new scope as engineering research, serial construction studies and future decommissioning methods.",
+          "watchpointRefs": [
+            "End-of-test extension, transfer or decommissioning notice"
+          ]
         },
         {
           "area": "Financing / FID",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "Saitec describes Kansai as strategic partner and co-investor and Kumagai as a research partner. Neither describes a separate financial close or ownership transfer.",
           "watchpointRefs": []
         },
         {
@@ -2918,11 +2934,20 @@
             {
               "kind": "timeline_event",
               "key": "demosath-installation-completed-2023"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "demosath-operation"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "Kumagai Gumi confirmed in November 2026 that DemoSATH’s second research phase is planned to run through 2027 with Saitec and Kansai."
             }
           ],
-          "boundary": null,
+          "boundary": "Windstaller announced completed installation in August 2023. RWE announced grid supply on 18 September 2023, and Kumagai confirms the extended second phase in its 17 November 2026 release. Final disposition after the extended programme is unknown.",
           "watchpointRefs": [
-            "End-of-test, life-extension, or decommissioning decision: Would define the next lifecycle state."
+            "Measured second-phase production and operational performance",
+            "End-of-test extension, transfer or decommissioning notice"
           ]
         }
       ],
@@ -3057,6 +3082,125 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. Windstaller describes tow-out, hook-up and dynamic cable installation completed by its August 2023 announcement. RWE reported grid supply on 18 September 2023.",
           "limitations": "Post-demonstration disposition, energy sale terms and detailed investment records remain unverified."
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8",
+          "date": "2026-12-21",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase8-db",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "31 May 2018 declaration includes DemoSATH as an expected first prototype at the test site and sets environmental safeguards."
+            },
+            {
+              "sourceId": "src-project-phase8-ds",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Site operator confirms the 2 MW test agreement and reports the Ministry's April 2019 site-level authorization for floating wind."
+            },
+            {
+              "sourceId": "src-project-phase8-dk",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Japanese partner confirms entry and the extension through 2027 by Saitec and Kansai, with research and operations data analysis."
+            },
+            {
+              "sourceId": "src-project-phase8-dv",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Certifier confirms final prototype certification and its scope."
+            },
+            {
+              "sourceId": "src-saitec-demosath-phase-two-2026",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Saitec identifies the phase-one partners, phase-two partners and 2027 operational extension."
+            },
+            {
+              "sourceId": "src-project-phase2-demo-rwe",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "The RWE announcement dated 18 September 2023 reports delivery to the Spanish grid following offshore installation."
+            },
+            {
+              "sourceId": "src-project-phase2-demo",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Windstaller dates its completed installation announcement to 18 August 2023."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The original environmental declaration identifies BiMEP's floating-wind research scope and the initial two-year operating plan. BiMEP documents the subsequent site authorization and prototype agreement. The partners’ extension through 2027 is verified as a programme decision. The corresponding regulatory instrument remains unverified.",
+              "sourceIds": [
+                "src-project-phase8-db",
+                "src-project-phase8-ds",
+                "src-project-phase8-dk"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "RWE confirms grid supply beginning in 2023. The 2018 environmental declaration records an original non-commercial test basis. Current sale terms, administered support or a PPA were not verified.",
+              "sourceIds": [
+                "src-project-phase8-db",
+                "src-project-phase2-demo-rwe"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "Saitec identifies the 2 MW SATH concrete floating platform at 85 m water depth and a single-point mooring. Bureau Veritas confirms final prototype certification in September 2024.",
+              "sourceIds": [
+                "src-saitec-demosath-phase-two-2026",
+                "src-project-phase8-dv"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Windstaller documents completed towing, mooring connection and dynamic cable installation. Saitec and Kumagai Gumi frame the new scope as engineering research, serial construction studies and future decommissioning methods.",
+              "sourceIds": [
+                "src-project-phase2-demo",
+                "src-project-phase8-dk",
+                "src-saitec-demosath-phase-two-2026"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Saitec describes Kansai as strategic partner and co-investor and Kumagai as a research partner. Neither describes a separate financial close or ownership transfer.",
+              "sourceIds": [
+                "src-saitec-demosath-phase-two-2026",
+                "src-project-phase8-dk"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "Windstaller announced completed installation in August 2023. RWE announced grid supply on 18 September 2023, and Kumagai confirms the extended second phase in its 17 November 2026 release. Final disposition after the extended programme is unknown.",
+              "sourceIds": [
+                "src-project-phase2-demo",
+                "src-project-phase2-demo-rwe",
+                "src-project-phase8-dk"
+              ]
+            }
+          ],
+          "summary": "DemoSATH remains an operational 2 MW research demonstrator at BiMEP. Saitec and Kansai say testing continues through 2027 with Kumagai Gumi joining the second phase. The regulator record underlying the extended test term has not been independently verified.",
+          "limitations": "The Spanish environmental declaration records the original experimental, two-year basis. The site operator confirms site-level authorization, and the partners confirm the second phase through 2027. A standalone regulator decision or formal extension instrument covering the changed term was not located. The extension's end date, current tariff or sale terms, project debt and final disposition are also unverified."
         }
       ],
       "changes": [
@@ -3101,6 +3245,283 @@
           "sourceIds": [
             "src-project-phase2-demo"
           ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-1",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "developerOwnerText",
+          "before": "Saitec Offshore Technologies, RWE and Kansai Electric Power project partnership",
+          "after": "Saitec Offshore Technologies, Kansai Electric Power and Kumagai Gumi (second-phase participants)",
+          "rationale": "The participant roster describes programme roles, without establishing equity. RWE is documented in Phase 1.",
+          "sourceIds": [
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dk"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-2",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Timeline: RWE announced supply to the Spanish grid",
+          "before": "2023-09 — Operation began — DemoSATH entered operation at BiMEP.",
+          "after": "2023-09-18 — RWE announced supply to the Spanish grid — RWE published its commissioning and grid-supply announcement on 18 September. Offshore installation had been separately reported in August.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase2-demo-rwe"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-3",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "Timeline: Final prototype certification announced",
+          "before": "Not recorded",
+          "after": "2024-09-26 — Final prototype certification announced — Bureau Veritas announced certification of the demonstrator. Regulatory permission for an extended trial is a separate issue.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-dv"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-4",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Timeline: Kumagai Gumi confirmed participation in Phase 2",
+          "before": "2026 — DemoSATH enters phase two — Saitec reports continued research operation through 2027, with Kansai continuing and Kumagai Gumi joining.",
+          "after": "2026-11-17 — Kumagai Gumi confirmed participation in Phase 2 — The new partner’s November release confirms participation and a programme extended through 2027 by Saitec and Kansai. This date identifies the announcement, not the date of regulatory permission.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-dk",
+            "src-saitec-demosath-phase-two-2026"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-5",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: RWE",
+          "before": "Project partner",
+          "after": "First-phase development and operating partner. Saitec identifies Kansai and Kumagai Gumi as its second-phase collaborators. A change in shareholding has not been verified.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dk"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-6",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: Kansai Electric Power",
+          "before": "Project partner",
+          "after": "Strategic co-investor in Phase 1 and continuing research partner in Phase 2.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dk"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-7",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "BiMEP confirms that Spain’s Ministry authorised floating wind testing at the site in April 2019. The original environmental declaration described an experimental test plan for up to two years.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-db",
+            "src-project-phase8-ds"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-8",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "Bureau Veritas announced its final DemoSATH prototype certification on 26 September 2024.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-dv"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-9",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "Kumagai Gumi confirmed in November 2026 that DemoSATH’s second research phase is planned to run through 2027 with Saitec and Kansai.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-dk",
+            "src-saitec-demosath-phase-two-2026"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-10",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Operational 2 MW SATH technology demonstrator at BiMEP. Saitec reports a second research phase with Kansai continuing and Kumagai Gumi joining, with operation extended through 2027.",
+          "after": "DemoSATH remains an operational 2 MW research demonstrator at BiMEP. Saitec and Kansai say testing continues through 2027 with Kumagai Gumi joining the second phase. The regulator record underlying the extended test term has not been independently verified.",
+          "rationale": "Distinguish current stage from outstanding approvals and commitments.",
+          "sourceIds": [
+            "src-project-phase8-db",
+            "src-project-phase8-ds",
+            "src-project-phase8-dk",
+            "src-project-phase2-demo-rwe",
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dv",
+            "src-project-phase2-demo"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-11",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Investment and financing assessment",
+          "before": "FID not verified. The dataset verifies operation of the demonstrator, but does not include a standalone FID or financial-close source.",
+          "after": "FID not verified. Kansai’s role as a strategic partner and co-investor is documented. Separate project investment approval, financing terms and financial close are unverified.",
+          "rationale": "Document the public evidence boundary for investment and finance.",
+          "sourceIds": [
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dk"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-12",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "Published demonstration results: Would change the technical-readiness assessment of SATH technology. Follow-on commercial project using SATH: Would show whether the demonstrator is translating into scale-up. End-of-test, life-extension, or decommissioning decision: Would define the next lifecycle state.",
+          "after": "Regulator or site publication of the test-period extension terms Measured second-phase production and operational performance End-of-test extension, transfer or decommissioning notice",
+          "rationale": "Identify the disclosures that would materially change the assessment.",
+          "sourceIds": [
+            "src-project-phase8-db",
+            "src-project-phase8-ds",
+            "src-project-phase8-dk",
+            "src-saitec-demosath-phase-two-2026"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-13",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: The demonstrator is operating at BiMEP.",
+          "after": "Permitting - ACTIVE: The original environmental declaration identifies BiMEP's floating-wind research scope and the initial two-year operating plan. BiMEP documents the subsequent site authorization and prototype agreement. The partners’ extension through 2027 is verified as a programme decision. The corresponding regulatory instrument remains unverified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-db",
+            "src-project-phase8-ds",
+            "src-project-phase8-dk"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-14",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - UNKNOWN: Commercial revenue arrangements are not verified in the dataset.",
+          "after": "Revenue - UNKNOWN: RWE confirms grid supply beginning in 2023. The 2018 environmental declaration records an original non-commercial test basis. Current sale terms, administered support or a PPA were not verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-db",
+            "src-project-phase2-demo-rwe"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-15",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - SECURED: SATH technology, scale, site, and water depth are verified.",
+          "after": "Engineering - SECURED: Saitec identifies the 2 MW SATH concrete floating platform at 85 m water depth and a single-point mooring. Bureau Veritas confirms final prototype certification in September 2024.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dv"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-16",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - SECURED: The single demonstrator has been built and is operating.",
+          "after": "Procurement - SECURED: Windstaller documents completed towing, mooring connection and dynamic cable installation. Saitec and Kumagai Gumi frame the new scope as engineering research, serial construction studies and future decommissioning methods.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase2-demo",
+            "src-project-phase8-dk",
+            "src-saitec-demosath-phase-two-2026"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-17",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - NOT VERIFIED: Saitec describes Kansai as strategic partner and co-investor and Kumagai as a research partner. Neither describes a separate financial close or ownership transfer.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-saitec-demosath-phase-two-2026",
+            "src-project-phase8-dk"
+          ]
+        },
+        {
+          "id": "demosath-review-2026-12-21-phase-8-change-18",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "demosath-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - SECURED: Operation since September 2023 is verified.",
+          "after": "Execution - SECURED: Windstaller announced completed installation in August 2023. RWE announced grid supply on 18 September 2023, and Kumagai confirms the extended second phase in its 17 November 2026 release. Final disposition after the extended programme is unknown.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase2-demo",
+            "src-project-phase2-demo-rwe",
+            "src-project-phase8-dk"
+          ]
         }
       ]
     },
@@ -3113,10 +3534,24 @@
             {
               "kind": "confirmed_fact",
               "key": "The project source records offshore consents as approved."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "pentland-consent"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "pentland-consent-variation-2024"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "pentland-consent-variation-2026"
             }
           ],
-          "boundary": null,
-          "watchpointRefs": []
+          "boundary": "The original 28 June 2023 consent was varied on 3 April 2024 and 18 September 2026. Array licence MD-00011615 and transmission licence MD-00012457, both issued 18 September, each require written pre-commencement approvals. The anchor trial has its own licence. Complete condition discharge was not verified.",
+          "watchpointRefs": [
+            "Final turbine layout and written condition discharges"
+          ]
         },
         {
           "area": "Revenue",
@@ -3126,10 +3561,8 @@
               "key": "Stiesdal source records a CfD award and TetraSub as selected foundation technology."
             }
           ],
-          "boundary": null,
-          "watchpointRefs": [
-            "Updated COD or CfD delivery milestone: Would change the schedule-risk assessment."
-          ]
+          "boundary": "AR7 lists 92.5 MW across two phases with 2029/30 as the first delivery year. The developer’s approximately 100 MW project envelope is a separate figure.",
+          "watchpointRefs": []
         },
         {
           "area": "Engineering",
@@ -3137,17 +3570,28 @@
             {
               "kind": "confirmed_fact",
               "key": "Stiesdal source records a CfD award and TetraSub as selected foundation technology."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "pentland-anchor-engineering-2026"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The September 2026 variation allows either five or six turbines in three design scenarios. Subsea Micropiles separately names anchor engineering and site investigation as agreed work."
             }
           ],
-          "boundary": null,
-          "watchpointRefs": []
+          "boundary": "The 2026 variation permits three scenarios using five or six turbines and identifies optional rotor diameters and clearances. Stiesdal confirms TetraSub selection. Final OEM, rating and design selection were not verified.",
+          "watchpointRefs": [
+            "Final turbine layout and written condition discharges",
+            "Anchor trial results and firm array delivery awards"
+          ]
         },
         {
           "area": "Procurement",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "An agreement signed 28 September 2026 covers anchor engineering and site investigation with Subsea Micropiles. It does not establish an array-wide installation notice to proceed or awards for all main supply packages.",
           "watchpointRefs": [
-            "Major turbine, floater, cable, mooring, or EPCI awards: Would strengthen the delivery-chain assessment."
+            "Anchor trial results and firm array delivery awards"
           ]
         },
         {
@@ -3156,19 +3600,33 @@
             {
               "kind": "timeline_event",
               "key": "pentland-development-capital-2025"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "pentland-hexicon-sale-agreement"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The 18 December developer and investor releases document a minority interest agreement with TODA Offshore UK as well as CI V’s agreement to acquire Hexicon’s interest. They do not establish construction financial close."
             }
           ],
-          "boundary": null,
+          "boundary": "The November 2025 investment was development-stage. In December CI V agreed to acquire the remaining Hexicon interest and sell a minority interest to TODA Offshore UK. Highland Wind describes progression towards FID. Final transaction closing, construction FID and financial close were not independently confirmed.",
           "watchpointRefs": [
-            "FID or financial close: Would convert Pentland from pre-FID into a committed construction case."
+            "Completion of the Hexicon and TODA share transactions and published ownership update",
+            "Construction FID, financial close and notice to proceed"
           ]
         },
         {
           "area": "Execution",
-          "recordRefs": [],
-          "boundary": null,
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "The Marine Directorate lists a distinct micro-pile anchor trial licence 00012570. The trial permission is separate from array construction."
+            }
+          ],
+          "boundary": "A dedicated anchor trial licence and development engineering are recorded separately from array works. Array fabrication, offshore construction and operation were not verified.",
           "watchpointRefs": [
-            "Construction or fabrication start: Would show execution has begun."
+            "Construction FID, financial close and notice to proceed"
           ]
         }
       ],
@@ -3291,6 +3749,169 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. The National Wealth Fund confirms public investment in development with Great British Energy and the Scottish National Investment Bank. This does not establish a construction financing close or FID.",
           "limitations": "Verify advancement from development investment to construction funding, firm contracts and notices to proceed."
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "date": "2026-12-21",
+          "outcome": "completed",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase8-p0",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Original Seven-turbine Section 36 decision, independently of associated marine licences."
+            },
+            {
+              "sourceId": "src-project-phase8-p4",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Earlier variation reduced the design from seven to six turbines and extended the operating design life."
+            },
+            {
+              "sourceId": "src-project-phase8-p6",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Signed variation describes five- and six-turbine alternatives and separately considered array and transmission licence amendments."
+            },
+            {
+              "sourceId": "src-project-phase8-pd",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Index separates array, transmission and the dedicated micro-pile anchor trial licence 00012570."
+            },
+            {
+              "sourceId": "src-project-phase8-pm",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "The parties signed on 28 September. Public scope includes anchor engineering and site investigation, with no full-array installation notice to proceed."
+            },
+            {
+              "sourceId": "src-project-phase8-px",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Agreement with CI V and consideration payable against milestones no later than Financial Close. The release announces signing and does not provide an independently verified completion date."
+            },
+            {
+              "sourceId": "src-project-phase8-pa",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Signed array licence issued 18 September and valid from 19 September 2026. Requires written Construction Programme approval before commencement."
+            },
+            {
+              "sourceId": "src-project-phase8-pe",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Separate signed transmission licence includes its own pre-commencement conditions."
+            },
+            {
+              "sourceId": "src-project-phase8-pt",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "The developer confirms agreements covering the Hexicon interest and a minority sale to TODA Offshore UK. It describes the project as progressing toward FID."
+            },
+            {
+              "sourceId": "src-project-phase8-pj",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "TODA’s Japanese notice confirms agreement to acquire Highland Wind shares, CIP fund majority and ongoing COP-led development."
+            },
+            {
+              "sourceId": "src-uk-cfd-ar7-results-2026",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Official AR7 register gives 92.5 MW across two phases, with first delivery year 2029/30."
+            },
+            {
+              "sourceId": "src-project-phase2-pent",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "The National Wealth Fund describes 2025 commitments as development-stage investment."
+            },
+            {
+              "sourceId": "src-stiesdal-pentland",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Foundation provider identifies TetraSub selection."
+            },
+            {
+              "sourceId": "src-pentland-home",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Developer describes a project of up to 100 MW."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The original 28 June 2023 consent was varied on 3 April 2024 and 18 September 2026. Array licence MD-00011615 and transmission licence MD-00012457, both issued 18 September, each require written pre-commencement approvals. The anchor trial has its own licence. Complete condition discharge was not verified.",
+              "sourceIds": [
+                "src-project-phase8-p0",
+                "src-project-phase8-p4",
+                "src-project-phase8-p6",
+                "src-project-phase8-pd",
+                "src-project-phase8-pa",
+                "src-project-phase8-pe"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "AR7 lists 92.5 MW across two phases with 2029/30 as the first delivery year. The developer’s approximately 100 MW project envelope is a separate figure.",
+              "sourceIds": [
+                "src-uk-cfd-ar7-results-2026",
+                "src-pentland-home"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The 2026 variation permits three scenarios using five or six turbines and identifies optional rotor diameters and clearances. Stiesdal confirms TetraSub selection. Final OEM, rating and design selection were not verified.",
+              "sourceIds": [
+                "src-project-phase8-p6",
+                "src-stiesdal-pentland"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "An agreement signed 28 September 2026 covers anchor engineering and site investigation with Subsea Micropiles. It does not establish an array-wide installation notice to proceed or awards for all main supply packages.",
+              "sourceIds": [
+                "src-project-phase8-pm"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The November 2025 investment was development-stage. In December CI V agreed to acquire the remaining Hexicon interest and sell a minority interest to TODA Offshore UK. Highland Wind describes progression towards FID. Final transaction closing, construction FID and financial close were not independently confirmed.",
+              "sourceIds": [
+                "src-project-phase2-pent",
+                "src-project-phase8-px",
+                "src-project-phase8-pt",
+                "src-project-phase8-pj"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "A dedicated anchor trial licence and development engineering are recorded separately from array works. Array fabrication, offshore construction and operation were not verified.",
+              "sourceIds": [
+                "src-project-phase8-pd",
+                "src-project-phase8-pm"
+              ]
+            }
+          ],
+          "summary": "Pentland is an active pre-construction development of up to about 100 MW. Its AR7 CfD award covers 92.5 MW. A 2026 consent variation permits five- or six-turbine design scenarios, and the project has an anchor engineering and investigation agreement. FID, construction financial close and an array notice to proceed remain unverified.",
+          "limitations": "Consent variations and engineering agreements do not discharge all conditions. The final five- or six-unit design, project procurement and construction notice, construction funding and FID are unverified. The developers and counterparties confirm the Hexicon and TODA agreements. Transfer completion and the resulting cap table were not independently confirmed."
         }
       ],
       "changes": [
@@ -3321,6 +3942,346 @@
           "sourceIds": [
             "src-project-phase2-pent"
           ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-1",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "capacityMw",
+          "before": "92.5",
+          "after": "100",
+          "rationale": "Rounded project envelope. The AR7 CfD applies to 92.5 MW across two phases.",
+          "sourceIds": [
+            "src-project-phase8-pt",
+            "src-project-phase8-pj"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-2",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Revenue",
+          "target": "Project and revenue capacity scopes",
+          "before": "Pentland is listed at 92.5 MW in the current project source set.",
+          "after": "The AR7 award covers 92.5 MW in two phases. Pentland’s developer identifies an approximately 100 MW project envelope.",
+          "rationale": "Preserve the award figure and distinguish its scope.",
+          "sourceIds": [
+            "src-uk-cfd-ar7-results-2026",
+            "src-pentland-home"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-3",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Timeline: Original offshore Section 36 consent issued",
+          "before": "2023-06 — Offshore consents approved — Scottish Ministers approved offshore consents for Pentland.",
+          "after": "2023-06-28 — Original offshore Section 36 consent issued — The Scottish Ministers approved the original generating station. The 2024 and 2026 variations are separate instruments.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-p0"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-4",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Timeline: First offshore consent variation issued",
+          "before": "Not recorded",
+          "after": "2024-04-03 — First offshore consent variation issued — The Scottish Ministers varied the consent from seven to six turbines and extended the assessed operating life.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-p4"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-5",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Timeline: Offshore design consent varied",
+          "before": "Not recorded",
+          "after": "2026-09-18 — Offshore design consent varied — The consent now provides five- and six-turbine design alternatives, with separately considered offshore generation and transmission licence amendments.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-p6",
+            "src-project-phase8-pd"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-6",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "Timeline: Anchor engineering agreement signed",
+          "before": "Not recorded",
+          "after": "2026-09-28 — Anchor engineering agreement signed — Subsea Micropiles dates signing to 28 September in its 5 October announcement. The collaboration begins with anchor engineering and site investigations.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-pm"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-7",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Timeline: Pentland ownership agreements announced",
+          "before": "Not recorded",
+          "after": "2026-12-18 — Pentland ownership agreements announced — CI V agreed to acquire the remaining Hexicon interest and to sell a minority stake to TODA Offshore UK. Final transfer dates were not independently verified.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-px",
+            "src-project-phase8-pt",
+            "src-project-phase8-pj"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-8",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: Copenhagen Infrastructure Partners",
+          "before": "Majority-owned by a CIP-managed fund; Hexicon minority shareholder. Fund investment partners are not inferred to hold direct project equity.",
+          "after": "CIP-managed funds remain the majority backer. In December, CI V agreed to acquire Hexicon’s remaining interest and sell a minority interest to TODA Offshore UK. A post-close ownership table was not verified.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase8-pt",
+            "src-project-phase8-pj",
+            "src-project-phase8-px"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-9",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: Hexicon",
+          "before": "Verified project owner / development partner; no equity percentage inferred.",
+          "after": "Minority shareholder in the earlier ownership structure. Its 18 December 2026 filing announced an agreement to sell the remaining interest to CI V. Transfer completion was not independently verified.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase8-px"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-10",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "The September 2026 variation allows either five or six turbines in three design scenarios. Subsea Micropiles separately names anchor engineering and site investigation as agreed work.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-p6",
+            "src-project-phase8-pm"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-11",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "The Marine Directorate lists a distinct micro-pile anchor trial licence 00012570. The trial permission is separate from array construction.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-pd"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-12",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "The 18 December developer and investor releases document a minority interest agreement with TODA Offshore UK as well as CI V’s agreement to acquire Hexicon’s interest. They do not establish construction financial close.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-pt",
+            "src-project-phase8-pj",
+            "src-project-phase8-px"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-13",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Active pre-FID project. Pentland has offshore consents and a CfD award, with TetraSub selected as the floating foundation technology, but no public FID, financial close, construction start, or major EPCI chain is verified in the dataset.",
+          "after": "Pentland is an active pre-construction development of up to about 100 MW. Its AR7 CfD award covers 92.5 MW. A 2026 consent variation permits five- or six-turbine design scenarios, and the project has an anchor engineering and investigation agreement. FID, construction financial close and an array notice to proceed remain unverified.",
+          "rationale": "Distinguish current stage from outstanding approvals and commitments.",
+          "sourceIds": [
+            "src-project-phase8-p0",
+            "src-project-phase8-p4",
+            "src-project-phase8-p6",
+            "src-project-phase8-pd",
+            "src-project-phase8-pa",
+            "src-project-phase8-pe",
+            "src-uk-cfd-ar7-results-2026",
+            "src-pentland-home",
+            "src-stiesdal-pentland",
+            "src-project-phase8-pm",
+            "src-project-phase2-pent",
+            "src-project-phase8-px",
+            "src-project-phase8-pt",
+            "src-project-phase8-pj"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-14",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Investment and financing assessment",
+          "before": "FID not verified. Consent, CfD support, and foundation-technology selection are material de-risking milestones but do not prove FID or financial close.",
+          "after": "FID not verified. The November 2025 public investment was for development. Hexicon’s December 2026 sale agreement refers to a future financial-close milestone and supplies no construction financing confirmation.",
+          "rationale": "Document the public evidence boundary for investment and finance.",
+          "sourceIds": [
+            "src-project-phase2-pent",
+            "src-project-phase8-px",
+            "src-project-phase8-pt",
+            "src-project-phase8-pj"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-15",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "FID or financial close: Would convert Pentland from pre-FID into a committed construction case. Major turbine, floater, cable, mooring, or EPCI awards: Would strengthen the delivery-chain assessment. Construction or fabrication start: Would show execution has begun. Updated COD or CfD delivery milestone: Would change the schedule-risk assessment.",
+          "after": "Final turbine layout and written condition discharges Anchor trial results and firm array delivery awards Completion of the Hexicon and TODA share transactions and published ownership update Construction FID, financial close and notice to proceed",
+          "rationale": "Identify the disclosures that would materially change the assessment.",
+          "sourceIds": [
+            "src-project-phase8-p0",
+            "src-project-phase8-p4",
+            "src-project-phase8-p6",
+            "src-project-phase8-pd",
+            "src-project-phase8-pa",
+            "src-project-phase8-pe",
+            "src-project-phase2-pent",
+            "src-project-phase8-px",
+            "src-project-phase8-pt",
+            "src-project-phase8-pj"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-16",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: Offshore consents are approved.",
+          "after": "Permitting - SECURED: The original 28 June 2023 consent was varied on 3 April 2024 and 18 September 2026. Array licence MD-00011615 and transmission licence MD-00012457, both issued 18 September, each require written pre-commencement approvals. The anchor trial has its own licence. Complete condition discharge was not verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-p0",
+            "src-project-phase8-p4",
+            "src-project-phase8-p6",
+            "src-project-phase8-pd",
+            "src-project-phase8-pa",
+            "src-project-phase8-pe"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-17",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - SECURED: CfD award is source-backed in the current dataset.",
+          "after": "Revenue - SECURED: AR7 lists 92.5 MW across two phases with 2029/30 as the first delivery year. The developer’s approximately 100 MW project envelope is a separate figure.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-uk-cfd-ar7-results-2026",
+            "src-pentland-home"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-18",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - ACTIVE: TetraSub selection is verified; detailed delivery engineering remains to be evidenced.",
+          "after": "Engineering - ACTIVE: The 2026 variation permits three scenarios using five or six turbines and identifies optional rotor diameters and clearances. Stiesdal confirms TetraSub selection. Final OEM, rating and design selection were not verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-p6",
+            "src-stiesdal-pentland"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-19",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - NOT VERIFIED: Major turbine, cable, mooring, and EPCI awards are not verified.",
+          "after": "Procurement - ACTIVE: An agreement signed 28 September 2026 covers anchor engineering and site investigation with Subsea Micropiles. It does not establish an array-wide installation notice to proceed or awards for all main supply packages.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-pm"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-20",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - ACTIVE: UK public institutions confirmed development-stage investment in November 2025. Construction financial close and FID are unverified.",
+          "after": "Financing / FID - ACTIVE: The November 2025 investment was development-stage. In December CI V agreed to acquire the remaining Hexicon interest and sell a minority interest to TODA Offshore UK. Highland Wind describes progression towards FID. Final transaction closing, construction FID and financial close were not independently confirmed.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase2-pent",
+            "src-project-phase8-px",
+            "src-project-phase8-pt",
+            "src-project-phase8-pj"
+          ]
+        },
+        {
+          "id": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8-change-21",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "pentland-floating-offshore-wind-farm-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - NOT STARTED: No construction or fabrication start is verified.",
+          "after": "Execution - NOT VERIFIED: A dedicated anchor trial licence and development engineering are recorded separately from array works. Array fabrication, offshore construction and operation were not verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-pd",
+            "src-project-phase8-pm"
+          ]
         }
       ]
     },
@@ -3333,10 +4294,24 @@
             {
               "kind": "confirmed_fact",
               "key": "Welsh Government granted consent for a 100 MW floating wind project off Pembrokeshire."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "erebus-nrw-marine-licence"
+            },
+            {
+              "kind": "timeline_event",
+              "key": "erebus-consent"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "ORML2170 was issued and took effect on 17 February 2023 for Blue Gem Wind Ltd. Section 3 sets distinct pre-commencement obligations."
             }
           ],
-          "boundary": null,
-          "watchpointRefs": []
+          "boundary": "NRW determined ORML2170 on 16 February 2023 and issued it effective 17 February. The Welsh Government announced the separate electricity consent on 13 March. The licence requires pre-commencement plans and notifications. The complete Section 36 conditions and specific written discharges remain unverified. The 27 March statutory notice confirms deemed planning permission for associated onshore transmission and identifies DNS/3251528 and 22/1148/NS.",
+          "watchpointRefs": [
+            "Signed Section 36 decision and written NRW or Welsh Government condition approvals"
+          ]
         },
         {
           "area": "Revenue",
@@ -3346,9 +4321,9 @@
               "key": "The UK AR7 results published on 14 January 2026 list a 100 MW floating wind CfD award for Erebus, with a 2029/30 delivery year."
             }
           ],
-          "boundary": null,
+          "boundary": "The AR7 award is 100 MW for 2029/30. The award establishes contracted-support allocation, without verifying revenue payments, an operational date or construction financing.",
           "watchpointRefs": [
-            "Updated CfD or COD evidence: Would clarify schedule confidence around the 2030 first-power expectation."
+            "Project FID, financial close and notice to proceed"
           ]
         },
         {
@@ -3363,7 +4338,7 @@
               "key": "Principle Power identifies WindFloat technology for Erebus and states a delivery expectation around 2029/30 with first power in 2030."
             }
           ],
-          "boundary": null,
+          "boundary": "ORML2170 permits up to seven semi-submersible units totalling up to 100 MW, with export landfall at West Angle Bay. Principle Power identifies WindFloat. The final turbine model and rating have not been independently confirmed.",
           "watchpointRefs": []
         },
         {
@@ -3372,27 +4347,40 @@
             {
               "kind": "confirmed_fact",
               "key": "The current dataset records Bureau Veritas certification assurance as an announced relationship."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "ERM was appointed for environmental and consenting support, announced 10 November 2026. Blue Gem Wind launched wider early supplier engagement in October."
             }
           ],
-          "boundary": null,
+          "boundary": "Blue Gem Wind’s October procurement strategy invited early supplier engagement. ERM confirmed its environmental and consenting appointment in November. No firm turbine, floater fabrication, cable or installation award was verified.",
           "watchpointRefs": [
-            "Major supplier or EPCI awards: Would turn the delivery chain from announced technology into contracted execution."
+            "Named turbine, floater, cable or installation contracts"
           ]
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
-          "boundary": null,
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "erebus-blue-gem-control"
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "The 11 December confirmation statement records all 202 ordinary shares in Blue Gem Wind Ltd held by Simply Blue Energy Wind Ltd."
+            }
+          ],
+          "boundary": "Companies House records a control change. The government records the CfD award. Neither supplies an investment approval, lender close record or construction notice to proceed.",
           "watchpointRefs": [
-            "FID or financial close: Would determine whether Erebus has become a committed construction project."
+            "Project FID, financial close and notice to proceed"
           ]
         },
         {
           "area": "Execution",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "Developer procurement outreach and the ERM appointment show continued development, while the licence requires notifications and plans before works. No offshore construction start or first power was verified.",
           "watchpointRefs": [
-            "Construction or fabrication start: Would materially change the lifecycle status."
+            "Offshore commencement notification or first power"
           ]
         }
       ],
@@ -3508,6 +4496,142 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. Blue Gem identifies the February 2023 marine licence and the March 2023 Section 36 consent as separate steps.",
           "limitations": "Obtain the operative conditions and latest discharge records. Verify FID and firm construction procurement."
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "date": "2026-12-21",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase8-el",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Determined 16 February and issued/effective 17 February 2023. Covers array and offshore export to West Angle Bay, subject to Section 3 conditions."
+            },
+            {
+              "sourceId": "src-project-phase8-ec",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "PSC filings record TotalEnergies Renewables UK ceasing and Simply Blue Energy Wind becoming the registered person with significant control on 9 June 2026."
+            },
+            {
+              "sourceId": "src-project-phase8-er",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Environmental and consenting consultancy confirms new appointment and earlier EIA and habitats work."
+            },
+            {
+              "sourceId": "src-project-phase8-es",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Developer invites supply-chain engagement for future packages."
+            },
+            {
+              "sourceId": "src-project-phase8-en",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Regulatory notice identifies the marine licensing decision independently of the Welsh Ministers' Electricity Act announcement."
+            },
+            {
+              "sourceId": "src-project-phase8-eg",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Statutory notice confirms grant for up to 100 MW and seven turbines, including deemed planning for onshore works. It identifies register references DNS/3251528 and 22/1148/NS."
+            },
+            {
+              "sourceId": "src-project-phase8-eb",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "The company reports all 202 ordinary shares held by Simply Blue Energy Wind Ltd as of 11 December 2026."
+            },
+            {
+              "sourceId": "src-govwales-erebus-consent",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Welsh Government publicly confirms Section 36 and announcement date."
+            },
+            {
+              "sourceId": "src-principle-erebus",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Design provider describes WindFloat, seven planned turbines and a first-power target. Its description of the former joint venture is superseded by company filings for current control."
+            },
+            {
+              "sourceId": "src-uk-cfd-ar7-results-2026",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "AR7 names Blue Gem Wind and lists 100 MW, one phase and a 2029/30 delivery year."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "NRW determined ORML2170 on 16 February 2023 and issued it effective 17 February. The Welsh Government announced the separate electricity consent on 13 March. The licence requires pre-commencement plans and notifications. The complete Section 36 conditions and specific written discharges remain unverified. The 27 March statutory notice confirms deemed planning permission for associated onshore transmission and identifies DNS/3251528 and 22/1148/NS.",
+              "sourceIds": [
+                "src-project-phase8-el",
+                "src-project-phase8-en",
+                "src-govwales-erebus-consent",
+                "src-project-phase8-eg"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The AR7 award is 100 MW for 2029/30. The award establishes contracted-support allocation, without verifying revenue payments, an operational date or construction financing.",
+              "sourceIds": [
+                "src-uk-cfd-ar7-results-2026"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "ORML2170 permits up to seven semi-submersible units totalling up to 100 MW, with export landfall at West Angle Bay. Principle Power identifies WindFloat. The final turbine model and rating have not been independently confirmed.",
+              "sourceIds": [
+                "src-project-phase8-el",
+                "src-principle-erebus"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "Blue Gem Wind’s October procurement strategy invited early supplier engagement. ERM confirmed its environmental and consenting appointment in November. No firm turbine, floater fabrication, cable or installation award was verified.",
+              "sourceIds": [
+                "src-project-phase8-es",
+                "src-project-phase8-er"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "Companies House records a control change. The government records the CfD award. Neither supplies an investment approval, lender close record or construction notice to proceed.",
+              "sourceIds": [
+                "src-project-phase8-ec",
+                "src-uk-cfd-ar7-results-2026"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "Developer procurement outreach and the ERM appointment show continued development, while the licence requires notifications and plans before works. No offshore construction start or first power was verified.",
+              "sourceIds": [
+                "src-project-phase8-es",
+                "src-project-phase8-er",
+                "src-project-phase8-el"
+              ]
+            }
+          ],
+          "summary": "Erebus is a consented, pre-construction 100 MW floating wind project with an AR7 award. Simply Blue Energy Wind is Blue Gem Wind’s registered controlling party. The owner is progressing procurement and permitting work. Major supply awards, construction FID and financial close remain unverified.",
+          "limitations": "The issued original NRW licence was inspected. The signed Welsh Section 36 decision with its detailed conditions and any relevant pre-commencement discharges were not independently obtained. The 13 March 2023 Welsh Government date is the public announcement. Turbine model selection, firm major awards, construction notice to proceed, FID and financial close are unverified."
         }
       ],
       "changes": [
@@ -3537,6 +4661,313 @@
           "rationale": "Current assessment updated within the inspected public-source scope.",
           "sourceIds": [
             "src-uk-cfd-ar7-results-2026"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-1",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "developerOwnerText",
+          "before": "Blue Gem Wind, a joint venture between TotalEnergies and Simply Blue Energy",
+          "after": "Blue Gem Wind Ltd, wholly owned by Simply Blue Energy Wind Ltd as of 11 December 2026",
+          "rationale": "The December filing reports Simply Blue Energy Wind Ltd holds all 202 ordinary shares. Companies House dates the change in significant control to 9 June.",
+          "sourceIds": [
+            "src-project-phase8-eb",
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-2",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "turbineRatingMw",
+          "before": "14",
+          "after": "Not recorded",
+          "rationale": "The older 14 MW description is a concept, while the provider gives no confirmed turbine rating and the licence establishes a project-wide limit.",
+          "sourceIds": [
+            "src-project-phase8-el",
+            "src-principle-erebus"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-3",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Timeline: NRW marine licence issued",
+          "before": "Not recorded",
+          "after": "2023-02-17 — NRW marine licence issued — ORML2170 was determined on 16 February and issued and effective on 17 February 2023. It covers the array and offshore export corridor.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-el"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-4",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Timeline: Welsh Government announced Section 36 consent",
+          "before": "2023-03-13 — Welsh consent granted — Welsh Government granted consent for Project Erebus.",
+          "after": "2023-03-13 — Welsh Government announced Section 36 consent — The public announcement dated 13 March is distinct from the original signed Electricity Act instrument and from NRW marine licensing.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-govwales-erebus-consent"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-5",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Timeline: Blue Gem Wind change of control recorded",
+          "before": "Not recorded",
+          "after": "2026-06-09 — Blue Gem Wind change of control recorded — TotalEnergies Renewables UK ceased and Simply Blue Energy Wind became the registered person with significant control on 9 June 2026.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-6",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: Blue Gem Wind",
+          "before": "Joint venture project developer",
+          "after": "Active project developer and holder of marine licence ORML2170 under company number 11116383.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase8-el",
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-7",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: TotalEnergies",
+          "before": "Blue Gem Wind joint venture partner",
+          "after": "Historical Blue Gem Wind joint venture partner. TotalEnergies Renewables UK ceased as a person with significant control on 9 June 2026.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-8",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: Simply Blue Energy",
+          "before": "Verified project owner / development partner; no equity percentage inferred.",
+          "after": "Simply Blue Energy Wind Ltd is the registered controlling entity for Blue Gem Wind from 9 June 2026.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-9",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "ORML2170 was issued and took effect on 17 February 2023 for Blue Gem Wind Ltd. Section 3 sets distinct pre-commencement obligations.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-el"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-10",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Procurement",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "ERM was appointed for environmental and consenting support, announced 10 November 2026. Blue Gem Wind launched wider early supplier engagement in October.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-er",
+            "src-project-phase8-es"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-11",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "The 11 December confirmation statement records all 202 ordinary shares in Blue Gem Wind Ltd held by Simply Blue Energy Wind Ltd.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-eb",
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-12",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Active pre-FID project. Erebus has Welsh consent and a 100 MW UK AR7 CfD award. WindFloat technology is identified; FID, financial close, firm major supply awards and construction start remain unverified.",
+          "after": "Erebus is a consented, pre-construction 100 MW floating wind project with an AR7 award. Simply Blue Energy Wind is Blue Gem Wind’s registered controlling party. The owner is progressing procurement and permitting work. Major supply awards, construction FID and financial close remain unverified.",
+          "rationale": "Distinguish current stage from outstanding approvals and commitments.",
+          "sourceIds": [
+            "src-project-phase8-el",
+            "src-project-phase8-en",
+            "src-govwales-erebus-consent",
+            "src-project-phase8-eg",
+            "src-uk-cfd-ar7-results-2026",
+            "src-principle-erebus",
+            "src-project-phase8-es",
+            "src-project-phase8-er",
+            "src-project-phase8-ec"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-13",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Investment and financing assessment",
+          "before": "FID not verified. Consent, a CfD-support claim, certification work, and technology selection do not prove FID or financial close.",
+          "after": "FID not verified. The change in company control and the 100 MW CfD award do not establish construction financing or an approved investment decision.",
+          "rationale": "Document the public evidence boundary for investment and finance.",
+          "sourceIds": [
+            "src-project-phase8-ec",
+            "src-uk-cfd-ar7-results-2026"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-14",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "FID or financial close: Would determine whether Erebus has become a committed construction project. Major supplier or EPCI awards: Would turn the delivery chain from announced technology into contracted execution. Construction or fabrication start: Would materially change the lifecycle status. Updated CfD or COD evidence: Would clarify schedule confidence around the 2030 first-power expectation.",
+          "after": "Signed Section 36 decision and written NRW or Welsh Government condition approvals Named turbine, floater, cable or installation contracts Project FID, financial close and notice to proceed Offshore commencement notification or first power",
+          "rationale": "Identify the disclosures that would materially change the assessment.",
+          "sourceIds": [
+            "src-project-phase8-el",
+            "src-project-phase8-en",
+            "src-govwales-erebus-consent",
+            "src-project-phase8-eg",
+            "src-project-phase8-ec",
+            "src-uk-cfd-ar7-results-2026"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-15",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: Welsh consent is granted.",
+          "after": "Permitting - SECURED: NRW determined ORML2170 on 16 February 2023 and issued it effective 17 February. The Welsh Government announced the separate electricity consent on 13 March. The licence requires pre-commencement plans and notifications. The complete Section 36 conditions and specific written discharges remain unverified. The 27 March statutory notice confirms deemed planning permission for associated onshore transmission and identifies DNS/3251528 and 22/1148/NS.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-el",
+            "src-project-phase8-en",
+            "src-govwales-erebus-consent",
+            "src-project-phase8-eg"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-16",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - SECURED: The dataset includes a source-backed CfD-support milestone.",
+          "after": "Revenue - SECURED: The AR7 award is 100 MW for 2029/30. The award establishes contracted-support allocation, without verifying revenue payments, an operational date or construction financing.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-uk-cfd-ar7-results-2026"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-17",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - ACTIVE: WindFloat technology and certification relationship are identified.",
+          "after": "Engineering - ACTIVE: ORML2170 permits up to seven semi-submersible units totalling up to 100 MW, with export landfall at West Angle Bay. Principle Power identifies WindFloat. The final turbine model and rating have not been independently confirmed.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-el",
+            "src-principle-erebus"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-18",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - NOT VERIFIED: Major turbine, floater, cable, mooring, and EPCI awards are not verified.",
+          "after": "Procurement - ACTIVE: Blue Gem Wind’s October procurement strategy invited early supplier engagement. ERM confirmed its environmental and consenting appointment in November. No firm turbine, floater fabrication, cable or installation award was verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-es",
+            "src-project-phase8-er"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-19",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT VERIFIED: No public FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - NOT VERIFIED: Companies House records a control change. The government records the CfD award. Neither supplies an investment approval, lender close record or construction notice to proceed.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-ec",
+            "src-uk-cfd-ar7-results-2026"
+          ]
+        },
+        {
+          "id": "erebus-floating-wind-farm-review-2026-12-21-phase-8-change-20",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "erebus-floating-wind-farm-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - NOT STARTED: No fabrication, construction, installation, or first-power evidence is verified.",
+          "after": "Execution - NOT VERIFIED: Developer procurement outreach and the ERM appointment show continued development, while the licence requires notifications and plans before works. No offshore construction start or first power was verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-es",
+            "src-project-phase8-er",
+            "src-project-phase8-el"
           ]
         }
       ]
@@ -14966,32 +16397,58 @@
       "areas": [
         {
           "area": "Permitting",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "BW Ideol reports that Hibiki satisfied permitting requirements for its original demonstration. Glocal’s commercial announcement identifies a site in general waters off Kitakyushu."
+            }
+          ],
+          "boundary": "BW Ideol reports demonstration-phase permitting compliance. Glocal and its co-investors confirm later commercial service in general waters off Kitakyushu. The commercial occupation or operating permission, conditions and expiry were not independently verified.",
+          "watchpointRefs": [
+            "Publication of the commercial sea-use or operating permission and term"
+          ]
         },
         {
           "area": "Revenue",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "Hibiki’s operating partners confirmed that electricity is sold to Kyushu Electric Power Transmission and Distribution under Japan’s feed-in tariff."
+            }
+          ],
+          "boundary": "The commercial partners state that all power is sold to Kyushu Electric Power Transmission and Distribution under the Japanese FIT. The tariff rate, term and realised production remain unverified.",
+          "watchpointRefs": [
+            "Measured generation and asset availability under commercial operation"
+          ]
         },
         {
           "area": "Engineering",
-          "recordRefs": [],
-          "boundary": null,
-          "watchpointRefs": []
+          "recordRefs": [
+            {
+              "kind": "confirmed_fact",
+              "key": "METI identifies one 3 MW two-blade turbine on a steel barge. BW Ideol reports an installation depth of 55 m."
+            }
+          ],
+          "boundary": "METI identifies one 3 MW two-blade unit on a steel barge. BW Ideol describes the Damping Pool floater at 55 m depth. The Kitakyushu planning inventory attributes the wind turbine to Aerodyn Engineering.",
+          "watchpointRefs": [
+            "Measured generation and asset availability under commercial operation"
+          ]
         },
         {
           "area": "Procurement",
           "recordRefs": [],
-          "boundary": null,
+          "boundary": "NEDO documents fabrication of the steel barge, and BW Ideol reports design and engineering on behalf of Hitachi Zosen with construction and installation support. Kitakyushu attributes the turbine to Aerodyn. This evidence does not verify a separate turbine manufacturing contract.",
           "watchpointRefs": []
         },
         {
           "area": "Financing / FID",
-          "recordRefs": [],
-          "boundary": null,
+          "recordRefs": [
+            {
+              "kind": "timeline_event",
+              "key": "hibiki-project-company-formation"
+            }
+          ],
+          "boundary": "The joint release names six project investors and describes Glocal taking over the equipment after the NEDO programme. The operator’s profile records incorporation on 8 August 2024. Investment terms, original FID and any standalone close remain undisclosed in the reviewed records.",
           "watchpointRefs": []
         },
         {
@@ -15008,13 +16465,16 @@
             {
               "kind": "confirmed_fact",
               "key": "The joint shareholder announcement records 22 April 2025 as the commercial operation start date, distinct from May 2019 demonstration operation."
+            },
+            {
+              "kind": "timeline_event",
+              "key": "hibiki-nedo-demo-end"
             }
           ],
-          "boundary": null,
+          "boundary": "METI records demonstration operation in May 2019. The operator announcement records the March 2024 end of the NEDO programme and commercial operation on 22 April 2025. BW Ideol separately dates commissioning to 2018, before the demonstration operating milestone.",
           "watchpointRefs": [
-            "Commercial operating-performance results: Would document operation under the new owner after April 2025.",
-            "Published operating-performance results: Would increase the project value as a reference asset.",
-            "Decommissioning or repowering evidence: Would define the next asset-lifecycle state."
+            "Measured generation and asset availability under commercial operation",
+            "Life extension, material retrofit or decommissioning notice"
           ]
         }
       ],
@@ -15155,6 +16615,124 @@
           ],
           "summary": "Targeted follow-up to the existing public-source review. NEDO describes the 3 MW two-blade barge demonstrator and Kitakyushu’s public inventory identifies the Aerodyn turbine. These records concern the demonstrator, not a future full array.",
           "limitations": "Confirm current demonstration or decommissioning status and a standalone investment or financing record if available."
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "date": "2026-12-21",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase8-ho",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Operator and investors report commercial start, six participants, earlier NEDO equipment transfer to Glocal and FIT sales to Kyushu Electric Power Transmission and Distribution."
+            },
+            {
+              "sourceId": "src-project-phase8-hc",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Current operator profile gives HFWP's 8 August 2024 formation and identifies its operating role."
+            },
+            {
+              "sourceId": "src-supply-hibiki-platform",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Platform designer reports original demonstration permitting compliance and inauguration after months at sea."
+            },
+            {
+              "sourceId": "src-project-phase8-hb",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "Designer confirms the installed 3 MW steel Damping Pool barge, water depth and transition to commercial service."
+            },
+            {
+              "sourceId": "src-project-phase8-hm",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Government technical briefing identifies one 3 MW two-blade turbine on a steel barge and May 2019 demonstration start."
+            },
+            {
+              "sourceId": "src-project-phase2-hnd",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "NEDO's Japanese release documents completion of the steel floating foundation."
+            },
+            {
+              "sourceId": "src-project-phase2-hcity",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "Kitakyushu planning material identifies the 3 MW floating unit and Aerodyn Engineering GmbH in its separate wind project inventory."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "BW Ideol reports demonstration-phase permitting compliance. Glocal and its co-investors confirm later commercial service in general waters off Kitakyushu. The commercial occupation or operating permission, conditions and expiry were not independently verified.",
+              "sourceIds": [
+                "src-supply-hibiki-platform",
+                "src-project-phase8-ho"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "The commercial partners state that all power is sold to Kyushu Electric Power Transmission and Distribution under the Japanese FIT. The tariff rate, term and realised production remain unverified.",
+              "sourceIds": [
+                "src-project-phase8-ho"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "METI identifies one 3 MW two-blade unit on a steel barge. BW Ideol describes the Damping Pool floater at 55 m depth. The Kitakyushu planning inventory attributes the wind turbine to Aerodyn Engineering.",
+              "sourceIds": [
+                "src-project-phase8-hm",
+                "src-project-phase8-hb",
+                "src-project-phase2-hcity"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "NEDO documents fabrication of the steel barge, and BW Ideol reports design and engineering on behalf of Hitachi Zosen with construction and installation support. Kitakyushu attributes the turbine to Aerodyn. This evidence does not verify a separate turbine manufacturing contract.",
+              "sourceIds": [
+                "src-project-phase2-hnd",
+                "src-project-phase8-hb",
+                "src-project-phase2-hcity"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "The joint release names six project investors and describes Glocal taking over the equipment after the NEDO programme. The operator’s profile records incorporation on 8 August 2024. Investment terms, original FID and any standalone close remain undisclosed in the reviewed records.",
+              "sourceIds": [
+                "src-project-phase8-ho",
+                "src-project-phase8-hc"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "METI records demonstration operation in May 2019. The operator announcement records the March 2024 end of the NEDO programme and commercial operation on 22 April 2025. BW Ideol separately dates commissioning to 2018, before the demonstration operating milestone.",
+              "sourceIds": [
+                "src-project-phase8-hm",
+                "src-project-phase8-ho",
+                "src-project-phase8-hb"
+              ]
+            }
+          ],
+          "summary": "Hibiki entered commercial operation on 22 April 2025 under Hibiki Floating Wind Power LLC after the NEDO demonstration ended in March 2024. The single 3 MW steel-barge unit sells its electricity under Japan’s feed-in tariff. The public commercial operating announcement does not contain the applicable sea-use or operating permission.",
+          "limitations": "BW Ideol reports that the original demonstrator satisfied its permitting requirements. The project-specific commercial sea-use or operating instrument and its expiry were not located. The commercial announcement confirms FIT sales but does not state tariff tenor, tenure or audited later production. No retirement or decommissioning notice was verified."
         }
       ],
       "changes": [
@@ -15170,6 +16748,264 @@
           "rationale": "The investor announcement distinguishes the demonstration and commercial milestones. Both remain in the timeline.",
           "sourceIds": [
             "src-smfl-mirai-hibiki-commercial-2025"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-1",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "waterDepthM",
+          "before": "about 50",
+          "after": "55",
+          "rationale": "Installed depth reported by the platform designer. The NEDO demonstration concept targeted waters around 50 m or deeper.",
+          "sourceIds": [
+            "src-project-phase8-hb"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-2",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Timeline: NEDO demonstration ended",
+          "before": "Not recorded",
+          "after": "2024-03 — NEDO demonstration ended — The joint operator release dates the research programme end to the end of March 2024. Glocal took over the equipment thereafter.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-ho"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-3",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Timeline: Commercial operating company formed",
+          "before": "Not recorded",
+          "after": "2024-08-08 — Commercial operating company formed — Glocal dates the formation of Hibiki Floating Wind Power LLC to 8 August 2024.",
+          "rationale": "Separate the documented date and scope of each milestone.",
+          "sourceIds": [
+            "src-project-phase8-hc"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-4",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: BW Ideol",
+          "before": "Installed steel Damping Pool barge design.",
+          "after": "Design and engineering for the installed steel Damping Pool barge on behalf of Hitachi Zosen, with support for construction and installation.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase8-hb"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-5",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Company role: Aerodyn",
+          "before": "SCD 3 MW turbine identified in the platform provider presentation; manufacturing contractor not separately verified.",
+          "after": "The Kitakyushu inventory identifies Aerodyn Engineering for the 3 MW turbine. Equipment manufacturing scope was not separately verified.",
+          "rationale": "Clarify scope and status directly from the reviewed disclosure.",
+          "sourceIds": [
+            "src-project-phase2-hcity",
+            "src-project-phase8-hm"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-6",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Revenue",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "Hibiki’s operating partners confirmed that electricity is sold to Kyushu Electric Power Transmission and Distribution under Japan’s feed-in tariff.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-ho"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-7",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "METI identifies one 3 MW two-blade turbine on a steel barge. BW Ideol reports an installation depth of 55 m.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-project-phase8-hm",
+            "src-project-phase8-hb"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-8",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "New verified public evidence",
+          "before": "Not recorded",
+          "after": "BW Ideol reports that Hibiki satisfied permitting requirements for its original demonstration. Glocal’s commercial announcement identifies a site in general waters off Kitakyushu.",
+          "rationale": "Adds the independently inspected scope to the project’s public evidence.",
+          "sourceIds": [
+            "src-supply-hibiki-platform",
+            "src-project-phase8-ho"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-9",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Operational 3 MW Japanese floating wind unit now in commercial operation. The NEDO demonstration term ended in March 2024; Hibiki Floating Wind Power LLC and its six verified investment partners announced commercial operation on 22 April 2025.",
+          "after": "Hibiki entered commercial operation on 22 April 2025 under Hibiki Floating Wind Power LLC after the NEDO demonstration ended in March 2024. The single 3 MW steel-barge unit sells its electricity under Japan’s feed-in tariff. The public commercial operating announcement does not contain the applicable sea-use or operating permission.",
+          "rationale": "Distinguish current stage from outstanding approvals and commitments.",
+          "sourceIds": [
+            "src-supply-hibiki-platform",
+            "src-project-phase8-ho",
+            "src-project-phase8-hm",
+            "src-project-phase8-hb",
+            "src-project-phase2-hcity",
+            "src-project-phase2-hnd",
+            "src-project-phase8-hc"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-10",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Investment and financing assessment",
+          "before": "FID not verified. The dataset verifies demonstration operation start, not a standalone FID or financial-close milestone.",
+          "after": "FID not verified. The six commercial investors and the handover from NEDO are documented. A standalone board investment decision, debt facility or financial close was not verified.",
+          "rationale": "Document the public evidence boundary for investment and finance.",
+          "sourceIds": [
+            "src-project-phase8-ho",
+            "src-project-phase8-hc"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-11",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Project",
+          "target": "Watchpoints",
+          "before": "Commercial operating-performance results: Would document operation under the new owner after April 2025. Published operating-performance results: Would increase the project value as a reference asset. Decommissioning or repowering evidence: Would define the next asset-lifecycle state.",
+          "after": "Publication of the commercial sea-use or operating permission and term Measured generation and asset availability under commercial operation Life extension, material retrofit or decommissioning notice",
+          "rationale": "Identify the disclosures that would materially change the assessment.",
+          "sourceIds": [
+            "src-supply-hibiki-platform",
+            "src-project-phase8-ho",
+            "src-project-phase8-hc"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-12",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Permitting",
+          "target": "Readiness and evidence boundary",
+          "before": "Permitting - SECURED: Demonstration operation start is verified.",
+          "after": "Permitting - NOT VERIFIED: BW Ideol reports demonstration-phase permitting compliance. Glocal and its co-investors confirm later commercial service in general waters off Kitakyushu. The commercial occupation or operating permission, conditions and expiry were not independently verified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-supply-hibiki-platform",
+            "src-project-phase8-ho"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-13",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Revenue",
+          "target": "Readiness and evidence boundary",
+          "before": "Revenue - SECURED: Commercial operation announcement identifies Japanese FIT electricity sales to Kyushu Electric Power Transmission and Distribution.",
+          "after": "Revenue - SECURED: The commercial partners state that all power is sold to Kyushu Electric Power Transmission and Distribution under the Japanese FIT. The tariff rate, term and realised production remain unverified.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-ho"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-14",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Engineering",
+          "target": "Readiness and evidence boundary",
+          "before": "Engineering - SECURED: Demonstration operation start confirms the installed research configuration exists, but detailed configuration is sparse.",
+          "after": "Engineering - SECURED: METI identifies one 3 MW two-blade unit on a steel barge. BW Ideol describes the Damping Pool floater at 55 m depth. The Kitakyushu planning inventory attributes the wind turbine to Aerodyn Engineering.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-hm",
+            "src-project-phase8-hb",
+            "src-project-phase2-hcity"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-15",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Procurement",
+          "target": "Readiness and evidence boundary",
+          "before": "Procurement - SECURED: Execution occurred for the demonstrator, though supplier chain is not fully represented.",
+          "after": "Procurement - SECURED: NEDO documents fabrication of the steel barge, and BW Ideol reports design and engineering on behalf of Hitachi Zosen with construction and installation support. Kitakyushu attributes the turbine to Aerodyn. This evidence does not verify a separate turbine manufacturing contract.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase2-hnd",
+            "src-project-phase8-hb",
+            "src-project-phase2-hcity"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-16",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Financing / FID",
+          "target": "Readiness and evidence boundary",
+          "before": "Financing / FID - NOT VERIFIED: No standalone FID or financial-close source is in the dataset.",
+          "after": "Financing / FID - NOT VERIFIED: The joint release names six project investors and describes Glocal taking over the equipment after the NEDO programme. The operator’s profile records incorporation on 8 August 2024. Investment terms, original FID and any standalone close remain undisclosed in the reviewed records.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-ho",
+            "src-project-phase8-hc"
+          ]
+        },
+        {
+          "id": "hibiki-floating-demonstrator-review-2026-12-21-phase-8-change-17",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "hibiki-floating-demonstrator-review-2026-12-21-phase-8",
+          "area": "Execution",
+          "target": "Readiness and evidence boundary",
+          "before": "Execution - SECURED: Commercial operation started on 22 April 2025 after completion of the NEDO demonstration.",
+          "after": "Execution - SECURED: METI records demonstration operation in May 2019. The operator announcement records the March 2024 end of the NEDO programme and commercial operation on 22 April 2025. BW Ideol separately dates commissioning to 2018, before the demonstration operating milestone.",
+          "rationale": "Reassessment from the inspected sources for this readiness area.",
+          "sourceIds": [
+            "src-project-phase8-hm",
+            "src-project-phase8-ho",
+            "src-project-phase8-hb"
           ]
         }
       ]

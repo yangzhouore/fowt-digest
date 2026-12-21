@@ -1,0 +1,16 @@
+# Haiyou Guanlan public-source review
+
+Reviewed 21 December 2026. **Partial.** The 7.25 MW Wenchang oilfield demonstrator remains operational on the available evidence. This review adds measured generation and a dated mechanical-completion inspection. Three earlier reviews remain in the record.
+
+| Area | Finding |
+| --- | --- |
+| Permitting | The Ministry’s indexed text for Huan Shen [2023] No. 8 identifies a conditional environmental decision dated 30 January 2023, with waste, oil-spill response and cable-laying controls. Direct requests redirect to the Ministry’s not-found page. The January review notice and August 2022 case filing establish project scope. Separate sea-use rights, condition compliance and environmental acceptance remain unverified. |
+| Revenue | Generation supplies the Wenchang offshore oilfield network. External PPA terms, tariff and sale price remain unverified. |
+| Engineering | One 7.25 MW turbine on a semi-submersible platform supplies WC13-2WHPB through a roughly 5 km cable. The Tianjin case study describes reuse of sections of the FPSO's mooring system. The previously recorded Mingyang MySE7.25-158 model is unchanged. |
+| Procurement | COOEC identifies itself as EPCI contractor. The Tianjin case study describes its design, fabrication, installation and commissioning responsibilities. Contract prices and private package terms remain undisclosed. |
+| Financing / FID | CNOOC Limited’s disclosure of 100% interest remains the ownership basis. Separate investment approval, project debt and financial close were not verified. |
+| Execution | Preserve the 6 May 2023 offshore works milestone and 20 May grid-connected generation. COOEC records June completion. The Tianjin catalogue dates CNOOC Limited’s mechanical-completion inspection to 29 June 2023. CNOOC’s ESG report records more than 26 GWh generated in calendar 2025. |
+
+The 29 June inspection concerns mechanical completion. The technical catalogue does not establish regulatory environmental acceptance or contractual handover. The older 22 GWh annual estimate and the measured 2025 result describe different quantities. Keep watching for an accessible signed decision, project-specific use rights, environmental acceptance, newer annual generation and availability, and any material retrofit or retirement.
+
+Sources inspected include the [Ministry’s review notice](https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/202301/t20230116_1013309.shtml), [August case filing](https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/202208/t20220826_992529.shtml), [CNOOC grid announcement](https://www.cnoocltd.com/xwzx/gsxw/2023/202405/t20240524_30151.html), [COOEC EPCI announcement](https://www.cnoocengineering.com/xwzx/gsxw/202410/t20241025_100207.html), [COOEC project register](https://www.cnoocengineering.com/english/ProjectsTop/CleanEnergyTwo/202411/t20241105_100451.html), [Tianjin technical catalogue](https://kxjs.tj.gov.cn/ZWGK4143/TZGG2079/202404/W020240430404621419626.pdf#page=109), and [CNOOC 2025 ESG report](https://www.cnoocltd.com/kcxfz/hjshjgzbg/material/2025ESGcn-A.pdf#page=83). The [Ministry decision URL](https://www.mee.gov.cn/xxgk2018/xxgk/xxgk11/202302/t20230203_1015291.html) supplied indexed text only. Access and review occurred on 21 December 2026.

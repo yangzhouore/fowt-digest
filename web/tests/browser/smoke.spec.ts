@@ -1,4 +1,5 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
+import evidence from "../../data/projects/public-evidence.json";
 import { selectDarkTheme } from "./theme";
 
 // Runtime errors can otherwise leave a readable server-rendered page behind.
@@ -617,6 +618,39 @@ test("language switches to Chinese, persists on navigation, and switches back", 
   await expect(page.getByRole("heading", { name: "Project landscape", exact: true })).toBeVisible();
 });
 
+function projectEvidence(projectId: string) {
+  const record = evidence.projects.find(project => project.projectId === projectId);
+  if (!record?.reviews.length) throw new Error(`Missing review history for ${projectId}`);
+  return record;
+}
+
+async function expectReviewHistory(page: Page, projectId: string) {
+  const reviews = [...projectEvidence(projectId).reviews].sort(
+    (a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id),
+  );
+  const completed = reviews.find(review => review.outcome === "completed");
+  const strip = page.getByRole("complementary", { name: "Assessment review", exact: true });
+  if (completed) {
+    await expect(strip.getByText(/Last completed review/)).toBeVisible();
+    await expect(strip.locator("time")).toHaveText(completed.date);
+  } else {
+    await expect(strip.getByText("Assessment review: not recorded", { exact: true })).toBeVisible();
+    await expect(strip.locator("time")).toHaveCount(0);
+  }
+
+  const history = page.getByRole("region", { name: "Review history & changes" });
+  const headings = history.getByRole("heading", { name: /public-source review/, level: 3 });
+  await expect(headings).toHaveText(reviews.map(review =>
+    `${review.date} · ${review.outcome === "completed" ? "Completed" : "Partial"} public-source review`,
+  ));
+  const entries = history.getByRole("listitem").filter({
+    has: page.getByRole("heading", { level: 3, name: /public-source review/ }),
+  });
+  for (const [index, review] of reviews.entries()) {
+    await expect(entries.nth(index).getByText(review.summary, { exact: true })).toBeVisible();
+  }
+}
+
 test("project evidence links navigate to bounded sources and preserve review date distinctions", async ({ page }) => {
   await page.goto("/projects");
   const project = page.getByRole("article", { name: "Green Volt", exact: true });
@@ -636,24 +670,20 @@ test("project evidence links navigate to bounded sources and preserve review dat
   await page.screenshot({ path: "test-results/project-evidence-desktop.png" });
   await page.getByRole("link", { name: "Review history & changes", exact: true }).click();
   await expect(page).toHaveURL(/#review-history$/);
-  const history = page.getByRole("region", { name: "Review history & changes" });
-  await expect(history.getByRole("heading", { name: /2026-12-10.*Completed public-source review/ })).toBeVisible();
-  await expect(history.getByRole("heading", { name: /2026-10-21.*Completed public-source review/ })).toBeVisible();
+  await expectReviewHistory(page, "green-volt");
   await page.getByText("Recorded changes", { exact: false }).last().click();
   await expect(page.getByText("Before", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("After", { exact: true }).first()).toBeVisible();
 });
 
-test("a partial review preserves the unrecorded completion date and shows public evidence boundaries", async ({ page }) => {
+test("Haiyou Guanlan distinguishes partial history from completion and shows public evidence boundaries", async ({ page }) => {
   await page.goto("/projects/haiyou-guanlan");
-  await expect(page.getByText("Assessment review: not recorded", { exact: true })).toBeVisible();
-  const history = page.getByRole("region", { name: "Review history & changes" });
-  await expect(history.getByRole("heading", { name: /Partial public-source review/ })).toHaveCount(3);
-  await expect(history.getByText(/^CNOOC and its contractor corroborate/)).toBeVisible();
-  await expect(history.getByText(/^Targeted follow-up to the existing public-source review/)).toBeVisible();
+  await expectReviewHistory(page, "haiyou-guanlan");
+  const permitting = projectEvidence("haiyou-guanlan").areas.find(area => area.area === "Permitting");
+  if (!permitting?.boundary) throw new Error("Missing Haiyou Guanlan permitting boundary");
   await page.locator("#evidence-permitting summary").click();
   await expect(page.locator("#evidence-permitting").getByText(/review notice on 16 January 2023/)).toBeVisible();
-  await expect(page.locator("#evidence-permitting details").getByText(/live final text and its conditions could not be independently reopened/)).toBeVisible();
+  await expect(page.locator("#evidence-permitting details").getByText(permitting.boundary, { exact: true })).toBeVisible();
   await page.locator("#evidence-engineering summary").click();
   await expect(page.locator("#evidence-engineering").getByText("Public webpage inspected", { exact: false }).first()).toBeVisible();
 });

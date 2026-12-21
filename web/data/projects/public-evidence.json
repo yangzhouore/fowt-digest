@@ -5574,9 +5574,9 @@
               "key": "The Ministry of Ecology and Environment published a review notice on 16 January 2023 for the Wenchang clean-energy adjustment project covering a 7.25 MW floating turbine and cable to WC13-2WHPB."
             }
           ],
-          "boundary": "The Ministry’s January review notice establishes the exact environmental case and works. The indexed final approval No. 8 is distinct from that notice. The live final text and its conditions could not be independently reopened, and a distinct sea-use or acceptance instrument was not verified.",
+          "boundary": "The indexed Ministry decision Huan Shen [2023] No. 8 is dated 30 January 2023 and records conditional environmental approval. The live original still redirects to a not-found page. Separate sea-use rights and environmental acceptance remain unverified.",
           "watchpointRefs": [
-            "Environmental approval and acceptance record: Would confirm the final conditions and compliance scope for the exact Wenchang case."
+            "Sea-use and environmental acceptance records: Would verify project-specific rights and compliance with Ministry conditions."
           ]
         },
         {
@@ -5636,11 +5636,19 @@
             {
               "kind": "confirmed_fact",
               "key": "A 25 May 2026 public account describes continuing operation and the third anniversary of grid connection. It does not publish measured annual output or availability."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "CNOOC Limited’s 2025 ESG report records more than 26 GWh of generation for Haiyou Guanlan in calendar year 2025."
+            },
+            {
+              "kind": "confirmed_fact",
+              "key": "A Tianjin technical catalogue records that CNOOC Limited’s Engineering Technology Department inspected the project on 29 June 2023 and found it mechanically complete."
             }
           ],
-          "boundary": "CNOOC’s notice carried by SASAC dates cable laying and completion of offshore works to 6 May 2023. CNOOC records grid-connected power on 20 May and COOEC separately lists June completion. The May 2026 anniversary account supports ongoing operating use without establishing aggregate availability.",
+          "boundary": "Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. A Tianjin technical catalogue records a 29 June 2023 owner inspection confirming mechanical completion. CNOOC reported more than 26 GWh generated in 2025.",
           "watchpointRefs": [
-            "Measured annual generation and availability: Would quantify reliability in oilfield service.",
+            "New generation and availability disclosures: Would show whether the 2025 output was sustained.",
             "Major retrofit, retirement or a documented follow-on project: Would clarify lessons from the demonstrator."
           ]
         }
@@ -5917,6 +5925,124 @@
           ],
           "summary": "Haiyou Guanlan is an operational 7.25 MW floating demonstrator supplying the Wenchang oilfield network. Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. The contractor’s June completion record is a separate milestone.",
           "limitations": "The Ministry’s original final environmental approval URL for Huan Shen [2023] No. 8 returned a not-found page. Its indexed excerpt identifies the decision, but the live original, full conditions, and final acceptance or discharge were not independently verified. The project-specific sea-use approval was not located. The contractor gives a completion month but no separate acceptance certificate. Await a retrievable official decision or reference copy, any environmental acceptance or sea-use record, and measured operating results. No public project-level FID or financing instrument was verified."
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-21",
+          "date": "2026-12-21",
+          "outcome": "partial",
+          "scope": [
+            "Permitting",
+            "Revenue",
+            "Engineering",
+            "Procurement",
+            "Financing / FID",
+            "Execution"
+          ],
+          "coverage": [
+            "Current assessment",
+            "FID",
+            "Timeline",
+            "Roles",
+            "Watchpoints"
+          ],
+          "sources": [
+            {
+              "sourceId": "src-project-phase7-guan-decision",
+              "accessedDate": "2026-12-21",
+              "material": "unavailable",
+              "finding": "The indexed Ministry decision Huan Shen [2023] No. 8 is dated 30 January 2023 and records conditional environmental approval. The live original still redirects to a not-found page. Separate sea-use rights and environmental acceptance remain unverified."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-eia",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "The 16 January 2023 review notice describes a 7.25 MW turbine and about 5 km of cable to WC13-2WHPB. It precedes the final decision."
+            },
+            {
+              "sourceId": "src-project-phase7-guan-cn-first",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "CNOOC Limited reports a 100% interest. No separate public project investment decision or financial close was verified."
+            },
+            {
+              "sourceId": "src-supply-guanlan-epci",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "COOEC identifies itself as EPCI contractor and describes the floating foundation and dynamic cable."
+            },
+            {
+              "sourceId": "src-cnooc-engineering-guanlan",
+              "accessedDate": "2026-12-21",
+              "material": "public_webpage",
+              "finding": "COOEC lists completion in June 2023 with no specific day."
+            },
+            {
+              "sourceId": "src-guanlan-tianjin-technical-catalogue",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "A Tianjin technical catalogue records that CNOOC Limited’s Engineering Technology Department inspected the project on 29 June 2023 and found it mechanically complete."
+            },
+            {
+              "sourceId": "src-guanlan-cnooc-esg-2025",
+              "accessedDate": "2026-12-21",
+              "material": "public_document",
+              "finding": "CNOOC Limited’s 2025 ESG report records more than 26 GWh of generation for Haiyou Guanlan in calendar year 2025."
+            }
+          ],
+          "findings": [
+            {
+              "area": "Permitting",
+              "note": "The Ministry notice establishes the proposed works. The indexed approval text is recorded separately under unavailable sources. Sea-use rights and environmental acceptance remain unverified.",
+              "sourceIds": [
+                "src-project-phase7-guan-eia"
+              ]
+            },
+            {
+              "area": "Revenue",
+              "note": "Power serves the Wenchang oilfield network. No external PPA, tariff or sale price was verified.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-first",
+                "src-guanlan-cnooc-esg-2025"
+              ]
+            },
+            {
+              "area": "Engineering",
+              "note": "The owner, Ministry notice and contractor identify the 7.25 MW semi-submersible unit and roughly 5 km cable to WC13-2WHPB. The previously documented turbine model is unchanged.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-first",
+                "src-project-phase7-guan-eia",
+                "src-supply-guanlan-epci"
+              ]
+            },
+            {
+              "area": "Procurement",
+              "note": "COOEC confirms its EPCI role and the Tianjin case study substantiates design, fabrication, installation and commissioning scope. Private package terms remain undisclosed.",
+              "sourceIds": [
+                "src-supply-guanlan-epci",
+                "src-guanlan-tianjin-technical-catalogue",
+                "src-cnooc-engineering-guanlan"
+              ]
+            },
+            {
+              "area": "Financing / FID",
+              "note": "CNOOC Limited reports a 100% interest. No separate public project investment decision or financial close was verified.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-first"
+              ]
+            },
+            {
+              "area": "Execution",
+              "note": "The 20 May 2023 grid announcement preceded the 29 June mechanical inspection. CNOOC reported more than 26 GWh generated in 2025.",
+              "sourceIds": [
+                "src-project-phase7-guan-cn-first",
+                "src-cnooc-engineering-guanlan",
+                "src-guanlan-tianjin-technical-catalogue",
+                "src-guanlan-cnooc-esg-2025"
+              ]
+            }
+          ],
+          "summary": "Haiyou Guanlan remains an operational 7.25 MW demonstrator supplying the Wenchang oilfield network. CNOOC reported more than 26 GWh generated in 2025, and a Tianjin technical catalogue dates the owner’s mechanical completion inspection to 29 June 2023.",
+          "limitations": "The approval’s original link still redirects to a not-found page. The indexed official text provides the date and conditions, while the review notice confirms project scope. Separate sea-use rights, environmental acceptance and condition compliance were not verified. The mechanical inspection does not establish regulatory acceptance or contractual handover. Project-level FID, financial close and commercial terms remain unverified."
         }
       ],
       "changes": [
@@ -6141,6 +6267,80 @@
             "src-project-phase7-guan-cn-works",
             "src-project-phase7-guan-cn-first",
             "src-cnooc-engineering-guanlan"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-21-change-16",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-21",
+          "area": "Permitting",
+          "target": "Environmental decision evidence",
+          "before": "The Ministry’s January review notice establishes the exact environmental case and works. The indexed final approval No. 8 is distinct from that notice. The live final text and its conditions could not be independently reopened, and a distinct sea-use or acceptance instrument was not verified.",
+          "after": "The indexed Ministry decision Huan Shen [2023] No. 8 is dated 30 January 2023 and records conditional environmental approval. The live original still redirects to a not-found page. Separate sea-use rights and environmental acceptance remain unverified.",
+          "rationale": "The review notice confirms scope only. The indexed decision remains unavailable at its original address, so the permitting gate stays unverified.",
+          "sourceIds": [
+            "src-project-phase7-guan-eia"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-21-change-17",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-21",
+          "area": "Execution",
+          "target": "Mechanical completion inspection",
+          "before": "COOEC listed June completion without an inspection date.",
+          "after": "A Tianjin technical catalogue records that CNOOC Limited’s Engineering Technology Department inspected the project on 29 June 2023 and found it mechanically complete.",
+          "rationale": "The catalogue distinguishes an owner inspection from contractual handover and regulatory acceptance.",
+          "sourceIds": [
+            "src-guanlan-tianjin-technical-catalogue",
+            "src-cnooc-engineering-guanlan"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-21-change-18",
+          "date": "2026-12-21",
+          "kind": "fact",
+          "reviewId": "haiyou-guanlan-review-2026-12-21",
+          "area": "Execution",
+          "target": "2025 measured generation",
+          "before": "No measured annual output was recorded in the assessment.",
+          "after": "CNOOC Limited’s 2025 ESG report records more than 26 GWh of generation for Haiyou Guanlan in calendar year 2025.",
+          "rationale": "The ESG report gives actual annual production separately from the earlier 22 GWh estimate.",
+          "sourceIds": [
+            "src-guanlan-cnooc-esg-2025"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-21-change-19",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-21",
+          "area": "Project",
+          "target": "Current assessment",
+          "before": "Haiyou Guanlan is an operational 7.25 MW floating demonstrator supplying the Wenchang oilfield network. Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. The contractor’s June completion record is a separate milestone.",
+          "after": "Haiyou Guanlan remains an operational 7.25 MW demonstrator supplying the Wenchang oilfield network. CNOOC reported more than 26 GWh generated in 2025, and a Tianjin technical catalogue dates the owner’s mechanical completion inspection to 29 June 2023.",
+          "rationale": "Measured generation supports the existing operating assessment.",
+          "sourceIds": [
+            "src-guanlan-cnooc-esg-2025",
+            "src-guanlan-tianjin-technical-catalogue"
+          ]
+        },
+        {
+          "id": "haiyou-guanlan-review-2026-12-21-change-20",
+          "date": "2026-12-21",
+          "kind": "assessment",
+          "reviewId": "haiyou-guanlan-review-2026-12-21",
+          "area": "Execution",
+          "target": "Execution evidence boundary",
+          "before": "CNOOC’s notice carried by SASAC dates cable laying and completion of offshore works to 6 May 2023. CNOOC records grid-connected power on 20 May and COOEC separately lists June completion. The May 2026 anniversary account supports ongoing operating use without establishing aggregate availability.",
+          "after": "Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. A Tianjin technical catalogue records a 29 June 2023 owner inspection confirming mechanical completion. CNOOC reported more than 26 GWh generated in 2025.",
+          "rationale": "The new inspection date and annual output refine the existing sequence of construction and grid milestones.",
+          "sourceIds": [
+            "src-project-phase7-guan-cn-first",
+            "src-guanlan-tianjin-technical-catalogue",
+            "src-guanlan-cnooc-esg-2025"
           ]
         }
       ]

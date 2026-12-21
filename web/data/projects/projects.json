@@ -3111,6 +3111,26 @@
       "publishedDate": "2026-12-18",
       "accessedDate": "2026-12-21",
       "licenseNote": "Public source referenced and paraphrased. No source images or full text redistributed."
+    },
+    {
+      "sourceId": "src-guanlan-cnooc-esg-2025",
+      "title": "CNOOC Limited 2025 ESG report, Haiyou Guanlan generation",
+      "publisher": "CNOOC Limited",
+      "url": "https://www.cnoocltd.com/kcxfz/hjshjgzbg/material/2025ESGcn-A.pdf#page=83",
+      "sourceTier": 1,
+      "publishedDate": null,
+      "accessedDate": "2026-12-21",
+      "licenseNote": "Public source referenced and paraphrased. No source images or full text redistributed."
+    },
+    {
+      "sourceId": "src-guanlan-tianjin-technical-catalogue",
+      "title": "Tianjin technical catalogue, Haiyou Guanlan demonstration case",
+      "publisher": "Tianjin Municipal Science and Technology Bureau",
+      "url": "https://kxjs.tj.gov.cn/ZWGK4143/TZGG2079/202404/W020240430404621419626.pdf#page=109",
+      "sourceTier": 2,
+      "publishedDate": null,
+      "accessedDate": "2026-12-21",
+      "licenseNote": "Public source referenced and paraphrased. No source images or full text redistributed."
     }
   ],
   "projects": [
@@ -5050,13 +5070,16 @@
         }
       ],
       "intelligence": {
-        "currentAssessment": "Haiyou Guanlan is an operational 7.25 MW floating demonstrator supplying the Wenchang oilfield network. Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. The contractor’s June completion record is a separate milestone.",
+        "currentAssessment": "Haiyou Guanlan remains an operational 7.25 MW demonstrator supplying the Wenchang oilfield network. CNOOC reported more than 26 GWh generated in 2025, and a Tianjin technical catalogue dates the owner’s mechanical completion inspection to 29 June 2023.",
         "fidStatus": "FID not verified. Financial close was not verified. CNOOC discloses its 100% interest and internal power use. Those disclosures do not identify a project investment approval or financing facility.",
         "sourceIds": [
           "src-cnooc-guanlan-grid",
           "src-cnooc-engineering-guanlan",
           "src-project-phase7-guan-cn-works",
-          "src-project-phase7-guan-cn-first"
+          "src-project-phase7-guan-cn-first",
+          "src-guanlan-cnooc-esg-2025",
+          "src-guanlan-tianjin-technical-catalogue",
+          "src-project-phase7-guan-decision"
         ],
         "confirmedFacts": [
           {
@@ -5108,6 +5131,20 @@
               "src-project-phase7-guan-operation"
             ],
             "confidence": "high"
+          },
+          {
+            "text": "CNOOC Limited’s 2025 ESG report records more than 26 GWh of generation for Haiyou Guanlan in calendar year 2025.",
+            "sourceIds": [
+              "src-guanlan-cnooc-esg-2025"
+            ],
+            "confidence": "high"
+          },
+          {
+            "text": "A Tianjin technical catalogue records that CNOOC Limited’s Engineering Technology Department inspected the project on 29 June 2023 and found it mechanically complete.",
+            "sourceIds": [
+              "src-guanlan-tianjin-technical-catalogue"
+            ],
+            "confidence": "high"
           }
         ],
         "editorialInferences": [
@@ -5128,22 +5165,22 @@
           }
         ],
         "currentGates": [
-          "Permitting - NOT VERIFIED: The Ministry’s January review notice establishes the exact environmental case and works. The indexed final approval No. 8 is distinct from that notice. The live final text and its conditions could not be independently reopened, and a distinct sea-use or acceptance instrument was not verified.",
+          "Permitting - NOT VERIFIED: The indexed Ministry decision Huan Shen [2023] No. 8 is dated 30 January 2023 and records conditional environmental approval. The live original still redirects to a not-found page. Separate sea-use rights and environmental acceptance remain unverified.",
           "Revenue - SECURED: CNOOC confirms supply to its Wenchang offshore oilfield network. The project’s electricity is for oilfield consumption. No external PPA, subsidy or tariff was verified, and the reported expected annual output is not measured generation.",
           "Engineering - SECURED: The owner and regulator document a 7.25 MW unit and approximately 5 km marine cable connection. The Ministry’s notice identifies the receiving platform WC13-2WHPB. Mingyang’s annual report confirms MySE7.25-158.",
           "Procurement - SECURED: The existing COOEC project record and its Chinese operation announcement corroborate the contractor’s delivered scope. Mingyang identifies the supplied turbine model. Commercial contract prices and individual equipment packages remain outside the verified record.",
           "Financing / FID - NOT VERIFIED: CNOOC Limited’s 100% project interest is documented. The owner announcement does not identify project debt, an approved investment date, or a separately published financial close.",
-          "Execution - SECURED: CNOOC’s notice carried by SASAC dates cable laying and completion of offshore works to 6 May 2023. CNOOC records grid-connected power on 20 May and COOEC separately lists June completion. The May 2026 anniversary account supports ongoing operating use without establishing aggregate availability."
+          "Execution - SECURED: Offshore works finished on 6 May 2023 and CNOOC announced grid-connected generation on 20 May. A Tianjin technical catalogue records a 29 June 2023 owner inspection confirming mechanical completion. CNOOC reported more than 26 GWh generated in 2025."
         ],
         "watchpoints": [
-          "Environmental approval and acceptance record: Would confirm the final conditions and compliance scope for the exact Wenchang case.",
-          "Measured annual generation and availability: Would quantify reliability in oilfield service.",
+          "Sea-use and environmental acceptance records: Would verify project-specific rights and compliance with Ministry conditions.",
+          "New generation and availability disclosures: Would show whether the 2025 output was sustained.",
           "Major retrofit, retirement or a documented follow-on project: Would clarify lessons from the demonstrator."
         ],
         "unresolvedUncertainties": [
-          "Final Ministry decision text and condition compliance could not be independently checked.",
-          "Standalone project FID, financing terms and formal acceptance date remain unverified.",
-          "Measured annual generation, availability and an end-of-service plan remain unverified."
+          "Live approval text, distinct sea-use rights and regulatory environmental acceptance remain unverified.",
+          "Standalone FID, financing terms and contractual handover remain unverified.",
+          "Long-run availability and an end-of-service plan remain unverified."
         ]
       }
     },
@@ -22533,10 +22570,11 @@
       "datePrecision": "month",
       "eventType": "other_verified_event",
       "title": "COOEC records project completion",
-      "description": "The contractor lists June completion. No standalone handover certificate or exact acceptance date was verified.",
+      "description": "COOEC lists June completion. A Tianjin technical catalogue records an owner inspection on 29 June 2023 confirming mechanical completion. Contractual handover and regulatory environmental acceptance remain unverified.",
       "companyNames": [],
       "sourceIds": [
-        "src-cnooc-engineering-guanlan"
+        "src-cnooc-engineering-guanlan",
+        "src-guanlan-tianjin-technical-catalogue"
       ],
       "factClaims": [
         {

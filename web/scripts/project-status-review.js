@@ -259,8 +259,142 @@ function validate(root) {
   run(root, ["git"], "diff", "--check", "HEAD");
 }
 
-function main() {
-  const flags = Object.fromEntries(["today", "max", "gap", "source", "result", "reference", "commit"].map(key => [key, { type: "string" }]));
+const repository = "yangzhouore/fowt-digest";
+const githubUrl = `https://github.com/${repository}`;
+
+async function github(endpoint, body) {
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+  if (body) assert.ok(token, "Use a GitHub token or create the PR via the connector and use record-pr");
+  const response = await fetch(`https://api.github.com/repos/${repository}/${endpoint}`, {
+    method: body ? "POST" : "GET",
+    headers: {
+      ...(token && { Authorization: `Bearer ${token}` }),
+      "Content-Type": "application/json",
+    },
+    body: body && JSON.stringify(body),
+    redirect: "error",
+    signal: AbortSignal.timeout(30000),
+  });
+  assert.ok(response.ok, `GitHub ${endpoint} returned ${response.status}`);
+  return response.json();
+}
+
+// One v1.0 exception. The pinned receipt binds the approved test-only child,
+// evidence digest, CI run, project run and successful combined local checks.
+function legacyCandidate(root, run, number, directory) {
+  assert.equal(number, 87);
+  assert.equal(run.id, "2026-12-21-51f93d93");
+  assert.deepEqual(run.projects, ["haiyou-guanlan"]);
+  assert.equal(run.validation.state, "failed");
+  assert.equal(run.publication, "pending");
+  assert.ok(!run.commit && !run.pr);
+  const bytes = fs.readFileSync(path.join(directory, run.id + "-pr87-validation.json"));
+  const receiptHash = hash(bytes);
+  assert.equal(receiptHash, "d5fc524c8c064a297835a3ac09a74a160429e6ec33d3972aef2a3468b73b7172",
+    "Unrecognized separate validation receipt");
+  const receipt = JSON.parse(bytes);
+  assert.equal(receipt.base, run.base);
+  assert.equal(receipt.run, run.id);
+  assert.equal(receipt.pullRequest, `${githubUrl}/pull/${number}`);
+  assert.equal(git(root, "rev-parse", "HEAD"), run.base);
+  assert.equal(checkScope(root, run).digest, receipt.digest);
+  assert.equal(git(root, "show", "-s", "--format=%P", receipt.validatedHead), receipt.evidenceCommit);
+  assert.deepEqual(changes(root, receipt.evidenceCommit, receipt.validatedHead), ["web/tests/browser/smoke.spec.ts"]);
+  return { evidence: receipt.evidenceCommit, head: receipt.validatedHead, digest: receipt.digest,
+    receiptHash, extra: [receipt.separateScope] };
+}
+
+function prCandidate(root, run, number, directory) {
+  assert.equal(run.pending.length, 0, "Unfinished evidence checks");
+  const legacy = !run.commit;
+  const candidate = legacy ? legacyCandidate(root, run, number, directory)
+    : { evidence: run.commit, head: run.commit, digest: run.validation.digest, extra: [] };
+  assert.equal(git(root, "show", "-s", "--format=%P", candidate.evidence), run.base, "Unexpected evidence parent");
+  const scope = checkScope(root, run, candidate.evidence);
+  if (!legacy) {
+    assert.equal(run.publication, run.pr ? "pr-pending" : "committed");
+    assert.equal(git(root, "rev-parse", "HEAD"), run.commit);
+    assert.deepEqual(changes(root, run.commit), [], "Review checkout changed");
+    assertPublishable(run, scope);
+  }
+  assert.equal(scope.digest, candidate.digest, "Evidence digest mismatch");
+  return { ...candidate, base: run.base, projects: run.projects, files: scope.files,
+    tree: git(root, "rev-parse", candidate.head + "^{tree}") };
+}
+
+function verifyPR(root, candidate, number, pr, merged) {
+  assert.equal(pr.number, number);
+  assert.equal(pr.html_url, `${githubUrl}/pull/${number}`);
+  assert.equal(pr.base.repo.full_name, repository);
+  assert.equal(pr.head.repo.full_name, repository);
+  assert.equal(pr.base.ref, "main");
+  assert.equal(pr.base.sha, candidate.base);
+  assert.equal(pr.head.sha, candidate.head);
+  assert.equal(pr.merged, merged, merged ? "No verified merge yet" : "Expected an open PR");
+  assert.equal(pr.state, merged ? "closed" : "open");
+  const record = { ...candidate, number, url: pr.html_url, branch: pr.head.ref };
+  if (!merged) return record;
+
+  const merge = pr.merge_commit_sha;
+  assert.match(merge, /^[a-f0-9]{40}$/);
+  assert.equal(git(root, "show", "-s", "--format=%P", merge), `${candidate.base} ${candidate.head}`,
+    "Require a two-parent merge of the reviewed base and head");
+  assert.equal(git(root, "rev-parse", merge + "^{tree}"), candidate.tree, "Merge changed validated content");
+  const tip = git(root, "rev-parse", "origin/main");
+  assert.equal(git(root, "merge-base", merge, tip), merge, "Merge is absent from origin/main");
+  assert.equal(git(root, "diff", "--name-only", merge, tip, "--", ...candidate.files, ...candidate.extra),
+    "", "Reviewed paths changed after merge; inspect before publication");
+  return { ...record, merge, verifiedTip: tip };
+}
+
+async function publication(root, store, command, values, request = github) {
+  const { run } = store.load();
+  assert.ok(run && run.root === root, "Use the original review worktree");
+  const reconcile = command === "reconcile-merge";
+  const create = command === "create-pr";
+  let number = Number(values.pr);
+  if (!create) assert.ok(Number.isSafeInteger(number) && number > 0, "Supply --pr NUMBER");
+  if (run.publication === "published") {
+    assert.ok(reconcile && run.pr?.number === number && run.pr.merge, "Different or direct publication");
+    return run.pr;
+  }
+  if (reconcile && run.commit) assert.equal(run.pr?.number, number, "Missing or different recorded PR");
+  if (!reconcile) assert.ok(run.commit && !run.pr, "Require a validated commit without a pending PR");
+  const candidate = prCandidate(root, run, number, path.dirname(store.file));
+  if (!reconcile) {
+    assert.equal(git(root, "rev-parse", "origin/main"), run.base, "Reviewed base moved");
+    assert.ok(!candidate.extra.length);
+  }
+  const branch = git(root, "branch", "--show-current");
+  if (create) {
+    assert.ok(branch && branch !== "main" && values.title?.trim() && !values.pr, "Supply --title on the review branch");
+    assert.equal(git(root, "ls-remote", "origin", "refs/heads/" + branch).split("\t")[0], candidate.head);
+    const opened = await request("pulls", { title: values.title, base: "main", head: branch,
+      body: `Project review ${run.id} for ${run.projects.join(", ")}. Validated commit ${candidate.head}. Manual merge only.` });
+    number = opened.number;
+    assert.ok(Number.isSafeInteger(number) && number > 0);
+  }
+  const pr = await request("pulls/" + number);
+  if (!reconcile) assert.equal(pr.head.ref, branch, "Unexpected PR branch");
+  if (candidate.receiptHash) {
+    const ci = await request("actions/runs/50812599031");
+    assert.equal(ci.head_sha, candidate.head);
+    assert.equal(ci.event, "pull_request");
+    assert.equal(ci.conclusion, "success");
+  }
+  return store.update(state => {
+    assert.deepEqual(state.run, run, "Checkpoint changed while checking GitHub");
+    assert.deepEqual(prCandidate(root, run, number, path.dirname(store.file)), candidate);
+    const record = verifyPR(root, candidate, number, pr, reconcile);
+    if (run.pr) assert.deepEqual(without(record, "merge", "verifiedTip"), run.pr, "PR identity changed");
+    state.run.pr = record;
+    state.run.publication = reconcile ? "published" : "pr-pending";
+    return record;
+  });
+}
+
+async function main() {
+  const flags = Object.fromEntries(["today", "max", "gap", "source", "result", "reference", "commit", "pr", "title"].map(key => [key, { type: "string" }]));
   for (const key of ["project", "trigger"]) flags[key] = { type: "string", multiple: true };
   for (const key of ["full", "done", "inventory", "next"]) flags[key] = { type: "boolean" };
   const { positionals, values } = parseArgs({ options: flags, allowPositionals: true });
@@ -280,6 +414,13 @@ function main() {
   });
   const scopes = new Set(projects.projects.map(project => project.id));
   const output = (data) => console.log(JSON.stringify(data, null, 2));
+  if (["create-pr", "record-pr", "reconcile-merge"].includes(command)) {
+    assert.ok([githubUrl, githubUrl + ".git", "git@github.com:" + repository + ".git"].includes(git(root, "remote", "get-url", "origin")));
+    git(root, "fetch", "origin", "main");
+    assert.equal(git(root, "rev-parse", "FETCH_HEAD"), git(root, "rev-parse", "origin/main"));
+    output(await publication(root, store, command, values));
+    return;
+  }
   if (command === "plan") {
     const result = plan(store.load());
     output(values.inventory ? result : without(result, "inventory"));
@@ -290,6 +431,7 @@ function main() {
     checkResume(run, head, root, scopes);
     const candidate = checkScope(root, run, run.commit);
     if (command === "publish-check") {
+      assert.ok(!run.pr, "PR pending; use reconcile-merge");
       assertPublishable(run, candidate);
       assert.equal(git(root, "rev-parse", "origin/main"), run.base, "origin/main moved; do not publish stale work");
       if (run.commit) assert.equal(changes(root, head).length, 0, "Worktree is dirty after commit");
@@ -356,6 +498,7 @@ function main() {
       return run;
     }
     if (command === "published" && run?.publication === "published") {
+      assert.ok(!run.pr, "Use reconcile-merge for PR publication");
       assert.equal(values.commit, run.commit);
       return run;
     }
@@ -407,8 +550,7 @@ function main() {
 }
 
 if (require.main === module) {
-  try { main(); }
-  catch (error) { console.error(error.message); process.exitCode = 1; }
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 
-module.exports = { portfolio, recordAttempt, checkData, checkResume, checkScope, assertPublishable, stateStore };
+module.exports = { portfolio, recordAttempt, checkData, checkResume, checkScope, assertPublishable, stateStore, publication };

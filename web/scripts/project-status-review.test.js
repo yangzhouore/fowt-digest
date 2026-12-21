@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { portfolio, recordAttempt, checkData, checkResume, checkScope, assertPublishable, stateStore } = require("./project-status-review");
+const { portfolio, recordAttempt, checkData, checkResume, checkScope, assertPublishable, stateStore, publication } = require("./project-status-review");
 const projects = require("../data/projects/projects.json");
 const evidence = require("../data/projects/public-evidence.json");
 const chinese = require("../app/i18n/content-zh.json");
@@ -144,4 +144,124 @@ test("an explicit four-project dry-run leaves project data and checkpoint unchan
     ...firstBatch.flatMap(project => ["--project", project])], { cwd: root, encoding: "utf8" });
   assert.deepEqual(JSON.parse(output).selected.map(project => project.projectId), firstBatch);
   assert.deepEqual(snapshot(), before);
+});
+
+function prFixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "project-pr-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: "pipe" }).trim();
+  git("init", "-b", "review");
+  git("config", "user.name", "Test");
+  git("config", "user.email", "test@example.invalid");
+  git("remote", "add", "origin", ".");
+  const write = (file, data) => {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), JSON.stringify(data));
+  };
+  const file = "web/data/projects/public-evidence.json";
+  write("web/data/projects/projects.json", { projects: [{ id: "p", slug: "p" }],
+    sources: [], timelineEvents: [], projectCompanyRelationships: [] });
+  write("web/app/i18n/content-zh.json", {});
+  const history = { projectId: "p", reviews: [], changes: [] };
+  write(file, { projects: [history] });
+  git("add", ".");
+  git("commit", "-m", "Base");
+  const base = git("rev-parse", "HEAD");
+  const tip = sha => git("update-ref", "refs/remotes/origin/main", sha);
+  tip(base);
+  history.reviews.push({ id: "review", date: today, summary: "Checked" });
+  write(file, { projects: [history] });
+  git("commit", "-am", "Evidence");
+  const head = git("rev-parse", "HEAD");
+  const tree = git("rev-parse", "HEAD^{tree}");
+  const merge = git("commit-tree", tree, "-p", base, "-p", head, "-m", "Merge");
+  const store = stateStore(root);
+  const run = { id: "batch", root, base, projects: ["p"], pending: [], commit: head, publication: "committed" };
+  run.validation = { state: "passed", digest: checkScope(root, run, head).digest };
+  store.update(state => { state.run = run; });
+  const repo = { full_name: "yangzhouore/fowt-digest" };
+  const pr = { number: 12, html_url: "https://github.com/yangzhouore/fowt-digest/pull/12",
+    base: { ref: "main", sha: base, repo }, head: { ref: "review", sha: head, repo },
+    state: "open", merged: false };
+  const invoke = (command, args = { pr: "12" }, request = async () => pr) =>
+    publication(root, store, command, args, request);
+  const close = () => {
+    Object.assign(pr, { state: "closed", merged: true, merge_commit_sha: merge });
+    tip(merge);
+  };
+  return { invoke, store, tip, pr, git, tree, base, head, merge, close };
+}
+
+test("create a validated PR, keep it pending and reconcile once after unrelated main advances", async t => {
+  const { invoke, store, tip, git, pr, merge, close, tree } = prFixture(t);
+  const calls = [];
+  const record = await invoke("create-pr", { title: "Test" }, async (endpoint, body) => {
+    calls.push([endpoint, body]);
+    return pr;
+  });
+  assert.equal(calls[0][0], "pulls");
+  assert.equal(calls[0][1].head, "review");
+  assert.equal(record.tree, tree);
+  assert.deepEqual(record.files, ["web/data/projects/public-evidence.json"]);
+  assert.equal(store.load().run.publication, "pr-pending");
+  await assert.rejects(invoke("reconcile-merge"));
+  await assert.rejects(invoke("create-pr", { title: "Duplicate" }));
+  close();
+  git("update-index", "--add", "--cacheinfo", "100644", git("rev-parse", "HEAD:web/app/i18n/content-zh.json"), "other.json");
+  const later = git("commit-tree", git("write-tree"), "-p", merge, "-m", "Later");
+  git("read-tree", "HEAD");
+  tip(later);
+  const result = await invoke("reconcile-merge");
+  assert.equal(result.verifiedTip, later);
+  assert.equal(store.load().run.publication, "published");
+  assert.deepEqual(await invoke("reconcile-merge"), result);
+  await assert.rejects(invoke("reconcile-merge", { pr: "13" }));
+});
+
+test("reject failed validation, altered digest, unapproved files and unrecognized legacy receipts", async t => {
+  const { store, invoke, git } = prFixture(t);
+  const original = store.load().run;
+  for (const validation of [{ state: "failed" }, { state: "passed", digest: "wrong" }]) {
+    store.update(({ run }) => { run.validation = validation; });
+    await assert.rejects(invoke("record-pr"), /validation required|content changed/);
+  }
+  store.update(state => { state.run = original; });
+  fs.writeFileSync(path.join(original.root, "extra.js"), "unexpected");
+  await assert.rejects(invoke("record-pr"), /checkout changed/);
+  git("add", "extra.js");
+  git("commit", "--amend", "--no-edit");
+  store.update(({ run }) => { run.commit = git("rev-parse", "HEAD"); });
+  await assert.rejects(invoke("record-pr"), /outside selected scope/);
+  const id = "2026-12-21-51f93d93";
+  store.update(state => {
+    state.run = { ...original, id, projects: ["haiyou-guanlan"], publication: "pending", validation: { state: "failed" } };
+    delete state.run.commit;
+  });
+  fs.writeFileSync(path.join(path.dirname(store.file), id + "-pr87-validation.json"), "{}");
+  await assert.rejects(invoke("reconcile-merge", { pr: "87" }), /Unrecognized separate validation/);
+  assert.equal(store.load().run.publication, "pending");
+});
+
+test("record-pr rejects a different head, false merge, wrong parents, changed tree and later reversal", async t => {
+  const { invoke, store, git, pr, base, head, tree, close, tip, merge } = prFixture(t);
+  pr.head.sha = base;
+  await assert.rejects(invoke("record-pr"));
+  pr.head.sha = head;
+  await invoke("record-pr");
+  close();
+  tip(base);
+  await assert.rejects(invoke("reconcile-merge"));
+  const oldTree = git("rev-parse", base + "^{tree}");
+  for (const invalid of [
+    git("commit-tree", tree, "-p", base, "-m", "Unrelated"),
+    git("commit-tree", oldTree, "-p", base, "-p", head, "-m", "Altered"),
+  ]) {
+    tip(invalid);
+    pr.merge_commit_sha = invalid;
+    await assert.rejects(invoke("reconcile-merge"));
+  }
+  pr.merge_commit_sha = merge;
+  tip(git("commit-tree", oldTree, "-p", merge, "-m", "Revert"));
+  await assert.rejects(invoke("reconcile-merge"));
+  assert.equal(store.load().run.publication, "pr-pending");
 });

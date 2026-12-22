@@ -1,0 +1,1106 @@
+{
+  "checkedResultCount": 415,
+  "generatedAt": "2026-12-22T09:17:12.990684+00:00",
+  "runId": "run_20261222_091712_openalex",
+  "schemaVersion": "pipeline-data-0.1",
+  "selectedPapers": [
+    {
+      "abstract": "Floating platform design critically depends on reliable coupled aero–hydro–servo–elastic simulations, yet detailed wind turbine models and controllers are often unavailable at early design stages when rapid concept evaluation is required. To address this limitation in the engineering design of floaters for floating wind turbines, this study presents a performance‐matched wind turbine design approach using limited specification‐level wind turbine information from the manufacturer, supporting coupled load assessment in design workflows. Starting from an open‐source reference turbine, the method identifies and reproduces the key aerodynamic behaviour through an efficient optimisation procedure and integrates the updated model with consistent structural properties and a controller for coupled simulations. The approach is verified through time‐domain simulations and demonstrated in two representative cases. For the design of a 15‐MW wind turbine based on the IEA 10‐MW reference wind turbine, deviations in dominant tower‐base mean loads remain within 6.5% across multiple operating conditions, with limited differences in variability. For the design of a 16‐MW prototype wind turbine case based on the IEA 15‐MW reference wind turbine, mean‐load deviations under coupled wind–wave conditions are within 9.0% across different design load cases, whereas probability‐of‐exceedance trends remain consistent, with moderate differences observed only in extreme tails. These results demonstrate that the proposed approach provides an efficient and sufficiently accurate surrogate for coupled load prediction, offering a practical and feasible solution for engineering‐oriented floater design when detailed turbine information is unavailable.",
+      "authors": [
+        "Yuchao Jia",
+        "Nan Zhou",
+        "Shi Deng",
+        "Shuai Li",
+        "Minghao Cui",
+        "Zhengshun Cheng"
+      ],
+      "candidateIds": [
+        "candidate_openalex_4e9e38df2aef9dac"
+      ],
+      "doi": "https://doi.org/10.1002/joma.70033",
+      "fullTextAvailability": "full_text_available",
+      "indexedDate": null,
+      "openAccessStatus": "green",
+      "paperId": "paper_doi_aa12830fc6e48640",
+      "processingStatus": "classified",
+      "publicationSource": "Journal of Offshore Mechanics and Arctic Engineering",
+      "publicationType": "journal",
+      "publishedDate": "2026-12-20",
+      "rank": 1,
+      "rawSources": [
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating offshore wind",
+          "rawPageIndex": 1,
+          "rawQueryIndex": 0,
+          "rawResultIndex": 7,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating wind turbine",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 1,
+          "rawResultIndex": 2,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind platform",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 3,
+          "rawResultIndex": 2,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        }
+      ],
+      "relevanceAssessment": {
+        "assessmentId": "relevance_paper_doi_aa12830fc6e48640",
+        "classification": "Relevant",
+        "confidence": 0.9,
+        "evidenceBasis": [
+          "title"
+        ],
+        "generatedAt": "2026-12-22T09:17:12.990684+00:00",
+        "modelName": null,
+        "paperId": "paper_doi_aa12830fc6e48640",
+        "promptVersion": null,
+        "reason": "relevant_title_fowt_phrase",
+        "topicTags": [
+          "Admittance",
+          "Aerodynamic force",
+          "Aerodynamics",
+          "Aeroelasticity",
+          "Aerospace engineering",
+          "Base (topology)",
+          "Computer science",
+          "Constraint (computer-aided design)",
+          "Control engineering",
+          "Controller (irrigation)",
+          "Design methods",
+          "Design tool",
+          "Engineering",
+          "Engineering design process",
+          "Fidelity",
+          "Flutter",
+          "Marine engineering",
+          "Offshore wind power",
+          "Structural engineering",
+          "Tower",
+          "Turbine",
+          "Wave and Wind Energy Systems",
+          "Wind Energy Research and Development",
+          "Wind Turbine Control Systems",
+          "Wind power",
+          "Wind tunnel"
+        ]
+      },
+      "runId": "run_20261222_091712_openalex",
+      "schemaVersion": "pipeline-data-0.1",
+      "selected": true,
+      "selectionReason": "selected_within_limit",
+      "selectionScore": {
+        "components": [
+          {
+            "componentId": "fowt_relevance",
+            "evidence": [
+              "classification: Relevant",
+              "direct FOWT phrase in title",
+              "direct FOWT phrase in abstract",
+              "floating and wind terms in title",
+              "floating and wind terms across metadata",
+              "classifier confidence 0.9"
+            ],
+            "label": "FOWT relevance",
+            "maxScore": 35,
+            "score": 35
+          },
+          {
+            "componentId": "technical_specificity",
+            "evidence": [
+              "technical signal: aerodynamics",
+              "technical signal: hydrodynamics",
+              "technical signal: structures",
+              "technical signal: controls",
+              "technical signal: platform"
+            ],
+            "label": "Technical specificity",
+            "maxScore": 25,
+            "score": 25
+          },
+          {
+            "componentId": "research_value",
+            "evidence": [
+              "research signal: dataset",
+              "research signal: modelling",
+              "research signal: optimization",
+              "research signal: design",
+              "abstract available"
+            ],
+            "label": "Research value",
+            "maxScore": 15,
+            "score": 15
+          },
+          {
+            "componentId": "venue_quality",
+            "evidence": [
+              "venue/source present",
+              "journal publication type",
+              "technical venue/source proxy"
+            ],
+            "label": "Venue quality",
+            "maxScore": 10,
+            "score": 9
+          },
+          {
+            "componentId": "metadata_quality",
+            "evidence": [
+              "DOI present",
+              "source URL present",
+              "authors present",
+              "publication source present",
+              "abstract present",
+              "topic tags present",
+              "full text or abstract available"
+            ],
+            "label": "Metadata quality",
+            "maxScore": 10,
+            "score": 10
+          },
+          {
+            "componentId": "recency",
+            "evidence": [
+              "0 days behind newest candidate"
+            ],
+            "label": "Recency",
+            "maxScore": 5,
+            "score": 5
+          }
+        ],
+        "maxScore": 100,
+        "modelId": "research_selection_score_v1",
+        "total": 99
+      },
+      "sourceIdentifiers": {
+        "doi": "https://doi.org/10.1002/joma.70033",
+        "openalexId": "https://openalex.org/W7139053943"
+      },
+      "sourceName": "openalex",
+      "sourceUrl": "https://doi.org/10.1002/joma.70033",
+      "title": "A Performance‐Matched Wind Turbine Design Method for Engineering‐Oriented Floater Design of Floating Wind Turbines",
+      "topicTags": [
+        "Admittance",
+        "Aerodynamic force",
+        "Aerodynamics",
+        "Aeroelasticity",
+        "Aerospace engineering",
+        "Base (topology)",
+        "Computer science",
+        "Constraint (computer-aided design)",
+        "Control engineering",
+        "Controller (irrigation)",
+        "Design methods",
+        "Design tool",
+        "Engineering",
+        "Engineering design process",
+        "Fidelity",
+        "Flutter",
+        "Marine engineering",
+        "Offshore wind power",
+        "Structural engineering",
+        "Tower",
+        "Turbine",
+        "Wave and Wind Energy Systems",
+        "Wind Energy Research and Development",
+        "Wind Turbine Control Systems",
+        "Wind power",
+        "Wind tunnel"
+      ]
+    },
+    {
+      "abstract": "An in-house programme calculates the quasi-static response of multi-segment mooring lines for floating offshore wind turbines. The calculations covered taut, seabed-contact and highly slack configurations, including lines with clump weights, floats or buoyant sections. Line profiles and tensions were compared with MoorPy, an open-source quasi-static mooring tool, for 15 configurations, and a separate embedded-chain calculation was checked against an analytical solution for clay. Seven design parameters were examined in 70 single-parameter configurations, followed by 16 combined-parameter configurations. The latter were evaluated with the continuous-section model. At fixed span and water depth, shortening a chain by 21% increased fairlead tension nearly fivefold. Replacing suspended chain with synthetic rope reduced both tension and horizontal stiffness, whereas replacing chain already resting on the seabed produced little further tension reduction. A fixed horizontal offset consumed a larger proportion of the available slack in shallower, geometrically similar layouts. Moving a clump towards the anchor reduced fairlead tension in all eight paired comparisons, while horizontal stiffness decreased in seven pairs and increased in one. These findings support selecting line length for the expected offset, then jointly selecting rope fraction and clump position to meet load and stiffness requirements.",
+      "authors": [
+        "Lingfeng Liu",
+        "Wei Zou",
+        "Wei Lin",
+        "Wenlong Liu"
+      ],
+      "candidateIds": [
+        "candidate_openalex_2f4b47be66cb5cc7"
+      ],
+      "doi": "https://doi.org/10.3390/jmse14242484",
+      "fullTextAvailability": "full_text_available",
+      "indexedDate": null,
+      "openAccessStatus": "gold",
+      "paperId": "paper_doi_4dae730020df04ef",
+      "processingStatus": "classified",
+      "publicationSource": "Journal of Marine Science and Engineering",
+      "publicationType": "journal",
+      "publishedDate": "2026-12-19",
+      "rank": 2,
+      "rawSources": [
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating offshore wind",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 0,
+          "rawResultIndex": 3,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating wind turbine",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 1,
+          "rawResultIndex": 17,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating offshore wind turbine",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 2,
+          "rawResultIndex": 3,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind mooring",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 4,
+          "rawResultIndex": 0,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        }
+      ],
+      "relevanceAssessment": {
+        "assessmentId": "relevance_paper_doi_4dae730020df04ef",
+        "classification": "Relevant",
+        "confidence": 0.9,
+        "evidenceBasis": [
+          "title"
+        ],
+        "generatedAt": "2026-12-22T09:17:12.990684+00:00",
+        "modelName": null,
+        "paperId": "paper_doi_4dae730020df04ef",
+        "promptVersion": null,
+        "reason": "relevant_title_fowt_phrase",
+        "topicTags": [
+          "Aerospace Engineering and Energy Systems",
+          "Environmental science",
+          "Geodesy",
+          "Geology",
+          "Horizontal line test",
+          "Line (geometry)",
+          "Load cell",
+          "Marine engineering",
+          "Mooring",
+          "Offset (computer science)",
+          "Offshore Engineering and Technologies",
+          "Offshore wind power",
+          "Position (finance)",
+          "Rope",
+          "Seabed",
+          "Sensitivity (control systems)",
+          "Stiffness",
+          "Structural engineering",
+          "Submarine pipeline",
+          "Tension (geology)",
+          "Turbine",
+          "Wave and Wind Energy Systems",
+          "Wind force",
+          "Wind speed"
+        ]
+      },
+      "runId": "run_20261222_091712_openalex",
+      "schemaVersion": "pipeline-data-0.1",
+      "selected": true,
+      "selectionReason": "selected_within_limit",
+      "selectionScore": {
+        "components": [
+          {
+            "componentId": "fowt_relevance",
+            "evidence": [
+              "classification: Relevant",
+              "direct FOWT phrase in title",
+              "direct FOWT phrase in abstract",
+              "floating and wind terms in title",
+              "floating and wind terms across metadata",
+              "classifier confidence 0.9"
+            ],
+            "label": "FOWT relevance",
+            "maxScore": 35,
+            "score": 35
+          },
+          {
+            "componentId": "technical_specificity",
+            "evidence": [
+              "technical signal: hydrodynamics",
+              "technical signal: station keeping",
+              "technical signal: structures",
+              "technical signal: controls",
+              "technical signal: numerical methods"
+            ],
+            "label": "Technical specificity",
+            "maxScore": 25,
+            "score": 25
+          },
+          {
+            "componentId": "research_value",
+            "evidence": [
+              "research signal: dataset",
+              "research signal: modelling",
+              "research signal: optimization",
+              "research signal: design",
+              "abstract available"
+            ],
+            "label": "Research value",
+            "maxScore": 15,
+            "score": 15
+          },
+          {
+            "componentId": "venue_quality",
+            "evidence": [
+              "venue/source present",
+              "journal publication type",
+              "technical venue/source proxy"
+            ],
+            "label": "Venue quality",
+            "maxScore": 10,
+            "score": 9
+          },
+          {
+            "componentId": "metadata_quality",
+            "evidence": [
+              "DOI present",
+              "source URL present",
+              "authors present",
+              "publication source present",
+              "abstract present",
+              "topic tags present",
+              "full text or abstract available"
+            ],
+            "label": "Metadata quality",
+            "maxScore": 10,
+            "score": 10
+          },
+          {
+            "componentId": "recency",
+            "evidence": [
+              "1 days behind newest candidate"
+            ],
+            "label": "Recency",
+            "maxScore": 5,
+            "score": 4
+          }
+        ],
+        "maxScore": 100,
+        "modelId": "research_selection_score_v1",
+        "total": 98
+      },
+      "sourceIdentifiers": {
+        "doi": "https://doi.org/10.3390/jmse14242484",
+        "openalexId": "https://openalex.org/W7253918392"
+      },
+      "sourceName": "openalex",
+      "sourceUrl": "https://doi.org/10.3390/jmse14242484",
+      "title": "Quasi-Static Response and Sensitivity Analysis of Multi-Segment Mooring Lines for Floating Offshore Wind Turbines",
+      "topicTags": [
+        "Aerospace Engineering and Energy Systems",
+        "Environmental science",
+        "Geodesy",
+        "Geology",
+        "Horizontal line test",
+        "Line (geometry)",
+        "Load cell",
+        "Marine engineering",
+        "Mooring",
+        "Offset (computer science)",
+        "Offshore Engineering and Technologies",
+        "Offshore wind power",
+        "Position (finance)",
+        "Rope",
+        "Seabed",
+        "Sensitivity (control systems)",
+        "Stiffness",
+        "Structural engineering",
+        "Submarine pipeline",
+        "Tension (geology)",
+        "Turbine",
+        "Wave and Wind Energy Systems",
+        "Wind force",
+        "Wind speed"
+      ]
+    },
+    {
+      "abstract": "Time-domain simulations are fundamental to floating offshore wind turbine (FOWT) design, but their computational cost challenges design optimisation and reliability assessment. This study investigates the influence of simulation duration (600 s to 21,600 s) on the convergence of ultimate limit state (ULS) loads, damage equivalent loads (DELs) and a wind-speed-based surrogate model for the OC4 DeepCwind semi-submersible, using fully coupled aero-hydro-servo-elastic simulations. For a criterion of ± 15 % of the 21,600 s reference at all four wind speeds and all longer durations, blade-root ultimate loads require approximately 14,400 s (3600 s excluding the torsional moment), mooring-line tensions 1200 s, and floater motions and generator-shaft moments 10,800 s, whereas the tower-base side-to-side shear and roll moment do not converge within the tested range. DELs converge faster than ultimate loads, except for the mooring lines (3600 s): 600 s for the generator shaft, 3600 s for the blade root and 10,800 s for the tower base. A 600 s window benchmark shows that the expected extreme grows logarithmically with record length (about 4% per doubling), so that ultimate-load durations are tolerances relative to a finite reference, and that short and long runs are statistically consistent. The surrogate model is predictive ( R LOOCV 2 ≥ 0.8 ) for 12 of 33 channel–response combinations, mostly aerodynamically governed responses, but performs poorly for mooring tensions and platform surge. These findings show that subsystem-specific simulation durations, rather than a single duration, can significantly reduce computational cost. They apply to normal-operation conditions with collinear wind and waves, few seeds per case and a single platform–turbine pair.",
+      "authors": [
+        "Osunna Paul Dike",
+        "Thomas Barker",
+        "Weicheng Li",
+        "Vahid Vaziri",
+        "Marcin Kapitaniak"
+      ],
+      "candidateIds": [
+        "candidate_openalex_82eacdd3ccbfd898"
+      ],
+      "doi": "https://doi.org/10.1016/j.oceaneng.2026.130111",
+      "fullTextAvailability": "full_text_available",
+      "indexedDate": null,
+      "openAccessStatus": "hybrid",
+      "paperId": "paper_doi_8e7c71f59718c599",
+      "processingStatus": "classified",
+      "publicationSource": "Ocean Engineering",
+      "publicationType": "journal",
+      "publishedDate": "2026-12-19",
+      "rank": 3,
+      "rawSources": [
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating offshore wind",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 0,
+          "rawResultIndex": 13,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating wind turbine",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 1,
+          "rawResultIndex": 0,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating offshore wind turbine",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 2,
+          "rawResultIndex": 10,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind platform",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 3,
+          "rawResultIndex": 3,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind mooring",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 4,
+          "rawResultIndex": 7,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind semi-submersible",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 5,
+          "rawResultIndex": 4,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind spar",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 6,
+          "rawResultIndex": 1,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind tension leg platform",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 7,
+          "rawResultIndex": 1,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "electrical_and_operations",
+          "queryTerm": "floating wind wake",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 9,
+          "rawResultIndex": 3,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "electrical_and_operations",
+          "queryTerm": "floating wind control",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 10,
+          "rawResultIndex": 6,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "electrical_and_operations",
+          "queryTerm": "floating wind installation",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 11,
+          "rawResultIndex": 3,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "electrical_and_operations",
+          "queryTerm": "floating wind operations",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 12,
+          "rawResultIndex": 0,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        }
+      ],
+      "relevanceAssessment": {
+        "assessmentId": "relevance_paper_doi_8e7c71f59718c599",
+        "classification": "Relevant",
+        "confidence": 0.9,
+        "evidenceBasis": [
+          "title"
+        ],
+        "generatedAt": "2026-12-22T09:17:12.990684+00:00",
+        "modelName": null,
+        "paperId": "paper_doi_8e7c71f59718c599",
+        "promptVersion": null,
+        "reason": "relevant_title_fowt_phrase",
+        "topicTags": [
+          "Duration (music)",
+          "Engineering",
+          "Environmental science",
+          "Finite element method",
+          "Geology",
+          "Marine engineering",
+          "Offshore Engineering and Technologies",
+          "Structural engineering",
+          "Turbine",
+          "Turbine blade",
+          "Wave and Wind Energy Systems",
+          "Wind Energy Research and Development",
+          "Wind engineering",
+          "Wind power",
+          "Wind speed"
+        ]
+      },
+      "runId": "run_20261222_091712_openalex",
+      "schemaVersion": "pipeline-data-0.1",
+      "selected": true,
+      "selectionReason": "selected_within_limit",
+      "selectionScore": {
+        "components": [
+          {
+            "componentId": "fowt_relevance",
+            "evidence": [
+              "classification: Relevant",
+              "direct FOWT phrase in title",
+              "direct FOWT phrase in abstract",
+              "floating and wind terms in title",
+              "floating and wind terms across metadata",
+              "classifier confidence 0.9"
+            ],
+            "label": "FOWT relevance",
+            "maxScore": 35,
+            "score": 35
+          },
+          {
+            "componentId": "technical_specificity",
+            "evidence": [
+              "technical signal: aerodynamics",
+              "technical signal: hydrodynamics",
+              "technical signal: station keeping",
+              "technical signal: structures",
+              "technical signal: platform"
+            ],
+            "label": "Technical specificity",
+            "maxScore": 25,
+            "score": 25
+          },
+          {
+            "componentId": "research_value",
+            "evidence": [
+              "research signal: validation",
+              "research signal: modelling",
+              "research signal: optimization",
+              "research signal: design",
+              "abstract available"
+            ],
+            "label": "Research value",
+            "maxScore": 15,
+            "score": 15
+          },
+          {
+            "componentId": "venue_quality",
+            "evidence": [
+              "venue/source present",
+              "journal publication type",
+              "technical venue/source proxy"
+            ],
+            "label": "Venue quality",
+            "maxScore": 10,
+            "score": 9
+          },
+          {
+            "componentId": "metadata_quality",
+            "evidence": [
+              "DOI present",
+              "source URL present",
+              "authors present",
+              "publication source present",
+              "abstract present",
+              "topic tags present",
+              "full text or abstract available"
+            ],
+            "label": "Metadata quality",
+            "maxScore": 10,
+            "score": 10
+          },
+          {
+            "componentId": "recency",
+            "evidence": [
+              "1 days behind newest candidate"
+            ],
+            "label": "Recency",
+            "maxScore": 5,
+            "score": 4
+          }
+        ],
+        "maxScore": 100,
+        "modelId": "research_selection_score_v1",
+        "total": 98
+      },
+      "sourceIdentifiers": {
+        "doi": "https://doi.org/10.1016/j.oceaneng.2026.130111",
+        "openalexId": "https://openalex.org/W7253017536"
+      },
+      "sourceName": "openalex",
+      "sourceUrl": "https://doi.org/10.1016/j.oceaneng.2026.130111",
+      "title": "Simulation duration requirements for floating wind turbine ultimate and fatigue loads",
+      "topicTags": [
+        "Duration (music)",
+        "Engineering",
+        "Environmental science",
+        "Finite element method",
+        "Geology",
+        "Marine engineering",
+        "Offshore Engineering and Technologies",
+        "Structural engineering",
+        "Turbine",
+        "Turbine blade",
+        "Wave and Wind Energy Systems",
+        "Wind Energy Research and Development",
+        "Wind engineering",
+        "Wind power",
+        "Wind speed"
+      ]
+    },
+    {
+      "abstract": "Barge-type floating wind turbines are subject to significant pitch motion, which leads to reduced power generation efficiency and increased fatigue loads. This study proposes a novel stabilization device, the Fluid Momentum Wheel (FMW), and establishes a parameter optimization method that accounts for active control energy consumption. The FMW relies on the angular momentum in a large-radius pipe loop and the principle of gyroscopic precession to achieve stabilization control. Based on the coupled pitch equation of the floating platform and the FMW, a multi-sea-state optimization is conducted with the pipe radius, radius of curvature, flow velocity, and precession angle as design variables. The optimization objective is to maximize the net power output improvement after stabilization control. For the NREL 5 MW wind turbine installed on the ITI Energy barge platform, results from 273 sea states covering wave heights of 1.6~6.4 m and wave periods of 5.5~15.5 s show that under long-period, small-wave-height sea states, the pitch motion is almost fully stabilized, and the net power gain reaches approximately 20% of the rated power; under large-wave-height sea states, the control energy consumption may surpass the generation gain, yet the pitch motion is still significantly suppressed. Finally, a numerical wave tank is employed to validate the typical optimized schemes, confirming that the FMW exhibits excellent pitch stabilization performance. The study demonstrates that the FMW can effectively enhance motion stabilization and power generation across multiple sea states, providing an active stabilization solution for barge-type floating wind turbines.",
+      "authors": [
+        "Ke-dong Zhang",
+        "Wenhua Wang",
+        "Shan Gao",
+        "Xiudi Ren",
+        "Bin Wang"
+      ],
+      "candidateIds": [
+        "candidate_openalex_cd01e7d44231bf2e"
+      ],
+      "doi": "https://doi.org/10.3390/jmse14242477",
+      "fullTextAvailability": "full_text_available",
+      "indexedDate": null,
+      "openAccessStatus": "gold",
+      "paperId": "paper_doi_c37d387cc1e82944",
+      "processingStatus": "classified",
+      "publicationSource": "Journal of Marine Science and Engineering",
+      "publicationType": "journal",
+      "publishedDate": "2026-12-19",
+      "rank": 4,
+      "rawSources": [
+        {
+          "queryGroup": "core_fowt",
+          "queryTerm": "floating wind turbine",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 1,
+          "rawResultIndex": 5,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind platform",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 3,
+          "rawResultIndex": 7,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        },
+        {
+          "queryGroup": "electrical_and_operations",
+          "queryTerm": "floating wind control",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 10,
+          "rawResultIndex": 1,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        }
+      ],
+      "relevanceAssessment": {
+        "assessmentId": "relevance_paper_doi_c37d387cc1e82944",
+        "classification": "Relevant",
+        "confidence": 0.9,
+        "evidenceBasis": [
+          "title"
+        ],
+        "generatedAt": "2026-12-22T09:17:12.990684+00:00",
+        "modelName": null,
+        "paperId": "paper_doi_c37d387cc1e82944",
+        "promptVersion": null,
+        "reason": "relevant_title_fowt_phrase",
+        "topicTags": [
+          "Angular momentum",
+          "Blade pitch",
+          "Computational fluid dynamics",
+          "Control theory (sociology)",
+          "Electricity generation",
+          "Energy (signal processing)",
+          "Engineering",
+          "Environmental science",
+          "Equations of motion",
+          "Flow (mathematics)",
+          "Flow control (data)",
+          "Marine engineering",
+          "Mechanics",
+          "Momentum (technical analysis)",
+          "Motion control",
+          "Offshore wind power",
+          "Optimal control",
+          "Physics",
+          "Pitch angle",
+          "Pitch control",
+          "Power (physics)",
+          "Power optimization",
+          "Precession",
+          "RADIUS",
+          "Tip-speed ratio",
+          "Torque",
+          "Turbine",
+          "Wave and Wind Energy Systems",
+          "Wind Energy Research and Development",
+          "Wind Turbine Control Systems",
+          "Wind power",
+          "Wind shear",
+          "Wind speed",
+          "Wind wave"
+        ]
+      },
+      "runId": "run_20261222_091712_openalex",
+      "schemaVersion": "pipeline-data-0.1",
+      "selected": true,
+      "selectionReason": "selected_within_limit",
+      "selectionScore": {
+        "components": [
+          {
+            "componentId": "fowt_relevance",
+            "evidence": [
+              "classification: Relevant",
+              "direct FOWT phrase in title",
+              "direct FOWT phrase in abstract",
+              "floating and wind terms in title",
+              "floating and wind terms across metadata",
+              "classifier confidence 0.9"
+            ],
+            "label": "FOWT relevance",
+            "maxScore": 35,
+            "score": 35
+          },
+          {
+            "componentId": "technical_specificity",
+            "evidence": [
+              "technical signal: aerodynamics",
+              "technical signal: hydrodynamics",
+              "technical signal: structures",
+              "technical signal: controls",
+              "technical signal: platform"
+            ],
+            "label": "Technical specificity",
+            "maxScore": 25,
+            "score": 25
+          },
+          {
+            "componentId": "research_value",
+            "evidence": [
+              "research signal: dataset",
+              "research signal: modelling",
+              "research signal: optimization",
+              "research signal: design",
+              "abstract available"
+            ],
+            "label": "Research value",
+            "maxScore": 15,
+            "score": 15
+          },
+          {
+            "componentId": "venue_quality",
+            "evidence": [
+              "venue/source present",
+              "journal publication type",
+              "technical venue/source proxy"
+            ],
+            "label": "Venue quality",
+            "maxScore": 10,
+            "score": 9
+          },
+          {
+            "componentId": "metadata_quality",
+            "evidence": [
+              "DOI present",
+              "source URL present",
+              "authors present",
+              "publication source present",
+              "abstract present",
+              "topic tags present",
+              "full text or abstract available"
+            ],
+            "label": "Metadata quality",
+            "maxScore": 10,
+            "score": 10
+          },
+          {
+            "componentId": "recency",
+            "evidence": [
+              "1 days behind newest candidate"
+            ],
+            "label": "Recency",
+            "maxScore": 5,
+            "score": 4
+          }
+        ],
+        "maxScore": 100,
+        "modelId": "research_selection_score_v1",
+        "total": 98
+      },
+      "sourceIdentifiers": {
+        "doi": "https://doi.org/10.3390/jmse14242477",
+        "openalexId": "https://openalex.org/W7253893850"
+      },
+      "sourceName": "openalex",
+      "sourceUrl": "https://doi.org/10.3390/jmse14242477",
+      "title": "Parameter Optimization for Fluid Momentum Wheel Stabilization Control in Barge-Type Floating Wind Turbines",
+      "topicTags": [
+        "Angular momentum",
+        "Blade pitch",
+        "Computational fluid dynamics",
+        "Control theory (sociology)",
+        "Electricity generation",
+        "Energy (signal processing)",
+        "Engineering",
+        "Environmental science",
+        "Equations of motion",
+        "Flow (mathematics)",
+        "Flow control (data)",
+        "Marine engineering",
+        "Mechanics",
+        "Momentum (technical analysis)",
+        "Motion control",
+        "Offshore wind power",
+        "Optimal control",
+        "Physics",
+        "Pitch angle",
+        "Pitch control",
+        "Power (physics)",
+        "Power optimization",
+        "Precession",
+        "RADIUS",
+        "Tip-speed ratio",
+        "Torque",
+        "Turbine",
+        "Wave and Wind Energy Systems",
+        "Wind Energy Research and Development",
+        "Wind Turbine Control Systems",
+        "Wind power",
+        "Wind shear",
+        "Wind speed",
+        "Wind wave"
+      ]
+    },
+    {
+      "abstract": "Pre-registration bundle uploaded before the first simulation of the rotation runs. It contains the run plan (34 FAST.Farm runs in 17 common-random-number pairs with the C2 verification runs), the mooring designs, the confirmatory hypotheses H_R1 (superiority of a buildable uniform 52 deg mooring rotation over the layout-only design) and H_R2 (non-inferiority against the co-design candidate, margin 1.3296), the rotation scan with its fixed selection rule, and sealed surrogate predictions of the fatigue-damage ratios from the registered two-learner ensemble and a factorized node MLP, including model weights, code and SHA-256 checksums (data/SHA256SUMS, MANIFEST.sha256). The runner refuses to start if any sealed file changes. See README.md for details.",
+      "authors": [
+        "Amar Mondschein"
+      ],
+      "candidateIds": [
+        "candidate_openalex_529a54bcf24ca93d"
+      ],
+      "doi": "https://doi.org/10.5281/zenodo.25457030",
+      "fullTextAvailability": "full_text_available",
+      "indexedDate": null,
+      "openAccessStatus": "green",
+      "paperId": "paper_doi_2b58d812737b3f5f",
+      "processingStatus": "classified",
+      "publicationSource": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publicationType": "unknown",
+      "publishedDate": "2026-12-20",
+      "rank": 5,
+      "rawSources": [
+        {
+          "queryGroup": "platform_and_station_keeping",
+          "queryTerm": "floating wind mooring",
+          "rawPageIndex": 0,
+          "rawQueryIndex": 4,
+          "rawResultIndex": 3,
+          "rawSourcePath": "pipeline\\data\\runs\\run_20261222_091712_openalex\\raw_openalex.json"
+        }
+      ],
+      "relevanceAssessment": {
+        "assessmentId": "relevance_paper_doi_2b58d812737b3f5f",
+        "classification": "Relevant",
+        "confidence": 0.9,
+        "evidenceBasis": [
+          "title"
+        ],
+        "generatedAt": "2026-12-22T09:17:12.990684+00:00",
+        "modelName": null,
+        "paperId": "paper_doi_2b58d812737b3f5f",
+        "promptVersion": null,
+        "reason": "relevant_title_fowt_phrase",
+        "topicTags": [
+          "Wave and Wind Energy Systems",
+          "Wind Energy Research and Development",
+          "Offshore Engineering and Technologies",
+          "Rotation (mathematics)",
+          "Marine engineering",
+          "Mooring",
+          "Checksum",
+          "Structural engineering",
+          "Margin (machine learning)",
+          "Windmill",
+          "Engineering",
+          "Bundle",
+          "Selection (genetic algorithm)",
+          "Tower",
+          "Geology",
+          "Simulation",
+          "Computer science",
+          "Code (set theory)",
+          "Winch",
+          "Stiffness",
+          "Monorail",
+          "Baffle"
+        ]
+      },
+      "runId": "run_20261222_091712_openalex",
+      "schemaVersion": "pipeline-data-0.1",
+      "selected": true,
+      "selectionReason": "selected_within_limit",
+      "selectionScore": {
+        "components": [
+          {
+            "componentId": "fowt_relevance",
+            "evidence": [
+              "classification: Relevant",
+              "direct FOWT phrase in title",
+              "floating and wind terms in title",
+              "floating and wind terms across metadata",
+              "classifier confidence 0.9"
+            ],
+            "label": "FOWT relevance",
+            "maxScore": 35,
+            "score": 35
+          },
+          {
+            "componentId": "technical_specificity",
+            "evidence": [
+              "technical signal: hydrodynamics",
+              "technical signal: station keeping",
+              "technical signal: structures",
+              "technical signal: numerical methods"
+            ],
+            "label": "Technical specificity",
+            "maxScore": 25,
+            "score": 20
+          },
+          {
+            "componentId": "research_value",
+            "evidence": [
+              "research signal: dataset",
+              "research signal: modelling",
+              "research signal: optimization",
+              "research signal: design",
+              "abstract available"
+            ],
+            "label": "Research value",
+            "maxScore": 15,
+            "score": 15
+          },
+          {
+            "componentId": "venue_quality",
+            "evidence": [
+              "venue/source present",
+              "publication type: unknown",
+              "research repository or dataset source"
+            ],
+            "label": "Venue quality",
+            "maxScore": 10,
+            "score": 6
+          },
+          {
+            "componentId": "metadata_quality",
+            "evidence": [
+              "DOI present",
+              "source URL present",
+              "authors present",
+              "publication source present",
+              "abstract present",
+              "topic tags present",
+              "full text or abstract available"
+            ],
+            "label": "Metadata quality",
+            "maxScore": 10,
+            "score": 10
+          },
+          {
+            "componentId": "recency",
+            "evidence": [
+              "0 days behind newest candidate"
+            ],
+            "label": "Recency",
+            "maxScore": 5,
+            "score": 5
+          }
+        ],
+        "maxScore": 100,
+        "modelId": "research_selection_score_v1",
+        "total": 91
+      },
+      "sourceIdentifiers": {
+        "doi": "https://doi.org/10.5281/zenodo.25457030",
+        "openalexId": "https://openalex.org/W7253485279"
+      },
+      "sourceName": "openalex",
+      "sourceUrl": "https://doi.org/10.5281/zenodo.25457030",
+      "title": "Pre-registration: uniform mooring rotation vs. co-design in a floating wind farm (FAST.Farm, DFF 3.0)",
+      "topicTags": [
+        "Wave and Wind Energy Systems",
+        "Wind Energy Research and Development",
+        "Offshore Engineering and Technologies",
+        "Rotation (mathematics)",
+        "Marine engineering",
+        "Mooring",
+        "Checksum",
+        "Structural engineering",
+        "Margin (machine learning)",
+        "Windmill",
+        "Engineering",
+        "Bundle",
+        "Selection (genetic algorithm)",
+        "Tower",
+        "Geology",
+        "Simulation",
+        "Computer science",
+        "Code (set theory)",
+        "Winch",
+        "Stiffness",
+        "Monorail",
+        "Baffle"
+      ]
+    }
+  ],
+  "sourceName": "openalex",
+  "weekEnd": "2026-12-20",
+  "weekStart": "2026-12-14"
+}

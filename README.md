@@ -89,7 +89,7 @@ CI uses Python 3.14 and Node 24.
 - [web/](web/) contains the site, data, adapters, Subscribe subsystem, and web tests.
 - [tools/](tools/) contains local workflow helpers.
 - [docs/](docs/) contains durable references, weekly records, and audits.
-- [skills/](skills/) contains repository workflows, linked by task in the
+- [.agents/skills/](.agents/skills/) contains repository workflows, linked by task in the
   [module map](PROJECT_HANDOVER.md#repository-skills).
 
 Start a new session with [START_HERE.md](START_HERE.md). Use

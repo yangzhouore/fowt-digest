@@ -5,7 +5,7 @@ const { createHash, randomUUID } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseArgs } = require("node:util");
-const policy = require("../../skills/project-status-review/review-policy.json");
+const policy = require("../../.agents/skills/project-status-review/review-policy.json");
 
 const PROJECTS = "web/data/projects/projects.json";
 const EVIDENCE = "web/data/projects/public-evidence.json";

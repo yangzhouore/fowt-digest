@@ -1,6 +1,6 @@
 # Weekly publication audit: 5-11 October 2026
 
-Skills: `skills/fowt-paper/SKILL.md` and `skills/fowt-news/SKILL.md`. Both editions cover the same completed publication window. No scoring model, weights, source registry, UI, project dataset or architecture changed.
+Skills: `.agents/skills/fowt-paper/SKILL.md` and `.agents/skills/fowt-news/SKILL.md`. Both editions cover the same completed publication window. No scoring model, weights, source registry, UI, project dataset or architecture changed.
 
 ## Research
 

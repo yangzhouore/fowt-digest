@@ -108,18 +108,18 @@ and satisfies the digest guardrails.
 
 ## Weekly Content and Project Workflows
 
-- Research: use `skills/fowt-paper/SKILL.md`, collect the exact publication
+- Research: use `.agents/skills/fowt-paper/SKILL.md`, collect the exact publication
   window, classify/score/rank with the existing pipeline, and select up to the
   configured limit (weekly workflow: five). Publish the accepted digest. Retain
   or reconstruct the candidate pool separately under
   `web/data/research-candidates/<weekEnd>.json` and register it in
   `web/data/research-candidate-adapter.ts`; the publisher does not do this.
-- Engineering: use `skills/fowt-news/SKILL.md`, discover registry-bounded weekly
+- Engineering: use `.agents/skills/fowt-news/SKILL.md`, discover registry-bounded weekly
   candidates before scoring and diversity-aware selection. Commit source
   records, candidates, diagnostics, and up to five highlights under
   `web/data/briefings/<weekEnd>.json`; register the edition in
   `web/data/engineering-briefing-adapter.ts`. There is no Engineering publisher CLI.
-- Project Intelligence: use `skills/fowt-project-intelligence/SKILL.md` for
+- Project Intelligence: use `.agents/skills/fowt-project-intelligence/SKILL.md` for
   requested project audits/batches in `web/data/projects/projects.json`. Keep
   factual identity, timelines, and relationships separate from optional sourced
   assessment/inferences, FID status, readiness gates, and watchpoints.

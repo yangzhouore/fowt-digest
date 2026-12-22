@@ -47,7 +47,7 @@ material when the task needs that evidence.
 | Committed editions, projects, events, and adapters | [web/data/](web/data/) |
 | Subscribe delivery, tokens, and migration | [web/subscribe/](web/subscribe/) |
 | Test commands and CI | [web/package.json](web/package.json), [CI workflow](.github/workflows/ci.yml) |
-| Detailed references and repository skills | [docs/](docs/), [skills/](skills/) |
+| Detailed references and repository skills | [docs/](docs/), [.agents/skills/](.agents/skills/) |
 
 For weekly production, use the [publishing workflow](docs/WEBSITE_PUBLISHING_WORKFLOW.md)
 and the task-specific skills listed in the [module map](PROJECT_HANDOVER.md#repository-skills).

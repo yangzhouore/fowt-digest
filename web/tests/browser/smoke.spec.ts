@@ -1,4 +1,5 @@
 import { test as base, expect, type Page } from "@playwright/test";
+import { getAllEngineeringBriefings } from "../../data/engineering-briefing-adapter";
 import evidence from "../../data/projects/public-evidence.json";
 import { selectDarkTheme } from "./theme";
 
@@ -507,14 +508,21 @@ test("Engineering search matches edition dates and combines with region filters"
   await expect(editions).toHaveCount(1);
   const categories = page.getByRole("group", { name: "Filter by category" });
   await expect(categories.getByRole("button")).toHaveCount(8);
+  const policyEdition = getAllEngineeringBriefings().find(({ items }) =>
+    items.some(({ category, region }) => category === "policy" && region === "Europe"),
+  );
+  if (!policyEdition) throw new Error("Expected an edition with European policy coverage");
+  const policyItems = policyEdition.items.filter(({ category }) => category === "policy");
+  await input.fill(policyEdition.dateRange);
   await categories.getByRole("button", { name: "Policy", exact: true }).click();
   const contexts = page.locator(".engineering-news-copy > p");
-  await expect(contexts.first()).toBeVisible();
+  await expect(contexts).toHaveCount(policyItems.length);
   for (const context of await contexts.allTextContents()) {
     expect(context).toMatch(/^policy \/ /);
   }
   await page.getByRole("button", { name: "Europe", exact: true }).click();
-  for (const context of await page.locator(".engineering-news-copy > p").allTextContents()) {
+  await expect(contexts).toHaveCount(policyItems.filter(({ region }) => region === "Europe").length);
+  for (const context of await contexts.allTextContents()) {
     expect(context).toContain("Europe");
   }
   await expect(page.getByRole("button", { name: "Clear filters" })).toHaveCount(0);

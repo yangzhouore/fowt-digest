@@ -1,0 +1,831 @@
+{
+  "schemaVersion": "engineering-briefing.v1",
+  "weekStart": "2026-12-14",
+  "weekEnd": "2026-12-20",
+  "generatedAt": "2026-12-22T09:19:04.321Z",
+  "checkedResultCount": 2,
+  "sourceRecords": [
+    {
+      "sourceRecordId": "eng-src-2026-12-20-nextfloat",
+      "candidateStatus": "candidate",
+      "sourceType": "company_announcement",
+      "publisher": "X1 Wind",
+      "publishedDate": "2026-12-17",
+      "sourceUrl": "https://www.x1wind.com/news/the-nextfloat-project-receives-horizon-europe-go-decision/",
+      "title": "The NextFloat Project Receives Horizon Europe ?GO? Decision",
+      "sourceText": "X1 Wind reports that the European Commission cleared the Horizon Europe demonstration milestone for the X100 floating wind platform at PlemCat. The review covered turbine integration, anchoring and mooring, and electrical connections. X1 Wind says final construction authorization and financial close remain outstanding.",
+      "retrievedAt": "2026-12-22T09:19:04.321Z",
+      "collectionMethod": "manual",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    },
+    {
+      "sourceRecordId": "eng-src-2026-12-20-nextfloat-trade",
+      "candidateStatus": "duplicate_event",
+      "sourceType": "industry_news",
+      "publisher": "offshoreWIND.biz",
+      "publishedDate": "2026-12-17",
+      "sourceUrl": "https://www.offshorewind.biz/2026/12/17/nextfloat-project-gets-european-commission-go-ahead-for-floating-wind-demonstrator-in-spain",
+      "title": "NextFloat Project Gets European Commission Go-Ahead for Floating Wind Demonstrator in Spain",
+      "sourceText": "The trade report covers the same Horizon Europe decision and identifies the X100 as an 8.5 MW demonstrator.",
+      "retrievedAt": "2026-12-22T09:19:04.321Z",
+      "collectionMethod": "manual",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    },
+    {
+      "sourceRecordId": "eng-src-2026-12-20-bardex",
+      "candidateStatus": "candidate",
+      "sourceType": "industry_news",
+      "publisher": "offshoreWIND.biz",
+      "publishedDate": "2026-12-16",
+      "sourceUrl": "https://www.offshorewind.biz/2026/12/16/bardex-details-floating-wind-launch-and-recovery-project-with-port-talbot",
+      "title": "Bardex Details Floating Wind Launch and Recovery Project with Port Talbot",
+      "sourceText": "Reporting on Bardex?s 15 December announcement describes concept validation and detailed engineering estimates for a shiplift and floating dock at ABP Port Talbot and other UK ports. Planned estimates cover chain jacks, hydraulic and control equipment and rail transfer bogies for assembled turbines.",
+      "retrievedAt": "2026-12-22T09:19:04.321Z",
+      "collectionMethod": "manual",
+      "licenseNote": "Public source. Concise attributed factual paraphrase retained. No broader republication rights assumed."
+    }
+  ],
+  "briefingItems": [
+    {
+      "briefingItemId": "eng-item-2026-12-20-bardex",
+      "title": "Bardex outlines engineering work for floating wind launch at Port Talbot",
+      "oneLineSummary": "The study will validate shiplift and floating dock concepts and develop estimates for transferring assembled turbines.",
+      "category": "technology",
+      "region": "Europe",
+      "sourceRecordIds": [
+        "eng-src-2026-12-20-bardex"
+      ],
+      "sourceUrl": "https://www.offshorewind.biz/2026/12/16/bardex-details-floating-wind-launch-and-recovery-project-with-port-talbot",
+      "explanation": "Reporting on Bardex?s 15 December announcement describes concept validation and detailed engineering estimates for a shiplift and floating dock at ABP Port Talbot and other UK ports. Planned estimates cover chain jacks, hydraulic and control equipment and rail transfer bogies for assembled turbines.",
+      "whyItMatters": "The design work adds technical detail to the prior funding announcement. It is an option study, with equipment procurement and construction yet to be established.",
+      "engineeringTopics": [
+        "Shiplift",
+        "Floating dock",
+        "Rail transfer"
+      ]
+    },
+    {
+      "briefingItemId": "eng-item-2026-12-20-nextfloat",
+      "title": "NextFloat clears the Horizon Europe demonstration gate",
+      "oneLineSummary": "The programme decision advances plans for X1 Wind?s X100 platform at Spain?s PlemCat test site.",
+      "category": "project",
+      "region": "Europe",
+      "sourceRecordIds": [
+        "eng-src-2026-12-20-nextfloat",
+        "eng-src-2026-12-20-nextfloat-trade"
+      ],
+      "sourceUrl": "https://www.x1wind.com/news/the-nextfloat-project-receives-horizon-europe-go-decision/",
+      "explanation": "X1 Wind reports that the European Commission cleared the Horizon Europe demonstration milestone for the X100 floating wind platform at PlemCat. The review covered turbine integration, anchoring and mooring, and electrical connections. X1 Wind says final construction authorization and financial close remain outstanding.",
+      "whyItMatters": "The programme decision validates the demonstration plan. Final construction authorization and financial close still lie ahead.",
+      "engineeringTopics": [
+        "Demonstration milestone",
+        "Anchoring and mooring",
+        "Turbine integration"
+      ]
+    }
+  ],
+  "engineeringSelection": {
+    "candidatePoolType": "reconstructed_historical_registry_source_pool",
+    "collectionAudit": {
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "sourcePolicy": "docs/ENGINEERING_SOURCE_POLICY.md",
+      "sourceRegistry": "web/data/engineering-source-registry.json",
+      "sourceUniverse": "Reconstructed review of the exact weekly window. Grouped registry-domain discovery and focused review of linked primary sources. Counts capture distinct dated records retained for review, not search hits.",
+      "sourcesAttempted": 42,
+      "sourcesSuccessfullyCollected": 1,
+      "sourcesFailed": 41,
+      "rawItemsCollected": 3,
+      "itemsAfterDateFiltering": 3,
+      "itemsAfterFowtRelevanceFiltering": 3,
+      "duplicateEventOverlapsRemoved": 1,
+      "candidatePoolSize": 2,
+      "attemptedSources": [
+        {
+          "sourceId": "boem-renewable-energy",
+          "publisher": "Bureau of Ocean Energy Management",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:sumitomocorp.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "crown-estate-scotland-news",
+          "publisher": "Crown Estate Scotland",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:sumitomocorp.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "japan-mlit-press",
+          "publisher": "Japan Ministry of Land, Infrastructure, Transport and Tourism",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:sumitomocorp.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "gwerthwchigymru-procurement",
+          "publisher": "GwerthwchiGymru / Associated British Ports",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:sumitomocorp.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "cierco-energy-news",
+          "publisher": "Cierco Energy",
+          "sourceClass": "developers_project_owners",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:sumitomocorp.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "sumitomo-corporation-news",
+          "publisher": "Sumitomo Corporation",
+          "sourceClass": "developers_project_owners",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:boem.gov OR site:crownestatescotland.com OR site:mlit.go.jp OR site:gwerthwchigymru.llyw.cymru OR site:ciercoenergy.com OR site:sumitomocorp.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "cnooc-news",
+          "publisher": "CNOOC",
+          "sourceClass": "developers_project_owners",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com OR site:bw-ideol.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "ge-vernova-news",
+          "publisher": "GE Vernova",
+          "sourceClass": "turbine_oems",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com OR site:bw-ideol.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "vestas-news",
+          "publisher": "Vestas",
+          "sourceClass": "turbine_oems",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com OR site:bw-ideol.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "mingyang-news",
+          "publisher": "Mingyang Smart Energy",
+          "sourceClass": "turbine_oems",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com OR site:bw-ideol.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "principle-power-news",
+          "publisher": "Principle Power",
+          "sourceClass": "floating_platform_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com OR site:bw-ideol.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "bw-ideol-news",
+          "publisher": "BW Ideol",
+          "sourceClass": "floating_platform_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:cnooc.com.cn OR site:gevernova.com OR site:vestas.com OR site:myse.com.cn OR site:principlepower.com OR site:bw-ideol.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "aikido-technologies-news",
+          "publisher": "Aikido Technologies",
+          "sourceClass": "floating_platform_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com OR site:hitachienergy.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "encomara-news",
+          "publisher": "Encomara",
+          "sourceClass": "mooring_anchor_suppliers",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com OR site:hitachienergy.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "mooreast-news",
+          "publisher": "Mooreast",
+          "sourceClass": "mooring_anchor_suppliers",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com OR site:hitachienergy.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "prysmian-news",
+          "publisher": "Prysmian",
+          "sourceClass": "cable_electrical_grid_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com OR site:hitachienergy.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "nexans-news",
+          "publisher": "Nexans",
+          "sourceClass": "cable_electrical_grid_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com OR site:hitachienergy.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "hitachi-energy-news",
+          "publisher": "Hitachi Energy",
+          "sourceClass": "cable_electrical_grid_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:aikidotechnologies.com OR site:encomara.com OR site:mooreast.com OR site:prysmian.com OR site:nexans.com OR site:hitachienergy.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "brestport-news",
+          "publisher": "BrestPort",
+          "sourceClass": "ports_fabrication",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com OR site:ww2.eagle.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "haventus-news",
+          "publisher": "Haventus",
+          "sourceClass": "ports_fabrication",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com OR site:ww2.eagle.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "heerema-news",
+          "publisher": "Heerema Marine Contractors",
+          "sourceClass": "installation_vessel_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com OR site:ww2.eagle.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "boskalis-news",
+          "publisher": "Boskalis",
+          "sourceClass": "installation_vessel_companies",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com OR site:ww2.eagle.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "dnv-news",
+          "publisher": "DNV",
+          "sourceClass": "certification_standards",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com OR site:ww2.eagle.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "abs-news",
+          "publisher": "ABS",
+          "sourceClass": "certification_standards",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:brest.port.bzh OR site:haventus.com OR site:heerema.com OR site:boskalis.com OR site:dnv.com OR site:ww2.eagle.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "asme-omae",
+          "publisher": "ASME OMAE",
+          "sourceClass": "certification_standards",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr OR site:aivp.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "cognite-news",
+          "publisher": "Cognite",
+          "sourceClass": "engineering_software_digital",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr OR site:aivp.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "rewind-news",
+          "publisher": "ReWind",
+          "sourceClass": "engineering_software_digital",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr OR site:aivp.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "carbon-trust-news",
+          "publisher": "Carbon Trust",
+          "sourceClass": "industry_associations",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr OR site:aivp.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "bretagne-ocean-power-news",
+          "publisher": "Bretagne Ocean Power",
+          "sourceClass": "industry_associations",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr OR site:aivp.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "aivp-news",
+          "publisher": "AIVP",
+          "sourceClass": "industry_associations",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:omae.secure-platform.com OR site:cognite.com OR site:rewind.energy OR site:carbontrust.com OR site:bretagneoceanpower.fr OR site:aivp.org) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "scio-xinhua",
+          "publisher": "SCIO / Xinhua",
+          "sourceClass": "government_regulator_seabed_authority",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:scio.gov.cn OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "offshorewind-biz",
+          "publisher": "offshoreWIND.biz",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "succeeded",
+          "rawItemsDiscovered": 3,
+          "dateWindowItems": 3,
+          "fowtRelevantItems": 3,
+          "result": "verified_review_inventory_retained",
+          "note": "Registry trade discovery plus focused follow-ups. This discovery path includes dated primary records retained outside the seed publisher.",
+          "sourceRecordIds": [
+            "eng-src-2026-12-20-nextfloat",
+            "eng-src-2026-12-20-nextfloat-trade",
+            "eng-src-2026-12-20-bardex"
+          ],
+          "searchQuery": "(site:scio.gov.cn OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "deepwind",
+          "publisher": "DeepWind",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:scio.gov.cn OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "energy-global-wind",
+          "publisher": "Energy Global",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:scio.gov.cn OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "ocean-news-technology",
+          "publisher": "Ocean News & Technology",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:scio.gov.cn OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "offshore-magazine",
+          "publisher": "Offshore Magazine",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:scio.gov.cn OR site:offshorewind.biz OR site:deepwind.jp OR site:energyglobal.com OR site:oceannews.com OR site:offshore-mag.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "wind-systems-magazine",
+          "publisher": "Wind Systems Magazine",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "stanford-events",
+          "publisher": "Stanford University",
+          "sourceClass": "conferences_universities",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "baird-maritime",
+          "publisher": "Baird Maritime",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "eco-magazine",
+          "publisher": "ECO Magazine",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "offshore-source",
+          "publisher": "Offshore Source",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        },
+        {
+          "sourceId": "korea-offshore-wind-intelligence",
+          "publisher": "Korea Offshore Wind Intelligence",
+          "sourceClass": "offshore_wind_trade_press",
+          "collectionStatus": "failed_or_no_weekly_candidate",
+          "rawItemsDiscovered": 0,
+          "dateWindowItems": 0,
+          "fowtRelevantItems": 0,
+          "result": "no_verified_weekly_candidate_retained",
+          "note": "Grouped registry search. Zero denotes no retained record, without implying a publisher outage or complete source coverage.",
+          "sourceRecordIds": [],
+          "searchQuery": "(site:windsystemsmag.com OR site:events.stanford.edu OR site:bairdmaritime.com OR site:ecomagazine.com OR site:offshoresource.com OR site:koreaoffshorewind.com) (\"floating wind\" OR \"floating offshore wind\" OR \"offshore wind mooring\") after:2026-12-13 before:2026-12-21"
+        }
+      ]
+    },
+    "selectionModel": {
+      "id": "engineering_selection_score_v1",
+      "label": "Engineering Selection Score",
+      "description": "Deterministic 100-point score computed from source-backed Engineering source records before diversity-aware selection.",
+      "components": [
+        {
+          "componentId": "engineering_relevance",
+          "label": "Engineering relevance",
+          "maxScore": 30
+        },
+        {
+          "componentId": "project_company",
+          "label": "Project / company",
+          "maxScore": 25
+        },
+        {
+          "componentId": "technology",
+          "label": "Technology",
+          "maxScore": 20
+        },
+        {
+          "componentId": "policy_market",
+          "label": "Policy / market",
+          "maxScore": 15
+        },
+        {
+          "componentId": "source_quality",
+          "label": "Source quality",
+          "maxScore": 10
+        }
+      ],
+      "diversityRules": [
+        "Rank candidates by Engineering Selection Score.",
+        "Prefer not to select two primary highlights from the same detected project group when enough alternatives exist.",
+        "Use source record ID as the final deterministic tie-breaker."
+      ]
+    },
+    "candidates": [
+      {
+        "candidateId": "eng-src-2026-12-20-bardex",
+        "sourceRecordId": "eng-src-2026-12-20-bardex",
+        "selected": true,
+        "selectedBriefingItemId": "eng-item-2026-12-20-bardex",
+        "rawRank": 1,
+        "finalRank": 1,
+        "selectionReason": "selected_after_diversity",
+        "diversityReason": "Selected by score while adding source/project coverage.",
+        "engineeringSelectionScore": {
+          "modelId": "engineering_selection_score_v1",
+          "total": 40,
+          "maxScore": 100,
+          "components": [
+            {
+              "componentId": "engineering_relevance",
+              "label": "Engineering relevance",
+              "score": 22,
+              "maxScore": 30,
+              "evidence": [
+                "floating wind signal",
+                "engineering signals: engineering, port, ports"
+              ]
+            },
+            {
+              "componentId": "project_company",
+              "label": "Project / company",
+              "score": 7,
+              "maxScore": 25,
+              "evidence": [
+                "named project/company signals: port talbot",
+                "project/company event signals: project"
+              ]
+            },
+            {
+              "componentId": "technology",
+              "label": "Technology",
+              "score": 5,
+              "maxScore": 20,
+              "evidence": [
+                "technology signal: ports"
+              ]
+            },
+            {
+              "componentId": "policy_market",
+              "label": "Policy / market",
+              "score": 0,
+              "maxScore": 15,
+              "evidence": []
+            },
+            {
+              "componentId": "source_quality",
+              "label": "Source quality",
+              "score": 6,
+              "maxScore": 10,
+              "evidence": [
+                "industry news source type"
+              ]
+            }
+          ]
+        },
+        "diversitySignals": {
+          "publisher": "offshoreWIND.biz",
+          "projectGroup": "port_talbot_celtic_sea",
+          "topicGroup": "ports",
+          "regionHint": "Europe"
+        }
+      },
+      {
+        "candidateId": "eng-src-2026-12-20-nextfloat",
+        "sourceRecordId": "eng-src-2026-12-20-nextfloat",
+        "selected": true,
+        "selectedBriefingItemId": "eng-item-2026-12-20-nextfloat",
+        "rawRank": 2,
+        "finalRank": 2,
+        "selectionReason": "selected_after_diversity",
+        "diversityReason": "Selected by score while adding source/project coverage.",
+        "engineeringSelectionScore": {
+          "modelId": "engineering_selection_score_v1",
+          "total": 33,
+          "maxScore": 100,
+          "components": [
+            {
+              "componentId": "engineering_relevance",
+              "label": "Engineering relevance",
+              "score": 20,
+              "maxScore": 30,
+              "evidence": [
+                "floating wind signal",
+                "engineering signals: mooring, platform"
+              ]
+            },
+            {
+              "componentId": "project_company",
+              "label": "Project / company",
+              "score": 3,
+              "maxScore": 25,
+              "evidence": [
+                "project/company event signals: project"
+              ]
+            },
+            {
+              "componentId": "technology",
+              "label": "Technology",
+              "score": 0,
+              "maxScore": 20,
+              "evidence": []
+            },
+            {
+              "componentId": "policy_market",
+              "label": "Policy / market",
+              "score": 2,
+              "maxScore": 15,
+              "evidence": [
+                "company announcement source type"
+              ]
+            },
+            {
+              "componentId": "source_quality",
+              "label": "Source quality",
+              "score": 8,
+              "maxScore": 10,
+              "evidence": [
+                "company announcement source type"
+              ]
+            }
+          ]
+        },
+        "diversitySignals": {
+          "publisher": "X1 Wind",
+          "projectGroup": null,
+          "topicGroup": "engineering",
+          "regionHint": "Europe"
+        }
+      }
+    ]
+  }
+}

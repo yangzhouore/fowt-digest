@@ -90,10 +90,10 @@ of current identity.
 
 | Task | Skill |
 | --- | --- |
-| Weekly Research collection and selection | [fowt-paper](skills/fowt-paper/SKILL.md) |
-| Weekly Engineering source discovery and review | [fowt-news](skills/fowt-news/SKILL.md) |
-| Frontend design, implementation, and visual review | [fowt-digest-ui](skills/fowt-digest-ui/SKILL.md) |
-| Industry Map layout, content, and evidence | [fowt-industry-map](skills/fowt-industry-map/SKILL.md) |
-| Individual project research and editorial assessment | [fowt-project-intelligence](skills/fowt-project-intelligence/SKILL.md) |
-| Manual portfolio monitoring, review batches, and authorized publication | [project-status-review](skills/project-status-review/SKILL.md) · [Runbook](docs/PROJECT_STATUS_REVIEW.md) |
-| Company Intelligence research and event maintenance | [company-intelligence](skills/company-intelligence/SKILL.md) |
+| Weekly Research collection and selection | [fowt-paper](.agents/skills/fowt-paper/SKILL.md) |
+| Weekly Engineering source discovery and review | [fowt-news](.agents/skills/fowt-news/SKILL.md) |
+| Frontend design, implementation, and visual review | [fowt-digest-ui](.agents/skills/fowt-digest-ui/SKILL.md) |
+| Industry Map layout, content, and evidence | [fowt-industry-map](.agents/skills/fowt-industry-map/SKILL.md) |
+| Individual project research and editorial assessment | [fowt-project-intelligence](.agents/skills/fowt-project-intelligence/SKILL.md) |
+| Manual portfolio monitoring, review batches, and authorized publication | [project-status-review](.agents/skills/project-status-review/SKILL.md) · [Runbook](docs/PROJECT_STATUS_REVIEW.md) |
+| Company Intelligence research and event maintenance | [company-intelligence](.agents/skills/company-intelligence/SKILL.md) |

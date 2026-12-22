@@ -98,7 +98,7 @@ workflow. See the [publishing guide](WEBSITE_PUBLISHING_WORKFLOW.md).
 - `tools/`: local publication/validation helper.
 - `web/`: committed intelligence, adapters, validators, Next.js presentation,
   and the isolated Subscribe subsystem.
-- `skills/`: repository procedures, indexed in the [handover](../PROJECT_HANDOVER.md#repository-skills).
+- `.agents/skills/`: repository procedures, indexed in the [handover](../PROJECT_HANDOVER.md#repository-skills).
 - [CI](../.github/workflows/ci.yml): pipeline tests, website validation and build,
   Chromium smoke, and whitespace checks for PRs and pushes to `main`. Manual
   dispatch is supported.

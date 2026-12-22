@@ -1,6 +1,6 @@
 # Weekly review draft: 12-18 October 2026
 
-Prepared with `skills/fowt-paper/SKILL.md` and `skills/fowt-news/SKILL.md`. Work remains uncommitted on `content/weekly-2026-10-18`; no push, PR or production publication is authorized for this task.
+Prepared with `.agents/skills/fowt-paper/SKILL.md` and `.agents/skills/fowt-news/SKILL.md`. Work remains uncommitted on `content/weekly-2026-10-18`; no push, PR or production publication is authorized for this task.
 
 ## Research - partial collection
 

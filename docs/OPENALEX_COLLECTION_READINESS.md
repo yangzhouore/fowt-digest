@@ -3,6 +3,10 @@
 Date: 2026-11-09. Branch: `fix/openalex-collection-readiness`.
 Base: main `4e743c6`, including merged guide PR #51.
 
+The setup below applies to current collection. Test counts and upstream access
+observations in the verification section record the November review. See the
+[weekly records](weekly/) for later collection outcomes.
+
 ## Problem and scope
 
 The November 1 collection attempted only five of thirteen queries, encountered

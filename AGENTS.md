@@ -14,6 +14,10 @@ Open other reference documents only when the task requires them. Do not read
 resolve an ambiguity. Current milestone scope and current status override older
 historical notes.
 
+Use the [repository skill inventory](PROJECT_HANDOVER.md#repository-skills) to
+choose a workflow. Open Codex in the relevant checkout so it discovers the
+seven skills under `.agents/skills/`.
+
 For UI or visual work, read [Design System v1.7](docs/DESIGN_SYSTEM_V1_7.md)
 before changing presentation.
 For FOWT Digest frontend design, implementation, or visual review, also read
@@ -85,9 +89,16 @@ git diff --check
 Use narrower checks only when the task explicitly does not affect the full
 surface, and state what was not run.
 
+For release acceptance, also run the [shared Chromium smoke suite](web/tests/browser/README.md)
+after the build and verify hosted CI for the exact PR head. Run the focused
+country-guide suite when touching guide behavior. For skill changes, verify
+discovery in the updated checkout and exercise any affected helper.
+
 ## Git Discipline
 
 Never work directly on `main` for feature or maintenance work unless the user
 explicitly asks. Do not revert user changes. Do not use destructive git commands
 unless explicitly requested and approved. Merge to `main` only after acceptance
 passes and the user requests the merge.
+Follow the [release checklist](docs/RELEASE_WORKFLOW.md) for version selection,
+approval, annotated tags, and branch cleanup.

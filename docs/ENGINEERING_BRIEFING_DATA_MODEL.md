@@ -67,8 +67,9 @@ Allowed `collectionMethod` values for the initial contract:
 - `approved_api`
 - `approved_scrape`
 
-Only `manual` is in scope before a later implementation milestone approves any
-automated access method.
+Weekly production uses manual, registry-bounded collection. The other values
+are accepted source-record metadata. See the [source policy](ENGINEERING_SOURCE_POLICY.md)
+for the current collection boundary.
 
 ## Engineering Briefing Item
 

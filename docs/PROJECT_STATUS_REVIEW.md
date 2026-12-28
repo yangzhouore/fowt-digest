@@ -1,23 +1,24 @@
 # Project status review v1.1
 
-Use [project-status-review](../.agents/skills/project-status-review/SKILL.md) for portfolio batches and [fowt-project-intelligence](../.agents/skills/fowt-project-intelligence/SKILL.md) for individual research and editorial assessments. Initial gaps come from the [Phase 1–8 readiness assessment](PROJECT_STATUS_REVIEW_READINESS_2026-12-21.md). The projects and evidence data remain the source of truth for facts and review history.
+Use [fowt-project-status-review](../.agents/skills/fowt-project-status-review/SKILL.md) for portfolio batches and [fowt-project-intelligence](../.agents/skills/fowt-project-intelligence/SKILL.md) for individual research and editorial assessments. Initial gaps come from the [Phase 1–8 readiness assessment](PROJECT_STATUS_REVIEW_READINESS_2026-12-21.md). The projects and evidence data remain the source of truth for facts and review history.
 
 ## Invoke in Codex
 
-Open a checkout containing the [repository skill](../.agents/skills/project-status-review/SKILL.md). Select the Skill or type its name with the prompt. Start a fresh session in that checkout if the picker has not refreshed.
+Open a checkout containing the [repository skill](../.agents/skills/fowt-project-status-review/SKILL.md). Select the Skill or type its name with the prompt. Start a fresh session in that checkout if the picker has not refreshed.
 
 | Mode | Prompt in Codex |
 | --- | --- |
-| Incremental | `$project-status-review Run the default incremental review.` |
-| Dry-run | `$project-status-review Plan a dry-run for Ayre, Buchan, MarramWind and Bellrock.` |
-| Full | `$project-status-review Begin a full portfolio review in resumable batches.` |
-| One project | `$project-status-review Review project marramwind.` |
-| Resume | `$project-status-review Resume the active batch in its audit worktree.` |
-| Publish | `$project-status-review Publish the validated batch to origin/main. I authorize publication.` |
-| Pull request | `$project-status-review Open a PR for this validated batch. Leave it for manual merge.` |
-| After merge | `$project-status-review Reconcile merged PR #87 in its original worktree.` |
+| Incremental | `$fowt-project-status-review Run the default incremental review.` |
+| Dry-run | `$fowt-project-status-review Plan a dry-run for Ayre, Buchan, MarramWind and Bellrock.` |
+| Full | `$fowt-project-status-review Begin a full portfolio review in resumable batches.` |
+| One project | `$fowt-project-status-review Review project marramwind.` |
+| Resume | `$fowt-project-status-review Resume the active batch in its audit worktree.` |
+| Publish | `$fowt-project-status-review Publish the validated batch to origin/main. I authorize publication.` |
+| Pull request | `$fowt-project-status-review Open a PR for this validated batch. Leave it for manual merge.` |
+| After merge | `$fowt-project-status-review Reconcile merged PR #87 in its original worktree.` |
 
-These are Codex prompts. The following commands operate the repository helper.
+These are Codex prompts. The skill name uses the `fowt-` prefix. The helper
+command and Git-common-directory checkpoint path retain their original names.
 
 ## Plan and record
 
@@ -32,7 +33,7 @@ node web/scripts/project-status-review.js start --next
 
 `plan` is read-only. `start` requires a clean isolated checkout at freshly fetched `origin/main`. Use `--max 2` for demanding cases or a larger explicit limit when requested. Plans also accept `--today YYYY-MM-DD` for reproducible dry-runs. Full mode retains the unselected canonical IDs. After closing each batch, use `start --next` in a clean checkout based on fetched main.
 
-[The policy](../.agents/skills/project-status-review/review-policy.json) sets four projects and about 60 minutes. Verified triggers and overdue critical checks come before other open and routine checks. Active milestones are due after 30 days, ongoing development after 75, operating projects after 180, and quiet or closed cases after 365. A verified new trigger can bring a task forward with `--trigger <project-id>/<gap-id>`. Full and explicitly targeted modes can check cases ahead of ordinary cadence.
+[The policy](../.agents/skills/fowt-project-status-review/review-policy.json) sets four projects and about 60 minutes. Verified triggers and overdue critical checks come before other open and routine checks. Active milestones are due after 30 days, ongoing development after 75, operating projects after 180, and quiet or closed cases after 365. A verified new trigger can bring a task forward with `--trigger <project-id>/<gap-id>`. Full and explicitly targeted modes can check cases ahead of ordinary cadence.
 
 Inaccessible sources retry after 7, 30 and then 90 days per source. Reuse the same source ID or register URL to keep retry history together. Respect publisher access limits. Record absent future milestones as monitoring triggers and private terms as nonpublic unless disclosed.
 

@@ -31,6 +31,8 @@ intelligence they need.
 
 The interface supports English and Simplified Chinese. Original source text and
 provenance are preserved. Coverage reflects selected and reviewed material.
+The homepage and past-briefings index show the union of registered Engineering
+and Research weeks. The newest registered week opens by default.
 
 ## Routes
 
@@ -78,6 +80,9 @@ CI uses Python 3.14 and Node 24.
 
 - Install pipeline test dependencies with `python -m pip install pytest`.
 - From `web/`, run `npm.cmd ci`, then `npm.cmd run dev`. Open `http://localhost:3000`.
+- Use `npm` and `npx` in shells that do not need the Windows `.cmd` shims.
+- Browse and run the core validation with the committed data. Live OpenAlex
+  collection and Subscribe delivery each have separate environment setup.
 - For the full validation baseline, follow [AGENTS.md](AGENTS.md#validation-baseline).
   [Project Status](PROJECT_STATUS.md#current-validation-baseline) describes the
   test suites, including Chromium and the Subscribe fixture. For setup and
@@ -95,3 +100,6 @@ CI uses Python 3.14 and Node 24.
 Start a new session with [START_HERE.md](START_HERE.md). Use
 [PROJECT_STATUS.md](PROJECT_STATUS.md) for current state and
 [PROJECT_HANDOVER.md](PROJECT_HANDOVER.md) to find the owning modules.
+Use the [publishing guide](docs/WEBSITE_PUBLISHING_WORKFLOW.md) for weekly
+content, the [release workflow](docs/RELEASE_WORKFLOW.md) for versioned releases,
+and the [changelog](CHANGELOG.md) for changes since the latest tag.

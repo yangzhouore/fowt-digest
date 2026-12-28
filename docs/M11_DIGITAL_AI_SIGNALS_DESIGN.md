@@ -1,8 +1,11 @@
 # M11 - Digital & AI Signals Design
 
-Status: implemented and accepted. The current `/digital-ai` page uses 14
-source-backed Signals as evidence for two visual impact maps. This document
-remains the active scope, taxonomy, provenance, and caution policy.
+The original milestone introduced 14 source-backed Signals and two visual
+impact maps. The current `/digital-ai` route integrates Signals into one guide
+with practical workflows, energy pathways, and evidence. Use the
+[unified guide implementation](../web/app/digital-ai/design/UNIFIED_GUIDE_IMPLEMENTATION.md)
+for the current presentation. The Signal scope, taxonomy, provenance, and
+caution policy below still apply.
 
 ## 1. Product Purpose
 

@@ -1,5 +1,5 @@
 ---
-name: company-intelligence
+name: fowt-company-intelligence
 description: Collect, reconstruct, deduplicate, link, or audit source-backed Company Intelligence events for canonical FOWT Industry companies.
 ---
 

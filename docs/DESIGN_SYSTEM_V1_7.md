@@ -89,6 +89,11 @@ themes. Verify normal-text WCAG AA contrast on Canvas and Surface.
 - At wide widths use the sidebar. Below 960px use one non-modal navigation
   disclosure. Reassess this breakpoint if the reading column or utility controls
   no longer fit. Check 320px, 390px, both sides of the breakpoint, and desktop.
+- At 640px and below, the shared filter disclosure keeps secondary controls
+  reachable on Companies, Projects, and Engineering. Keep available search,
+  primary filters, and active selections visible. The shortcut hint hides at
+  that width, on coarse non-hovering pointers, or in search containers at
+  250px and below.
 - Use the Selected surface for route-family membership. Use `aria-current="page"`
   only for a link whose destination is the current page.
 - Keep one main landmark per route, real links, visible keyboard focus, and a
@@ -96,6 +101,10 @@ themes. Verify normal-text WCAG AA contrast on Canvas and Surface.
   returns focus to its trigger when dismissed with Escape.
 - The footer provides Methodology and About. The homepage tracks link to
   their Engineering and Research archives.
+
+Use the [UI skill](../.agents/skills/fowt-digest-ui/SKILL.md) for the full visual
+checklist. Verify both themes, representative English and Simplified Chinese,
+keyboard focus, and table or diagram scrolling within the owning panel.
 
 ## Content surfaces
 

@@ -3,6 +3,8 @@
 > Historical review. For current routes and ownership, see the
 > [handover](../PROJECT_HANDOVER.md). For current validation commands and status,
 > see [Project Status](../PROJECT_STATUS.md#current-validation-baseline).
+> Follow the [release workflow](RELEASE_WORKFLOW.md) for current deployment and
+> release maintenance.
 
 Reviewed 2026-10-26 against `main` at `580a83e` (merged weekly PR #48).
 Branch: `chore/codebase-review-documentation`.

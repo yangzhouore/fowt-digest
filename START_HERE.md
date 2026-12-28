@@ -51,9 +51,12 @@ material when the task needs that evidence.
 
 For weekly production, use the [publishing workflow](docs/WEBSITE_PUBLISHING_WORKFLOW.md)
 and the task-specific skills listed in the [module map](PROJECT_HANDOVER.md#repository-skills).
+For a versioned release, use the [release checklist](docs/RELEASE_WORKFLOW.md)
+and [changelog](CHANGELOG.md).
 
 For company and project work, start with the canonical registries and the
-adapters listed in the module map. Use the
+adapters listed in the module map. Use the [project status review runbook](docs/PROJECT_STATUS_REVIEW.md)
+for a bounded portfolio batch and its checkpoint or publication steps. Use the
 [Company Intelligence audit](docs/COMPANY_INTELLIGENCE_FULL_HISTORY_AUDIT.md)
 when source coverage or a historical attribution affects the task.
 For presentation or delivery work, check the owning route and its tests first.

@@ -9,8 +9,10 @@ Branch: `feat/projects-public-evidence-mvp`.
 
 ## Delivery state
 
-Implementation and final local validation are complete. [PR #41](https://github.com/yangzhouore/fowt-digest/pull/41)
-is open for manual merge. Final-head CI verification is recorded in the PR.
+The initial implementation landed in [PR #41](https://github.com/yangzhouore/fowt-digest/pull/41).
+The validation and scope below record that delivery. The
+[current review runbook](PROJECT_STATUS_REVIEW.md) covers later portfolio review
+and publication procedures.
 
 Implementation commit: `4ce260ab436d69bb73b800e13d31491d11a3a3cf`.
 Final delivery head and CI links are recorded in the PR description/checks;

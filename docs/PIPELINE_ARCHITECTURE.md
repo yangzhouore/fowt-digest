@@ -103,9 +103,9 @@ workflow. See the [publishing guide](WEBSITE_PUBLISHING_WORKFLOW.md).
   Chromium smoke, and whitespace checks for PRs and pushes to `main`. Manual
   dispatch is supported.
 
-Engineering Briefing, Industry, Projects/Project Intelligence, and Digital & AI
-are independent curated website datasets. Engineering has its own deterministic
-selection helper and source registry; it does not reuse Research ranking.
+Engineering Briefing, Industry, Projects/Project Intelligence, Company
+Intelligence, and Digital & AI use curated website datasets. Engineering has
+its own deterministic selection helper and source registry.
 Project Intelligence separates source-backed facts from editorial inferences,
 FID status, qualitative readiness gates, and watchpoints. Methodology explains
 these distinctions. English/Simplified Chinese interface state and Light/Dark
@@ -117,5 +117,6 @@ server-side persistence, email, and scheduling. Its Vercel Cron invokes delivery
 from committed data. Research collection and publication remain local. See the
 [Subscribe runbook](SUBSCRIBE_MVP.md) for setup and production acceptance.
 
-AI editorial records in the data model are design references. Runtime writing,
-translation, and semantic search are outside the implemented pipeline.
+The [historical data-model design](archive/PIPELINE_DATA_MODEL_DESIGN.md)
+records proposed AI editorial stages. The current pipeline ends at deterministic
+digest assembly before local publication and repository review.

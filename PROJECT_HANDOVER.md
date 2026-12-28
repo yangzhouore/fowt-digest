@@ -13,6 +13,8 @@ For product state and operational follow-up, use Project Status.
 | Committed intelligence and adapters | [web/data/](web/data/) |
 | Subscribe server modules and SQL | [web/subscribe/](web/subscribe/) |
 | Local workflow tooling | [tools/](tools/) |
+| Website validators, Node tests, and portfolio review CLI | [web/scripts/](web/scripts/) |
+| Repository skills and portfolio review policy | [.agents/skills/](.agents/skills/) |
 | Durable references and audits | [docs/](docs/) |
 
 ## Routes and owning modules
@@ -56,6 +58,21 @@ of current identity.
   [publication workflow](tools/publication_workflow.py) transfer and validate
   accepted output locally.
 
+## Engineering and curated data
+
+- Engineering collection uses the committed source registry. Its deterministic
+  scoring and selection live in [engineering-selection-scoring.js](web/scripts/engineering-selection-scoring.js).
+  See the [briefing contract](docs/ENGINEERING_BRIEFING_DATA_MODEL.md) for source
+  records, candidates, and selected highlights.
+- Use the [canonical project data](web/data/projects/projects.json) for project
+  facts and editable assessments. The [public evidence dataset](web/data/projects/public-evidence.json)
+  records six evidence areas, reviewed sources, review outcomes, and changes.
+  Update these deliberately and use the [review runbook](docs/PROJECT_STATUS_REVIEW.md)
+  for checkpointed batches.
+- Company events link canonical company and project IDs. Reviewed project
+  participant reference entries can receive a Company Intelligence route.
+  A reference entry alone does not establish a researched timeline.
+
 ## Subscribe server modules
 
 - Input and canonical company registry access live in [preferences](web/subscribe/preferences.ts).
@@ -88,6 +105,11 @@ of current identity.
 
 ## Repository skills
 
+Open the repository checkout in Codex and select a skill or include its
+`$skill-name` in your request. Start a fresh session after changing branches
+or updating skill metadata if the picker still shows the previous inventory.
+Each skill's directory matches its frontmatter `name`.
+
 | Task | Skill |
 | --- | --- |
 | Weekly Research collection and selection | [fowt-paper](.agents/skills/fowt-paper/SKILL.md) |
@@ -95,5 +117,10 @@ of current identity.
 | Frontend design, implementation, and visual review | [fowt-digest-ui](.agents/skills/fowt-digest-ui/SKILL.md) |
 | Industry Map layout, content, and evidence | [fowt-industry-map](.agents/skills/fowt-industry-map/SKILL.md) |
 | Individual project research and editorial assessment | [fowt-project-intelligence](.agents/skills/fowt-project-intelligence/SKILL.md) |
-| Manual portfolio monitoring, review batches, and authorized publication | [project-status-review](.agents/skills/project-status-review/SKILL.md) · [Runbook](docs/PROJECT_STATUS_REVIEW.md) |
-| Company Intelligence research and event maintenance | [company-intelligence](.agents/skills/company-intelligence/SKILL.md) |
+| Manual portfolio monitoring, review batches, and authorized publication | [fowt-project-status-review](.agents/skills/fowt-project-status-review/SKILL.md) · [Runbook](docs/PROJECT_STATUS_REVIEW.md) |
+| Company Intelligence research and event maintenance | [fowt-company-intelligence](.agents/skills/fowt-company-intelligence/SKILL.md) |
+
+Use the renamed skill identifiers in saved prompts and repository automations.
+Portfolio review commands still use `node web/scripts/project-status-review.js`,
+and the helper still reads checkpoints from Git's common directory. See the runbook
+for recovery, guarded publication, and merge reconciliation.

@@ -7,6 +7,10 @@ intelligence in English and Simplified Chinese. Company Intelligence, Global
 Search, and Subscribe are implemented. Subscribe production delivery remains
 unverified.
 
+The December 27 baseline includes both weekly tracks and their candidate
+evidence. The [changelog](CHANGELOG.md) summarizes changes since v1.7.1,
+including the manual portfolio review workflow.
+
 ## Product capabilities
 
 - **Engineering** provides weekly source-backed briefings, topic and region
@@ -18,7 +22,9 @@ unverified.
   lifecycle, and power and finance context to existing evidence and profiles.
 - **Projects** provides structured project facts, participants, public evidence,
   and timelines. Project Intelligence distinguishes sourced facts from editorial
-  inferences and records FID status, readiness, and watchpoints.
+  inferences and records FID status, readiness, and watchpoints. The local
+  portfolio review workflow supports planning, checkpointed batches, and
+  guarded publication with PR reconciliation after manual merge.
 - **Company Intelligence** provides source-backed timelines built from one
   shared event catalogue. One real-world development has one canonical event.
   Events use canonical `companyIds[]` and `projectIds[]`, retain original
@@ -81,7 +87,9 @@ Builds and tests run without live delivery credentials.
   and local Industry-guide checks.
 
 For release evidence, check the CI run for the exact commit under review.
-Subscribe production acceptance is a separate operational check.
+Follow the [release checklist](docs/RELEASE_WORKFLOW.md) and record changes in
+the [changelog](CHANGELOG.md). Subscribe production acceptance is a separate
+operational check.
 
 ## Current operational work
 
@@ -118,6 +126,7 @@ Subscribe production acceptance is a separate operational check.
 | Industry Map and country guides | [Industry Map modules](docs/INDUSTRY_MAP_V1.md), [country guide registry](web/data/industry/country-guides.ts) |
 | Engineering evidence and data | [Source policy](docs/ENGINEERING_SOURCE_POLICY.md), [briefing data model](docs/ENGINEERING_BRIEFING_DATA_MODEL.md) |
 | Project relationships and public evidence | [Connected context](docs/CONNECTED_PROJECT_CONTEXT_IMPLEMENTATION.md), [public evidence](docs/PROJECTS_PUBLIC_EVIDENCE_IMPLEMENTATION.md) |
+| Portfolio review, checkpoints, and publication | [Project status review runbook](docs/PROJECT_STATUS_REVIEW.md) |
 | Company Intelligence sources and coverage | [Full-history audit](docs/COMPANY_INTELLIGENCE_FULL_HISTORY_AUDIT.md) |
 | Digital & AI | [Signals design](docs/M11_DIGITAL_AI_SIGNALS_DESIGN.md), [unified guide implementation](web/app/digital-ai/design/UNIFIED_GUIDE_IMPLEMENTATION.md) |
 | Subscribe operations and recovery | [Subscribe runbook](docs/SUBSCRIBE_MVP.md) |

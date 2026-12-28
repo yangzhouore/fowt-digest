@@ -1,5 +1,5 @@
 ---
-name: project-status-review
+name: fowt-project-status-review
 description: Run a bounded FOWT Digest portfolio status review, inspect public evidence, resume project checks, or publish a validated review batch when explicitly authorized.
 ---
 

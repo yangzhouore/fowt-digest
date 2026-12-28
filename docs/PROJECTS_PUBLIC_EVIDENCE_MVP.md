@@ -1,6 +1,8 @@
 # Projects Public Evidence & Review History MVP
 
-Status: accepted by the user on 2026-10-21; implemented and delivered in [PR #41](https://github.com/yangzhouore/fowt-digest/pull/41), awaiting manual merge. Final-head CI verification is recorded in the PR.
+Historical design accepted on 2026-10-21 and implemented in
+[merged PR #41](https://github.com/yangzhouore/fowt-digest/pull/41).
+Use the [current review runbook](PROJECT_STATUS_REVIEW.md) for portfolio batches.
 
 Acceptance: user replied "yes please do the work" to the documented design and scope, including all 48 profiles and the three pilot reviews.
 

@@ -1,5 +1,8 @@
 # Project Status Review readiness assessment
 
+> Historical readiness assessment. Use the [current review runbook](PROJECT_STATUS_REVIEW.md)
+> for the skill name, helper commands, checkpoints, and publication workflow.
+
 Baseline is published Phase 8 at `82f336daa4b8645cef926aba5c113e9b0398a809`. The current inventory has **48 projects, 17 Completed and 31 Partial** by latest review. All 17 with a completed review also have Completed as their latest outcome at this snapshot. Six Partial projects already have findings for all six readiness areas. The remaining 25 have narrower latest checks. The review counts describe public-source coverage, independent of lifecycle and readiness.
 
 **Ready to implement a lightweight manual Skill.** The existing data is sufficient for editorial work and publication. A recurring workflow needs explicit open tasks, retry timestamps and a durable checkpoint for checks that produce no publication. Start with a human-led pilot over one four-project batch.

@@ -112,6 +112,7 @@ Each skill's directory matches its frontmatter `name`.
 
 | Task | Skill |
 | --- | --- |
+| Pre-development Git, release, and worktree health | [fowt-git-health-check](.agents/skills/fowt-git-health-check/SKILL.md) |
 | Weekly Research collection and selection | [fowt-paper](.agents/skills/fowt-paper/SKILL.md) |
 | Weekly Engineering source discovery and review | [fowt-news](.agents/skills/fowt-news/SKILL.md) |
 | Frontend design, implementation, and visual review | [fowt-digest-ui](.agents/skills/fowt-digest-ui/SKILL.md) |

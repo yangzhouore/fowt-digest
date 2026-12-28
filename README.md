@@ -28,7 +28,7 @@ An independent, bilingual intelligence platform for floating offshore wind, conn
 
 ## Codex Skills
 
-Seven repository-specific skills support research, content development, data maintenance and website design.
+Repository-specific skills support research, content development, data maintenance, website design and Git health checks.
 
 Open Codex in the repository and invoke a skill using its name and a task.
 
@@ -41,6 +41,7 @@ Open Codex in the repository and invoke a skill using its name and a task.
 | [fowt-project-status-review](.agents/skills/fowt-project-status-review/SKILL.md) | Portfolio-wide project status review | `$fowt-project-status-review Run the default incremental review.` |
 | [fowt-industry-map](.agents/skills/fowt-industry-map/SKILL.md) | Industry knowledge and learning modules | `$fowt-industry-map Update the mooring and anchoring chapter.` |
 | [fowt-digest-ui](.agents/skills/fowt-digest-ui/SKILL.md) | UI design and responsive visual consistency | `$fowt-digest-ui Review the Projects page on desktop and mobile.` |
+| [fowt-git-health-check](.agents/skills/fowt-git-health-check/SKILL.md) | Pre-development Git and release readiness | `$fowt-git-health-check Check repository health before starting development.` |
 
 All skills are maintained in `.agents/skills/`.
 

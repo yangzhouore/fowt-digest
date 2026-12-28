@@ -16,7 +16,7 @@ historical notes.
 
 Use the [repository skill inventory](PROJECT_HANDOVER.md#repository-skills) to
 choose a workflow. Open Codex in the relevant checkout so it discovers the
-seven skills under `.agents/skills/`.
+skills under `.agents/skills/`.
 
 For UI or visual work, read [Design System v1.7](docs/DESIGN_SYSTEM_V1_7.md)
 before changing presentation.

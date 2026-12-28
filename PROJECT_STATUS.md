@@ -42,7 +42,7 @@ including the manual portfolio review workflow.
   Brief. Readers confirm by email, select canonical companies, manage
   preferences without an account, and unsubscribe.
 
-See the [README route table](README.md#routes) for entry points and the
+See [Explore the Platform](README.md#explore-the-platform) for entry points and the
 [handover](PROJECT_HANDOVER.md) for the owning modules.
 
 ## Data and architecture boundaries

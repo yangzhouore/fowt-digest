@@ -1,6 +1,6 @@
 # Development, deployment, and releases
 
-Use the [README](../README.md#local-development) for setup, the
+Use the [README quick start](../README.md#quick-start) for setup, the
 [handover](../PROJECT_HANDOVER.md) for module ownership, and
 [Project Status](../PROJECT_STATUS.md) for operational limitations.
 

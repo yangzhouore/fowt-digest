@@ -1,105 +1,80 @@
 # FOWT Research Digest
 
-FOWT Research Digest is a source-backed intelligence briefing for floating and
-offshore wind. The site helps readers follow Engineering and Research,
-understand the Industry and its Projects, and find or subscribe to the
-intelligence they need.
+An independent, bilingual intelligence platform for floating offshore wind, connecting engineering, research, technology, projects and industry developments.
 
-[Live site](https://fowt-digest-oegd.vercel.app/) ·
-[Repository](https://github.com/yangzhouore/fowt-digest)
+[Live Website](https://fowt-digest-oegd.vercel.app/) · [Changelog](CHANGELOG.md)
 
-## What the site provides
+## Key Features
 
-- **Engineering and Research** pair source-backed industry briefings with
-  selected research papers. Candidate pools and selection details are available
-  where supporting records are retained.
-- **Industry Map** uses five learning modules to explain floating-wind systems,
-  supply chains, project lifecycle, power markets and finance, and country
-  ecosystems.
-- **Projects** documents participants, status, timelines, and public evidence.
-- **Company Intelligence** provides source-backed timelines. A shared catalogue
-  records each development once and uses canonical company and project IDs
-  to link related records.
-- **Digital & AI** connects practical wind-industry workflows and energy
-  pathways with supporting evidence.
-- **Global Search** finds companies, projects, company events, Engineering,
-  Research, and Digital & AI from the shared header. It derives its index from
-  committed records and uses deterministic, entity-first ranking.
-- **Subscribe** offers Weekly News Digest, Weekly Research Digest, and Company
-  Brief. Readers confirm by email and can manage preferences or unsubscribe
-  without an account.
+- **Evidence-based intelligence** — traceable sources and transparent editorial assessments.
+- **Weekly briefings** — selected engineering developments and academic research.
+- **Connected industry knowledge** — linking technologies, companies and projects.
+- **Transparent selection** — deterministic scoring, ranking and candidate records where available.
+- **Bilingual experience** — English and Simplified Chinese.
+- **Responsive design** — desktop and mobile, with light and dark themes.
 
-The interface supports English and Simplified Chinese. Original source text and
-provenance are preserved. Coverage reflects selected and reviewed material.
-The homepage and past-briefings index show the union of registered Engineering
-and Research weeks. The newest registered week opens by default.
+## Explore the Platform
 
-## Routes
+| Section | Description |
+|---|---|
+| [Engineering](https://fowt-digest-oegd.vercel.app/engineering) | Weekly industry news, contracts, technology and engineering developments |
+| [Research](https://fowt-digest-oegd.vercel.app/archive) | Selected academic papers and research trends |
+| [Industry Map](https://fowt-digest-oegd.vercel.app/industry) | Technology, supply chain, project lifecycle, power markets and country ecosystems |
+| [Projects](https://fowt-digest-oegd.vercel.app/projects) | Project status, milestones, participants, readiness and future watchpoints |
+| [Companies](https://fowt-digest-oegd.vercel.app/companies) | Source-backed company developments and historical timelines |
+| [Digital & AI](https://fowt-digest-oegd.vercel.app/digital-ai) | Digital engineering, AI applications and emerging workflows |
+| [Search](https://fowt-digest-oegd.vercel.app/search) | Global search across intelligence records |
+| [Subscribe](https://fowt-digest-oegd.vercel.app/subscribe) | Email subscriptions for news, research and company briefings |
 
-| Area | Routes |
-| --- | --- |
-| Weekly briefing and past editions | `/`, `/briefings` |
-| Specialist directory | `/explore` |
-| Engineering | `/engineering`, `/engineering/[slug]`, `/engineering/[slug]/candidates` |
-| Research | `/archive`, `/weekly/[slug]`, `/weekly/[slug]/candidates`, `/papers/[slug]` |
-| Industry Map | `/industry`, `/industry/learn/[sector]`, `/industry/uk`, `/industry/[country]` (Germany, Norway, China) |
-| Projects | `/projects`, `/projects/[slug]` |
-| Company Intelligence | `/companies`, `/companies/[company-id]` |
-| Digital & AI | `/digital-ai`, `/digital-ai/signals/[slug]` |
-| Global Search | `/search` |
-| Subscribe | `/subscribe`, `/subscribe/confirm`, `/subscribe/manage` |
-| About the briefing | `/methodology`, `/about` |
+## Codex Skills
 
-## How the repository works
+Seven repository-specific skills support research, content development, data maintenance and website design.
 
-The deterministic Python Research pipeline runs locally. It uses OpenAlex
-and prepares weekly selections through normalisation, deduplication,
-classification, and ranking. The Next.js site renders accepted committed output
-alongside independently curated intelligence. Global Search runs in the browser.
+Open Codex in the repository and invoke a skill using its name and a task.
 
-Subscribe is the sole server-side persistence, email, and scheduling subsystem.
-It uses Neon, Resend, and Vercel Cron. Delivery reads committed intelligence and
-does not collect or generate content. Production deployment uses Vercel Git
-integration. Live Subscribe delivery remains unverified. See the
-[Subscribe runbook](docs/SUBSCRIBE_MVP.md) for setup and acceptance.
+| Skill | Purpose | Example Prompt |
+|---|---|---|
+| [fowt-news](.agents/skills/fowt-news/SKILL.md) | Weekly engineering news | `$fowt-news Prepare this week's Engineering Briefing.` |
+| [fowt-paper](.agents/skills/fowt-paper/SKILL.md) | Weekly academic research | `$fowt-paper Prepare this week's Research Digest.` |
+| [fowt-company-intelligence](.agents/skills/fowt-company-intelligence/SKILL.md) | Company research and historical timelines | `$fowt-company-intelligence Update the Vestas timeline for 2026.` |
+| [fowt-project-intelligence](.agents/skills/fowt-project-intelligence/SKILL.md) | Individual project research and assessment | `$fowt-project-intelligence Review and update Hywind Tampen.` |
+| [fowt-project-status-review](.agents/skills/fowt-project-status-review/SKILL.md) | Portfolio-wide project status review | `$fowt-project-status-review Run the default incremental review.` |
+| [fowt-industry-map](.agents/skills/fowt-industry-map/SKILL.md) | Industry knowledge and learning modules | `$fowt-industry-map Update the mooring and anchoring chapter.` |
+| [fowt-digest-ui](.agents/skills/fowt-digest-ui/SKILL.md) | UI design and responsive visual consistency | `$fowt-digest-ui Review the Projects page on desktop and mobile.` |
 
-For weekly Research publication, pass a completed run to the local workflow
-from the repository root.
+All skills are maintained in `.agents/skills/`.
 
-```powershell
-python -m tools.publication_workflow pipeline\data\runs\<run_id>
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Next.js, TypeScript |
+| Research Pipeline | Python, OpenAlex |
+| Data | Version-controlled intelligence records |
+| Deployment | Vercel |
+| CI/CD | GitHub Actions |
+| Subscriptions | Neon, Resend, Vercel Cron |
+
+Live subscription delivery remains unverified.
+
+## Quick Start
+
+```bash
+cd web
+npm ci
+npm run dev
 ```
 
-The workflow publishes the accepted digest data locally and runs validation.
-See the [publishing workflow](docs/WEBSITE_PUBLISHING_WORKFLOW.md) for the
-collection gate, direct publisher command, and adapter registration.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Local development
+## Documentation
 
-CI uses Python 3.14 and Node 24.
-
-- Install pipeline test dependencies with `python -m pip install pytest`.
-- From `web/`, run `npm.cmd ci`, then `npm.cmd run dev`. Open `http://localhost:3000`.
-- Use `npm` and `npx` in shells that do not need the Windows `.cmd` shims.
-- Browse and run the core validation with the committed data. Live OpenAlex
-  collection and Subscribe delivery each have separate environment setup.
-- For the full validation baseline, follow [AGENTS.md](AGENTS.md#validation-baseline).
-  [Project Status](PROJECT_STATUS.md#current-validation-baseline) describes the
-  test suites, including Chromium and the Subscribe fixture. For setup and
-  focused browser checks, see the [browser guide](web/tests/browser/README.md).
-
-## Repository map
-
-- [pipeline/](pipeline/) contains the Python pipeline and its tests.
-- [web/](web/) contains the site, data, adapters, Subscribe subsystem, and web tests.
-- [tools/](tools/) contains local workflow helpers.
-- [docs/](docs/) contains durable references, weekly records, and audits.
-- [.agents/skills/](.agents/skills/) contains repository workflows, linked by task in the
-  [module map](PROJECT_HANDOVER.md#repository-skills).
-
-Start a new session with [START_HERE.md](START_HERE.md). Use
-[PROJECT_STATUS.md](PROJECT_STATUS.md) for current state and
-[PROJECT_HANDOVER.md](PROJECT_HANDOVER.md) to find the owning modules.
-Use the [publishing guide](docs/WEBSITE_PUBLISHING_WORKFLOW.md) for weekly
-content, the [release workflow](docs/RELEASE_WORKFLOW.md) for versioned releases,
-and the [changelog](CHANGELOG.md) for changes since the latest tag.
+| Document | Purpose |
+|---|---|
+| [START_HERE.md](START_HERE.md) | Getting started |
+| [AGENTS.md](AGENTS.md) | Development and validation rules |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Current project status |
+| [PROJECT_HANDOVER.md](PROJECT_HANDOVER.md) | Architecture and module ownership |
+| [Publishing Workflow](docs/WEBSITE_PUBLISHING_WORKFLOW.md) | Weekly content publication |
+| [Release Workflow](docs/RELEASE_WORKFLOW.md) | Version and release management |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |

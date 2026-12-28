@@ -7,13 +7,13 @@ earlier release commits.
 
 ## Unreleased
 
-Proposed version **v1.8.0**. Since v1.7.1, the manual portfolio review workflow
-has added planning, checkpointed batches, and guarded PR publication with
-post-merge reconciliation. That additive capability warrants a minor release.
-The release also changes two Codex invocation names. Saved prompts using those
-names need the updates below.
+## v1.8.0 — 2026-12-28
+
+[Tagged source](https://github.com/yangzhouore/fowt-digest/tree/v1.8.0)
 
 - Portfolio review supports incremental, targeted, and resumable full reviews.
+  The workflow adds planning, checkpointed batches, guarded PR publication,
+  and post-merge reconciliation.
   Reviewed updates to the project evidence catalogue preserve prior review and
   change history. [Review runbook](docs/PROJECT_STATUS_REVIEW.md)
 - Engineering and Research editions are registered for December 13, 20, and

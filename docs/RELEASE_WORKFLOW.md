@@ -25,15 +25,25 @@ Use the [README](../README.md#local-development) for setup, the
 
 ## Merge and tag after approval
 
+Before merging, finalize the changelog on the release branch. Move the
+approved notes from `Unreleased` into an entry headed with the approved version
+and release date in `YYYY-MM-DD` format. Remove provisional wording and leave
+an empty `Unreleased` section for future development. Verify hosted checks
+against the final PR head.
+
 Merge the accepted PR, fetch `origin/main`, and fast-forward local `main`.
 Verify a clean working tree and compare GitHub's recorded PR merge SHA with
 the fetched history. If other changes landed, identify the approved merge
 commit and review the release scope before tagging. Check the hosted validation
 and deployment for the release commit.
 
-After confirming the release version is unused locally and remotely, create
-and push an annotated tag on that exact commit. Replace the three placeholders
-in these commands with the approved version, annotation, and verified merge SHA.
+Before tagging, confirm that `CHANGELOG.md` at the merge commit contains the
+finalized entry with the approved version and release date. If it is missing,
+bring the finalized changelog through review and verify the resulting release
+commit before tagging. Confirm the release version is unused locally and
+remotely, then create and push an annotated tag on the verified commit.
+Replace the three placeholders with the approved version, annotation, and
+verified merge SHA.
 
 ```powershell
 git tag -a <version> <merged-sha> -m "<release annotation>"
